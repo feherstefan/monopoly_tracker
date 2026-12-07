@@ -7,8 +7,8 @@ import 'ui/screens/setup_screen.dart';
 import 'ui/screens/shell.dart';
 import 'ui/theme/passbook_theme.dart';
 
-class MonopolyApp extends ConsumerWidget {
-  const MonopolyApp({super.key});
+class CarnetApp extends ConsumerWidget {
+  const CarnetApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

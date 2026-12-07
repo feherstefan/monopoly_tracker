@@ -16,6 +16,6 @@ Future<void> main() async {
       boardProvider.overrideWithValue(board),
       storageProvider.overrideWithValue(GameStorage(prefs)),
     ],
-    child: const MonopolyApp(),
+    child: const CarnetApp(),
   ));
 }

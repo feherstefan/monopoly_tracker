@@ -5,11 +5,11 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:monopoly_game/domain/engine/game_engine.dart';
-import 'package:monopoly_game/domain/engine/random_source.dart';
-import 'package:monopoly_game/domain/models/board.dart';
-import 'package:monopoly_game/domain/models/game_settings.dart';
-import 'package:monopoly_game/domain/models/macro_event.dart';
+import 'package:carnet/domain/engine/game_engine.dart';
+import 'package:carnet/domain/engine/random_source.dart';
+import 'package:carnet/domain/models/board.dart';
+import 'package:carnet/domain/models/game_settings.dart';
+import 'package:carnet/domain/models/macro_event.dart';
 
 void main(List<String> args) {
   final board = Board.fromJson(

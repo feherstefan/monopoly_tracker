@@ -3,11 +3,11 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:monopoly_game/app.dart';
-import 'package:monopoly_game/data/game_storage.dart';
-import 'package:monopoly_game/domain/models/game_settings.dart';
-import 'package:monopoly_game/domain/models/game_state.dart';
-import 'package:monopoly_game/state/game_controller.dart';
+import 'package:carnet/app.dart';
+import 'package:carnet/data/game_storage.dart';
+import 'package:carnet/domain/models/game_settings.dart';
+import 'package:carnet/domain/models/game_state.dart';
+import 'package:carnet/state/game_controller.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'helpers.dart';
@@ -27,7 +27,7 @@ Future<void> pumpApp(WidgetTester tester, {GameState? saved}) async {
       boardProvider.overrideWithValue(classic),
       storageProvider.overrideWithValue(GameStorage(prefs)),
     ],
-    child: const MonopolyApp(),
+    child: const CarnetApp(),
   ));
   await tester.pumpAndSettle();
 }

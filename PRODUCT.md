@@ -10,7 +10,7 @@ android
 
 ## Users
 
-A group of friends or family playing physical Monopoly around a table. One player, the banker, runs the app on a single shared device: a phone in hand, sometimes passed around, sometimes a tablet lying on the table. They want to stop counting paper money and stop arguing about rent.
+A group of friends or family playing a physical property-trading board game around a table. One player, the banker, runs the app on a single shared device: a phone in hand, sometimes passed around, sometimes a tablet lying on the table. They want to stop counting paper money and stop arguing about rent.
 
 ## Product Purpose
 

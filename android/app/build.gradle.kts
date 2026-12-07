@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.feherstefan.monopoly_game"
+    namespace = "com.feherstefan.carnet"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -16,7 +16,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.feherstefan.monopoly_game"
+        applicationId = "com.feherstefan.carnet"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

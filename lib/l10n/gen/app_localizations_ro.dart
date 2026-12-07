@@ -9,7 +9,7 @@ class AppLocalizationsRo extends AppLocalizations {
   AppLocalizationsRo([String locale = 'ro']) : super(locale);
 
   @override
-  String get appTitle => 'Carnetul Monopoly';
+  String get appTitle => 'Carnet';
 
   @override
   String get navTable => 'Masa';

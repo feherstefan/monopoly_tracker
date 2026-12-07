@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:monopoly_game/domain/engine/rule_error.dart';
-import 'package:monopoly_game/domain/models/game_settings.dart';
-import 'package:monopoly_game/domain/models/game_state.dart';
-import 'package:monopoly_game/domain/models/ledger_entry.dart';
-import 'package:monopoly_game/domain/models/trade_offer.dart';
+import 'package:carnet/domain/engine/rule_error.dart';
+import 'package:carnet/domain/models/game_settings.dart';
+import 'package:carnet/domain/models/game_state.dart';
+import 'package:carnet/domain/models/ledger_entry.dart';
+import 'package:carnet/domain/models/trade_offer.dart';
 
 import 'helpers.dart';
 

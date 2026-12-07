@@ -1,7 +1,7 @@
-name: monopoly_game
-description: A Monopoly companion and banking tracker with Vanilla and Romanian modes.
+name: carnet
+description: Carnet, the board game bank. Vanilla and Romanian modes.
 publish_to: 'none'
-version: 2.0.0+2
+version: 1.0.0+1
 
 environment:
   sdk: '>=3.5.0 <4.0.0'

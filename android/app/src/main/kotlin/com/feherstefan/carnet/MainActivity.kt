@@ -1,4 +1,4 @@
-package com.feherstefan.monopoly_game
+package com.feherstefan.carnet
 
 import io.flutter.embedding.android.FlutterActivity
 

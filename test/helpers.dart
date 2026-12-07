@@ -1,12 +1,12 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:monopoly_game/domain/engine/game_engine.dart';
-import 'package:monopoly_game/domain/engine/random_source.dart';
-import 'package:monopoly_game/domain/models/board.dart';
-import 'package:monopoly_game/domain/models/deed.dart';
-import 'package:monopoly_game/domain/models/game_settings.dart';
-import 'package:monopoly_game/domain/models/game_state.dart';
+import 'package:carnet/domain/engine/game_engine.dart';
+import 'package:carnet/domain/engine/random_source.dart';
+import 'package:carnet/domain/models/board.dart';
+import 'package:carnet/domain/models/deed.dart';
+import 'package:carnet/domain/models/game_settings.dart';
+import 'package:carnet/domain/models/game_state.dart';
 
 Board loadClassic() => Board.fromJson(
     jsonDecode(File('assets/boards/classic.json').readAsStringSync())

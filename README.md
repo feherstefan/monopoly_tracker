@@ -1,6 +1,6 @@
-# Monopoly Passbook
+# Carnet
 
-A cross-platform Flutter companion for physical Monopoly. One shared device is the bank: it replaces paper money, calculates rent, logs every movement with its math, and undoes mistakes. It has two modes:
+A cross-platform Flutter companion for property-trading board games like the classic one you already own. One shared device is the bank: it replaces paper money, calculates rent, logs every movement with its math, and undoes mistakes. It has two modes:
 
 - **Vanilla:** standard rules plus common house rules.
 - **Mod Românesc:** a satirical Romanian economy layered on top, with rent tax you can dodge, ANAF audits, șpagă, cămătari, player loans, ciordeală, păcănele, dosar cu șină and ROBOR macro events.

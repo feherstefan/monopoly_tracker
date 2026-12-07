@@ -21,8 +21,16 @@ Branch: `rebuild/v2-architecture` (pushed to `origin`). Product name: **Carnet**
 - [x] 48 tests passing (engine math + widget flows)
 - [x] Finish review: 8 material fixes resolved; leftover contrast/typeface/spacing fixes applied
 
+## Active sub-agents (2026-12-07 night)
+- promo-video/ (Remotion + ElevenLabs connector voiceover)
+- store-launch/ (metadata, screenshots, icon, legal, compliance)
+- marketing/ (landing page, social, press)
+- DESIGN.md (impeccable documenter)
+- lib/ + test/: LAN multiplayer (serializable GameCommand, host/client backends, Bonjour + manual join) and test expansion
+Main session: Android toolchain + release build, icon wiring, integration.
+
 ## In progress
-- [ ] Rename to Carnet across app, platforms, docs
+- [x] Rename to Carnet across app, platforms, docs (commit c4c99f7)
 - [ ] Android toolchain install + release build
 - [ ] DESIGN.md (impeccable documenter)
 - [ ] LAN multiplayer (serializable commands, host/join over WebSocket, QR join)

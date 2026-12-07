@@ -1,0 +1,449 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T21:06:47.755219+00:00",
+  "title": "Design System: Carnet",
+  "extensions": {
+    "colorMeta": {
+      "cover": {
+        "role": "primary",
+        "displayName": "Bottle-Green Cover",
+        "canonical": "#0F4D3A",
+        "tonalRamp": [
+          "#010F09",
+          "#0E2B21",
+          "#234B3C",
+          "#3A6D5A",
+          "#5B8F7B",
+          "#86B09F",
+          "#B1D2C4",
+          "#DDF5EB"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Security Paper",
+        "canonical": "#E4EEE6",
+        "tonalRamp": [
+          "#090C0A",
+          "#222623",
+          "#3E443F",
+          "#5C645D",
+          "#7D857E",
+          "#A0A7A1",
+          "#C5CBC6",
+          "#EBF0EC"
+        ]
+      },
+      "paper-deep": {
+        "role": "neutral",
+        "displayName": "Deep Paper",
+        "canonical": "#D5E4D9",
+        "tonalRamp": [
+          "#080C09",
+          "#202722",
+          "#3C453E",
+          "#59655C",
+          "#7A867D",
+          "#9EA8A0",
+          "#C3CCC5",
+          "#EAF0EC"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ledger Ink",
+        "canonical": "#1A2420",
+        "tonalRamp": [
+          "#090C0B",
+          "#212724",
+          "#3C4441",
+          "#5A6460",
+          "#7A8581",
+          "#9EA8A4",
+          "#C4CBC8",
+          "#EAF0EE"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Faded Ink",
+        "canonical": "#4A5C54",
+        "tonalRamp": [
+          "#070D0A",
+          "#1E2723",
+          "#394540",
+          "#55665E",
+          "#76877F",
+          "#9AA9A2",
+          "#C1CCC7",
+          "#E8F1ED"
+        ]
+      },
+      "stamp": {
+        "role": "secondary",
+        "displayName": "Teller-Stamp Violet",
+        "canonical": "#5B3A8C",
+        "tonalRamp": [
+          "#0F051E",
+          "#2B1A44",
+          "#4A346E",
+          "#6C4F9B",
+          "#8D70C0",
+          "#AE97DA",
+          "#D0BFF5",
+          "#F3E7FF"
+        ]
+      },
+      "storno": {
+        "role": "tertiary",
+        "displayName": "Storno Red",
+        "canonical": "#B3261E",
+        "tonalRamp": [
+          "#220000",
+          "#4C0302",
+          "#7A1711",
+          "#AB2D24",
+          "#D25346",
+          "#ED8274",
+          "#FFAFA2",
+          "#FFDCD2"
+        ]
+      },
+      "credit": {
+        "role": "tertiary",
+        "displayName": "Credit Green",
+        "canonical": "#0F6B4C",
+        "tonalRamp": [
+          "#001007",
+          "#012D1E",
+          "#124E38",
+          "#267154",
+          "#4B9374",
+          "#7AB499",
+          "#A9D5BF",
+          "#D7F7E7"
+        ]
+      },
+      "paper-dark": {
+        "role": "neutral",
+        "displayName": "Night Paper",
+        "canonical": "#13201B",
+        "tonalRamp": [
+          "#080C0A",
+          "#202724",
+          "#3A4540",
+          "#57655F",
+          "#788680",
+          "#9CA8A3",
+          "#C2CCC8",
+          "#E9F0ED"
+        ]
+      },
+      "stamp-dark": {
+        "role": "secondary",
+        "displayName": "Teller Violet (dark)",
+        "canonical": "#B79BE3",
+        "tonalRamp": [
+          "#0F061A",
+          "#2B1D3E",
+          "#4A3765",
+          "#6B538F",
+          "#8D74B3",
+          "#AE9ACF",
+          "#D0C0EC",
+          "#F4E8FF"
+        ]
+      },
+      "storno-dark": {
+        "role": "tertiary",
+        "displayName": "Storno Red (dark)",
+        "canonical": "#F28B82",
+        "tonalRamp": [
+          "#1D0202",
+          "#421311",
+          "#6C2A26",
+          "#98433D",
+          "#BE645D",
+          "#DA8D86",
+          "#F6B7B0",
+          "#FFE2DC"
+        ]
+      },
+      "credit-dark": {
+        "role": "primary",
+        "displayName": "Mint Credit (dark primary)",
+        "canonical": "#7FD3A8",
+        "tonalRamp": [
+          "#001005",
+          "#002E1B",
+          "#0E4E34",
+          "#23714F",
+          "#48946F",
+          "#79B495",
+          "#A7D6BC",
+          "#D7F8E5"
+        ]
+      },
+      "weave": {
+        "role": "neutral",
+        "displayName": "Guilloché Weave",
+        "canonical": "rgba(15,77,58,0.08)"
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Ruling",
+        "canonical": "rgba(15,77,58,0.25)"
+      }
+    },
+    "typographyMeta": {
+      "balance": {
+        "displayName": "Balance",
+        "purpose": "Active player's cash; one per screen, scales down to fit."
+      },
+      "balance-sheet": {
+        "displayName": "Balance Sheet",
+        "purpose": "Auction high bid."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Prompt dialog titles and amount inputs."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Sheet titles."
+      },
+      "title-bar": {
+        "displayName": "Title Bar",
+        "purpose": "Round counter on the cover bar."
+      },
+      "row": {
+        "displayName": "Row",
+        "purpose": "Player names and table figures."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Dialog content."
+      },
+      "body-sm": {
+        "displayName": "Body Sm",
+        "purpose": "Sheet subtitles."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Button labels."
+      },
+      "tile": {
+        "displayName": "Tile",
+        "purpose": "Action tile labels under icons."
+      },
+      "fact": {
+        "displayName": "Fact",
+        "purpose": "Fact pills and chips."
+      },
+      "nav": {
+        "displayName": "Nav",
+        "purpose": "Navigation labels on the cover."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase column headers, section rules, field captions, deed bands."
+      },
+      "ledger-title": {
+        "displayName": "Ledger Title",
+        "purpose": "Passbook line description."
+      },
+      "ledger-amount": {
+        "displayName": "Ledger Amount",
+        "purpose": "Passbook line signed amount."
+      },
+      "ledger-proof": {
+        "displayName": "Ledger Proof",
+        "purpose": "Passbook line arithmetic proof."
+      }
+    },
+    "shadows": [
+      {
+        "name": "modal-default",
+        "value": "Material 3 default modal elevation, surface tint off",
+        "purpose": "Only under bottom sheets and dialogs; everything else is flat."
+      }
+    ],
+    "motion": [
+      {
+        "name": "print-in",
+        "value": "520ms; height+opacity over 0–45% cubic-bezier(0.215,0.61,0.355,1)",
+        "purpose": "A new passbook line slides down out of the printer head and inks in."
+      },
+      {
+        "name": "stamp-land",
+        "value": "520ms window 40–100%, scale 1.6→1 + fade, cubic-bezier(0.175,0.885,0.32,1.275)",
+        "purpose": "The teller stamp drops onto the freshly printed line (and the STORNO stamp onto a struck one)."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "instant",
+        "purpose": "With disableAnimations, lines render already printed and stamped."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "rail",
+        "value": "600px",
+        "purpose": "Bottom nav becomes a navigation rail."
+      },
+      {
+        "name": "two-pane",
+        "value": "680px",
+        "purpose": "Table screen gains an embedded passbook pane."
+      },
+      {
+        "name": "deeds-2col",
+        "value": "700px"
+      },
+      {
+        "name": "deeds-3col",
+        "value": "1100px"
+      },
+      {
+        "name": "sheet-max",
+        "value": "640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Filled cover-green action.",
+      "html": "<button class=\"ds-btn-primary\">Pay the fine · 245</button>",
+      "css": ".ds-btn-primary{font-family:Archivo,sans-serif;font-variant-numeric:tabular-nums;background:#0F4D3A;color:#F1F6F2;font-weight:700;font-size:15px;min-height:52px;padding:0 24px;border:none;border-radius:10px;cursor:pointer;transition:background .15s}.ds-btn-primary:hover{background:#0C3F30}.ds-btn-primary:focus-visible{outline:2px solid #5B3A8C;outline-offset:2px}.ds-btn-primary:active{background:#0A3328}"
+    },
+    {
+      "name": "Outlined Button",
+      "kind": "button",
+      "refersTo": "button-outlined",
+      "description": "Second-tier action with a 1.5px cover border.",
+      "html": "<button class=\"ds-btn-outlined\">More</button>",
+      "css": ".ds-btn-outlined{font-family:Archivo,sans-serif;font-variant-numeric:tabular-nums;background:transparent;color:#0F4D3A;font-weight:700;font-size:15px;min-height:52px;padding:0 24px;border:1.5px solid #0F4D3A;border-radius:10px;cursor:pointer;transition:background .15s}.ds-btn-outlined:hover{background:rgba(15,77,58,.08)}.ds-btn-outlined:focus-visible{outline:2px solid #5B3A8C;outline-offset:2px}"
+    },
+    {
+      "name": "End Turn Button",
+      "kind": "button",
+      "refersTo": "button-end-turn",
+      "description": "Ink-filled hand-off naming the next player.",
+      "html": "<button class=\"ds-btn-ink\">→ Pass to Bogdan</button>",
+      "css": ".ds-btn-ink{font-family:Archivo,sans-serif;font-variant-numeric:tabular-nums;background:#1A2420;color:#E4EEE6;font-weight:700;font-size:15px;min-height:52px;padding:0 24px;border:none;border-radius:10px;cursor:pointer}.ds-btn-ink:hover{background:#2A3631}.ds-btn-ink:focus-visible{outline:2px solid #5B3A8C;outline-offset:2px}"
+    },
+    {
+      "name": "Action Tile Row",
+      "kind": "custom",
+      "refersTo": "action-tile",
+      "description": "Four-up icon-over-label moves; common moves filled, others outlined; Romanian tiles in violet.",
+      "html": "<div class=\"ds-tiles\"><button class=\"ds-tile ds-tile-f\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"6\" width=\"18\" height=\"12\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2.5\"/></svg>Pay rent</button><button class=\"ds-tile ds-tile-f\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M5 21V4h11l-2 4 2 4H5\"/></svg>Pass GO</button><button class=\"ds-tile\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M3 11l9-7 9 7v9H3z\"/></svg>Buy</button><button class=\"ds-tile ds-tile-ro\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"1\"/><circle cx=\"15\" cy=\"15\" r=\"1\"/></svg>Păcănele</button></div>",
+      "css": ".ds-tiles{display:flex;gap:8px}.ds-tile{font-family:Archivo,sans-serif;font-variant-numeric:tabular-nums;flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:72px;padding:10px 4px;font-size:13px;font-weight:700;border-radius:10px;border:1.5px solid #0F4D3A;background:transparent;color:#0F4D3A;cursor:pointer;justify-content:center}.ds-tile-f{background:#0F4D3A;color:#F1F6F2;border-color:#0F4D3A}.ds-tile-ro{color:#5B3A8C;border-color:#5B3A8C;min-height:64px}.ds-tile:hover{filter:brightness(.94)}.ds-tile:focus-visible{outline:2px solid #5B3A8C;outline-offset:2px}"
+    },
+    {
+      "name": "Fact Pills",
+      "kind": "chip",
+      "refersTo": "fact-pill",
+      "description": "Outlined pills whose border and text carry the meaning colour.",
+      "html": "<div class=\"ds-facts\"><span class=\"ds-fact\">3 deeds</span><span class=\"ds-fact ds-fact-stamp\">ANAF risk 30%</span><span class=\"ds-fact ds-fact-storno\">In jail</span></div>",
+      "css": ".ds-facts{display:flex;gap:8px;flex-wrap:wrap}.ds-fact{font-family:Archivo,sans-serif;font-variant-numeric:tabular-nums;display:inline-flex;padding:5px 10px;border:1.4px solid rgba(15,77,58,.25);border-radius:999px;font-size:13px;font-weight:600;color:#1A2420}.ds-fact-stamp{border-color:#5B3A8C;color:#5B3A8C}.ds-fact-storno{border-color:#B3261E;color:#B3261E}"
+    },
+    {
+      "name": "Amount Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Filled deep-paper field; amounts type at 26/800.",
+      "html": "<label class=\"ds-field\"><span>Amount</span><input class=\"ds-input\" value=\"245\"></label>",
+      "css": ".ds-field{font-family:Archivo,sans-serif;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:#4A5C54}.ds-input{font-family:Archivo,sans-serif;font-variant-numeric:tabular-nums;background:#D5E4D9;color:#1A2420;font-size:26px;font-weight:800;padding:10px 12px;border:1px solid rgba(15,77,58,.25);border-radius:10px;outline:none}.ds-input:focus-visible,.ds-input:focus{border:2px solid #0F4D3A;padding:9px 11px}"
+    },
+    {
+      "name": "Cover Navigation",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Bottle-green bottom bar; selected item on-cover with a 16% indicator.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-i ds-on\" href=\"#\"><span class=\"ds-ind\">▭</span>Table</a><a class=\"ds-nav-i\" href=\"#\"><span class=\"ds-ind\">▯</span>Deeds</a><a class=\"ds-nav-i\" href=\"#\"><span class=\"ds-ind\">⇄</span>Trade</a><a class=\"ds-nav-i\" href=\"#\"><span class=\"ds-ind\">▤</span>Passbook</a></nav>",
+      "css": ".ds-nav{display:flex;background:#0F4D3A;height:72px;align-items:center}.ds-nav-i{font-family:Archivo,sans-serif;font-variant-numeric:tabular-nums;flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12.5px;font-weight:700;color:#A9C7B6;text-decoration:none}.ds-ind{display:block;width:56px;height:28px;line-height:28px;text-align:center;border-radius:14px}.ds-on{color:#F1F6F2}.ds-on .ds-ind{background:rgba(241,246,242,.16)}.ds-nav-i:hover{color:#F1F6F2}.ds-nav-i:focus-visible{outline:2px solid #F1F6F2;outline-offset:-4px}"
+    },
+    {
+      "name": "Passbook Line",
+      "kind": "custom",
+      "refersTo": "passbook-line",
+      "description": "A printed mono ledger row with proof, signed amount and rotated stamp; struck variant carries STORNO.",
+      "html": "<div class=\"ds-pb\"><div class=\"ds-line\"><span class=\"ds-r\">R7</span><div class=\"ds-t\">Ana paid Bogdan rent<div class=\"ds-p\">2× set · base 18 = 36</div></div><div class=\"ds-a\">36<span class=\"ds-stamp\">PLĂTIT</span></div></div><div class=\"ds-line ds-x\"><span class=\"ds-r\">R7</span><div class=\"ds-t\">Ana bought Bulevardul Unirii</div><div class=\"ds-a\">−400<span class=\"ds-stamp\">STORNO</span></div></div></div>",
+      "css": ".ds-pb{background:#E4EEE6;padding:0 20px}.ds-line{font-family:'JetBrains Mono',monospace;display:flex;gap:8px;min-height:52px;padding:9px 0;border-bottom:1px solid rgba(15,77,58,.25);line-height:1.35}.ds-r{width:34px;flex:none;font-size:12px;color:#4A5C54}.ds-t{flex:1;font-size:13px;font-weight:600;color:#1A2420}.ds-p{font-size:11.5px;font-weight:400;color:#4A5C54;margin-top:2px}.ds-a{width:92px;flex:none;text-align:right;font-size:14px;font-weight:600;color:#1A2420;display:flex;flex-direction:column;align-items:flex-end;gap:5px}.ds-stamp{font-family:Archivo,sans-serif;font-size:9.5px;font-weight:800;letter-spacing:1.4px;color:rgba(91,58,140,.85);border:1.8px solid rgba(91,58,140,.8);border-radius:4px;padding:2px 6px;transform:rotate(-8deg);animation:ds-land .3s cubic-bezier(.175,.885,.32,1.275)}.ds-x .ds-t,.ds-x .ds-a{text-decoration:line-through 2px #B3261E}.ds-x .ds-a{color:#B3261E}.ds-x .ds-stamp{color:#B3261E;border-color:#B3261E;text-decoration:none}@keyframes ds-land{from{transform:rotate(-8deg) scale(1.6);opacity:0}}@media (prefers-reduced-motion:reduce){.ds-stamp{animation:none}}"
+    },
+    {
+      "name": "Deed Group",
+      "kind": "card",
+      "refersTo": "deed-band",
+      "description": "Colour-group band (contrast-chosen text) flowing into ruled deed rows.",
+      "html": "<div class=\"ds-deeds\"><div class=\"ds-band\">DARK BLUE</div><div class=\"ds-deed\"><div><b>Bulevardul Unirii</b><small>Ana · 2 houses</small></div><strong>150</strong></div><div class=\"ds-deed ds-mort\"><div><b>Calea Victoriei</b><small class=\"ds-red\">Bogdan · Mortgaged</small></div><strong>—</strong></div></div>",
+      "css": ".ds-deeds{font-family:Archivo,sans-serif;font-variant-numeric:tabular-nums;background:#E4EEE6}.ds-band{background:#1F4C9A;color:#fff;font-size:11.5px;font-weight:700;letter-spacing:1.1px;padding:7px 12px;border-radius:6px 6px 0 0}.ds-deed{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:8px 12px;border-bottom:1px solid rgba(15,77,58,.25);color:#1A2420}.ds-deed b{display:block;font-size:15.5px;font-weight:700}.ds-deed small{font-size:13px;font-weight:500;color:#4A5C54}.ds-deed strong{font-size:16px;font-weight:800}.ds-mort{background:#D5E4D9}.ds-red{color:#B3261E!important}.ds-deed:hover{background:rgba(15,77,58,.06)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The CEC Passbook",
+    "overview": "Carnet is a savings-bank passbook that a banker holds at the game table. The bottle-green cloth cover frames every screen: the top bar and the bottom navigation (or rail on wide screens) are the cover, and everything between them is pale mint security paper with a faint guilloché weave. Every money move prints as a dated line in typewriter mono, gets a rotated violet teller stamp, and can be struck through in red with STORNO. The app refuses the usual grid of tinted player cards with a floating action button. The passbook's ruled columns, stamps and strike-throughs carry the structure.\n\nDensity is that of a bank ledger read at arm's length. Type sizes stay on a tight scale and rank comes from weight, case and colour. The active player's cash is the only big number on the table screen. Everyone else sits in one ruled table at the same size. Colour is scarce: green for the bank's own controls, violet for stamps and Romanian bureaucracy, red for debt and reversal. Only the active player's token is filled; the others are outlined.\n\nIt is a Material 3 app on every target (Android, iOS, web, desktop). Material supplies the controls, sheets, dialogs and navigation, and the passbook world is set through the theme rather than built as custom widgets. Light and dark themes both ship. The cover green stays the same in both, and the paper turns to deep green-black.",
+    "keyCharacteristics": [
+      "A green cover frames mint security paper with a guilloché weave",
+      "Money moves print as mono passbook lines with a rotated rubber stamp",
+      "Undo strikes the line in storno red and stamps it STORNO",
+      "Rank comes from weight, uppercase and colour, not size; only balances go big",
+      "Only the active player decodes to full colour",
+      "Ruled hairlines and 2px green rules structure the page instead of cards"
+    ],
+    "rules": [
+      {
+        "name": "The Three Inks Rule",
+        "body": "Green belongs to the bank's controls, violet to stamps and Romanian bureaucracy, red to debt and reversal. A colour never takes on another's job.",
+        "section": "colors"
+      },
+      {
+        "name": "The Decode Rule",
+        "body": "Only the active player's token is filled. Other players get an outlined token and stay at the same scale as each other.",
+        "section": "colors"
+      },
+      {
+        "name": "The Band Contrast Rule",
+        "body": "Text on a colour-group band uses white when white reaches a WCAG contrast ratio of 4.5:1 or more against the band, and ledger ink otherwise. Pick the colour by computing the ratio, never by eye.",
+        "section": "colors"
+      },
+      {
+        "name": "The Only Balances Go Big Rule",
+        "body": "Nothing but a money figure (cash, a bid, a bet or a slot result) goes above 26px. Hierarchy below that comes from weight (400–800), uppercase labels and ink versus faded ink.",
+        "section": "typography"
+      },
+      {
+        "name": "The Printer Rule",
+        "body": "Mono is only for what the passbook prints. UI copy, buttons, deed prices and table figures stay in Archivo with tabular figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ruled Not Raised Rule",
+        "body": "Group content with rules and tone changes. A row, block or table never becomes an elevated card.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** print every money move as a passbook line with a proof when the amount was calculated, and stamp it.",
+      "**Do** keep the cover green on the top bar and navigation, and keep content on guilloché paper.",
+      "**Do** rank by weight (400–800), uppercase 11.5px labels and ink versus faded ink before reaching for size.",
+      "**Do** keep figures in Archivo with tabular figures on, right-aligned in fixed-width columns.",
+      "**Do** show undo as a strike-through and a STORNO stamp in storno red.",
+      "**Do** choose text colour on group bands by WCAG ratio (≥ 4.5:1 for white, otherwise ink).",
+      "**Do** keep every interactive target at least 48dp and rows at least 52px."
+    ],
+    "donts": [
+      "**Don't** lay players out as a grid of tinted cards or add a floating action button.",
+      "**Don't** set anything but money figures (cash, bids, bets, slot results) above 26px.",
+      "**Don't** use JetBrains Mono outside passbook lines.",
+      "**Don't** use violet for navigation or primary actions, or red for anything but debt, danger or reversal.",
+      "**Don't** fill a non-active player's token or give that player a larger size.",
+      "**Don't** raise rows or blocks into elevated cards. Use rules and paper tone instead.",
+      "**Don't** show a group colour or token colour without the group's or player's name."
+    ]
+  }
+}

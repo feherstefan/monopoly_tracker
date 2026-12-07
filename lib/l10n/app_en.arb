@@ -1,0 +1,579 @@
+{
+  "@@locale": "en",
+  "appTitle": "Monopoly Passbook",
+  "navTable": "Table",
+  "navDeeds": "Deeds",
+  "navTrade": "Trade",
+  "navPassbook": "Passbook",
+  "roundN": "Round {n}",
+  "@roundN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "modeVanilla": "Vanilla",
+  "modeRomanian": "Mod Românesc",
+  "undo": "Undo",
+  "undoLast": "Undo last line",
+  "nothingToUndo": "Nothing to undo",
+  "cash": "Cash",
+  "netWorth": "Net worth",
+  "worth": "Worth",
+  "player": "Player",
+  "turnOf": "{name}'s turn",
+  "endTurnTo": "Pass to {name}",
+  "actionRent": "Pay rent",
+  "actionGo": "Pass GO",
+  "actionBuy": "Buy",
+  "actionTrade": "Trade",
+  "actionMore": "More",
+  "deedsCount": "{count, plural, =0{No deeds} =1{1 deed} other{{count} deeds}}",
+  "@deedsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "jailCardsCount": "{count, plural, =1{1 jail card} other{{count} jail cards}}",
+  "@jailCardsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inJail": "In jail",
+  "inDebt": "In debt",
+  "inDebtHint": "Mortgage, sell buildings, or declare bankruptcy.",
+  "bankrupt": "Bankrupt",
+  "auditRisk": "ANAF risk {pct}%",
+  "evadedAmount": "Hidden {amount}",
+  "pot": "Pot {amount}",
+  "macroActive": "{event} through round {round}",
+  "@macroActive": {
+    "placeholders": {
+      "event": {},
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "emptyPassbook": "Nothing printed yet. Every payment lands here with its math.",
+  "recentLines": "Latest in the passbook",
+  "seeAll": "Open passbook",
+  "setupTitle": "New game",
+  "setupPlayers": "Players",
+  "addPlayer": "Add player",
+  "playerNameHint": "Player {n}",
+  "@playerNameHint": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "removePlayer": "Remove",
+  "startingCash": "Starting cash",
+  "goSalary": "GO salary",
+  "gameMode": "Game mode",
+  "modeVanillaDesc": "Standard rules. A fast, honest bank.",
+  "modeRomanianDesc": "Income tax you can dodge, ANAF audits, șpagă, cămătari, păcănele. Your accountant has left the chat.",
+  "houseRules": "House rules",
+  "ruleFreeParking": "Free Parking pot",
+  "ruleFreeParkingDesc": "Fines and taxes pile into a jackpot.",
+  "ruleDoubleGo": "Double cash on exact GO",
+  "ruleDoubleGoDesc": "Landing right on GO pays twice.",
+  "ruleNoRentJail": "No rent in jail",
+  "ruleNoRentJailDesc": "A jailed owner collects nothing.",
+  "startGame": "Open the passbook",
+  "needTwoPlayers": "Add at least two players.",
+  "continueGame": "Continue game",
+  "newGame": "New game",
+  "newGameConfirm": "Close this passbook for good and start over?",
+  "cancel": "Cancel",
+  "confirm": "Confirm",
+  "done": "Done",
+  "language": "Language",
+  "settings": "Game menu",
+  "payRentTitle": "Who landed where?",
+  "payer": "Payer",
+  "property": "Property",
+  "diceTotal": "Dice total",
+  "payAmount": "Pay {amount}",
+  "pickDeed": "Pick a deed",
+  "noRentableDeeds": "Nobody owns anything yet.",
+  "buyTitle": "Buy a deed",
+  "buyFor": "Buy · {amount}",
+  "auction": "Auction",
+  "auctionTitle": "Auction · {property}",
+  "highBid": "High bid",
+  "noBids": "No bids yet",
+  "sellTo": "Sell to {name} · {amount}",
+  "@sellTo": {
+    "placeholders": {
+      "name": {},
+      "amount": {}
+    }
+  },
+  "timeLeft": "{s}s",
+  "@timeLeft": {
+    "placeholders": {
+      "s": {
+        "type": "int"
+      }
+    }
+  },
+  "allSold": "Every deed is owned.",
+  "moreTitle": "More moves",
+  "payTax": "Pay tax or fine",
+  "incomeTax": "Income tax",
+  "luxuryTax": "Luxury tax",
+  "otherAmount": "Other amount",
+  "receiveBank": "Collect from the bank",
+  "payPlayer": "Pay another player",
+  "claimPot": "Claim the pot · {amount}",
+  "goExact": "Landed exactly on GO",
+  "sendJail": "Go to jail",
+  "leaveJailPay": "Pay {amount} to leave jail",
+  "useJailCard": "Use a jail card",
+  "gainJailCard": "Got a jail card",
+  "declareBankruptcy": "Declare bankruptcy",
+  "bankruptTo": "Who is owed?",
+  "theBank": "The bank",
+  "bankruptConfirm": "{name} hands over every deed and coin. Only Undo can reverse it.",
+  "amount": "Amount",
+  "to": "To",
+  "from": "From",
+  "apply": "Apply",
+  "mortgaged": "Mortgaged",
+  "unowned": "Bank",
+  "rentNow": "Rent now {amount}",
+  "rentBlocked": "Paperwork until round {round}",
+  "@rentBlocked": {
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "rentBase": "Rent",
+  "rentHouses": "{n, plural, =1{1 house} other{{n} houses}}",
+  "@rentHouses": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "rentHotel": "Hotel",
+  "houseCost": "Each house {amount}",
+  "mortgageValue": "Mortgage {amount}",
+  "deedMortgage": "Mortgage · +{amount}",
+  "deedUnmortgage": "Lift mortgage · −{amount}",
+  "deedBuild": "Build · −{amount}",
+  "deedSell": "Sell building · +{amount}",
+  "deedFaraFactura": "Fără factură · −{amount}",
+  "faraFacturaHint": "25% off, no receipt. ANAF risk +15%.",
+  "utilOne": "One utility: dice × 4",
+  "utilBoth": "Both utilities: dice × 10",
+  "filterAll": "All",
+  "filterBank": "Bank",
+  "tradeTitle": "Trade",
+  "tradeGives": "{name} gives",
+  "tradeExecute": "Swap everything",
+  "tradeDone": "Trade printed",
+  "tradeEmpty": "Pick what each side hands over.",
+  "jailCards": "Jail cards",
+  "roSection": "Shady business",
+  "camatar": "Cămătar",
+  "camatarDesc": "15% a round, no questions asked. Miss two payments and the boys take your cheapest street.",
+  "camatarCap": "Max today {amount}",
+  "borrow": "Borrow {amount}",
+  "repay": "Repay",
+  "repayAmount": "Repay {amount}",
+  "loanOwes": "Owes {amount} · {rate}%/round",
+  "@loanOwes": {
+    "placeholders": {
+      "amount": {},
+      "rate": {
+        "type": "int"
+      }
+    }
+  },
+  "playerLoan": "Player loan",
+  "lender": "Lender",
+  "borrower": "Borrower",
+  "ratePerRound": "Interest per round (%)",
+  "lend": "Lend {amount}",
+  "loans": "Loans",
+  "ciordeala": "Ciordeală",
+  "ciordealaDesc": "45% to lift 12% of their cash (max 250). Get caught and you pay them.",
+  "victim": "Mark",
+  "attempt": "Try it",
+  "cooldown": "Hands still shaking, {n} more rounds",
+  "@cooldown": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "shielded": "Watching their pockets",
+  "stoleOk": "Clean lift! {amount} from {name}.",
+  "@stoleOk": {
+    "placeholders": {
+      "amount": {},
+      "name": {}
+    }
+  },
+  "stoleFail": "Caught red-handed! You pay {name} {amount}.",
+  "@stoleFail": {
+    "placeholders": {
+      "name": {},
+      "amount": {}
+    }
+  },
+  "pacanele": "Păcănele",
+  "pacaneleDesc": "57% lose · 40% double · 3% JACKPOT ×4. One spin a turn.",
+  "bet": "Bet",
+  "spin": "Spin · {amount}",
+  "maxBet": "Max bet {amount}",
+  "slotLose": "The machine thanks you for your contribution. −{amount}",
+  "slotWin": "DUBLU! +{amount}",
+  "slotJackpot": "JACKPOT!!! +{amount}. Nobody tell ANAF.",
+  "taxPromptTitle": "{name} pocketed {rent} in rent",
+  "@taxPromptTitle": {
+    "placeholders": {
+      "name": {},
+      "rent": {}
+    }
+  },
+  "taxPromptBody": "ANAF wants its cut: {tax}. Declare like a model citizen… or not?",
+  "declare": "Declare · pay {tax}",
+  "evade": "Evade · risk +10%",
+  "auditTitle": "ANAF IS AT THE DOOR",
+  "auditBody": "{name}, they found {evaded} you \"forgot\" to declare. Fine: {fine}.",
+  "@auditBody": {
+    "placeholders": {
+      "name": {},
+      "evaded": {},
+      "fine": {}
+    }
+  },
+  "payFine": "Pay the fine · {fine}",
+  "bribe": "Șpagă · {cost} · {chance}% odds",
+  "@bribe": {
+    "placeholders": {
+      "cost": {},
+      "chance": {
+        "type": "int"
+      }
+    }
+  },
+  "bribeHint": "Fail and you pay both, then go to jail.",
+  "auditCleanTitle": "ANAF audit: clean",
+  "auditCleanBody": "They went through everything {name} owns and found nothing. Suspicious. Risk back to 5%.",
+  "dosarTitle": "Dosar cu șină!",
+  "dosarBody": "The file for {property} is missing a stamp. Pay {fee}, or it collects no rent for a full round.",
+  "@dosarBody": {
+    "placeholders": {
+      "property": {},
+      "fee": {}
+    }
+  },
+  "payStamp": "Pay the stamp · {fee}",
+  "waitRound": "Wait it out",
+  "macroInflation": "Inflation",
+  "macroInflationBody": "Prices up 20%. GO pays more, fines and taxes cost more. Two rounds.",
+  "macroRateHike": "ROBOR goes brrr",
+  "macroRateHikeBody": "Interest on every loan doubles. Two rounds.",
+  "macroBlackFriday": "Black Friday",
+  "macroBlackFridayBody": "The next property bought is 15% off. First come, first served.",
+  "gotIt": "Got it",
+  "errInsufficientCash": "Not enough cash.",
+  "errInvalidAmount": "Enter an amount above zero.",
+  "errSamePlayer": "Pick two different players.",
+  "errPlayerBankrupt": "That player is bankrupt.",
+  "errAlreadyOwned": "Someone already owns that.",
+  "errNotOwner": "That deed belongs to someone else.",
+  "errNotStreet": "Only streets take buildings.",
+  "errIncompleteSet": "Own the whole colour set first.",
+  "errGroupMortgaged": "Lift the mortgages in this set first.",
+  "errUnevenBuilding": "Build evenly across the set.",
+  "errMaxBuildings": "Already has a hotel.",
+  "errNoBuildings": "Nothing to sell here.",
+  "errGroupHasBuildings": "Sell the buildings in this set first.",
+  "errAlreadyMortgaged": "Already mortgaged.",
+  "errNotMortgaged": "Not mortgaged.",
+  "errDiceRequired": "Enter the dice total (2–12).",
+  "errTradeInvalid": "The trade is empty.",
+  "errNotRomanian": "Only in Mod Românesc.",
+  "errPromptMissing": "That decision was already made.",
+  "errNoJailCard": "No jail card to use.",
+  "errNotInJail": "Not in jail.",
+  "errLoanAlreadyActive": "Pay off the cămătar before borrowing again.",
+  "errLoanOverCap": "The cămătar won't lend that much.",
+  "errGamblingWithLoan": "No gambling on borrowed money.",
+  "errGamblingTooPoor": "Need at least 100 cash to play.",
+  "errAlreadySpun": "One spin a turn.",
+  "errBetTooHigh": "Bet over the limit.",
+  "errThiefCooldown": "Lay low for a few rounds.",
+  "errVictimShielded": "They're watching their pockets.",
+  "lgGameStarted": "Passbook opened",
+  "lgGo": "{name} passed GO",
+  "lgGoExact": "{name} landed on GO",
+  "lgRent": "{from} → {to} · {property}",
+  "@lgRent": {
+    "placeholders": {
+      "from": {},
+      "to": {},
+      "property": {}
+    }
+  },
+  "lgPurchase": "{name} bought {property}",
+  "@lgPurchase": {
+    "placeholders": {
+      "name": {},
+      "property": {}
+    }
+  },
+  "lgAuction": "{name} won {property} at auction",
+  "@lgAuction": {
+    "placeholders": {
+      "name": {},
+      "property": {}
+    }
+  },
+  "lgBuildHouse": "{name} built on {property}",
+  "@lgBuildHouse": {
+    "placeholders": {
+      "name": {},
+      "property": {}
+    }
+  },
+  "lgBuildHotel": "{name} put a hotel on {property}",
+  "@lgBuildHotel": {
+    "placeholders": {
+      "name": {},
+      "property": {}
+    }
+  },
+  "lgSell": "{name} sold a building on {property}",
+  "@lgSell": {
+    "placeholders": {
+      "name": {},
+      "property": {}
+    }
+  },
+  "lgMortgage": "{name} mortgaged {property}",
+  "@lgMortgage": {
+    "placeholders": {
+      "name": {},
+      "property": {}
+    }
+  },
+  "lgUnmortgage": "{name} lifted the mortgage on {property}",
+  "@lgUnmortgage": {
+    "placeholders": {
+      "name": {},
+      "property": {}
+    }
+  },
+  "lgTransfer": "{from} → {to}",
+  "@lgTransfer": {
+    "placeholders": {
+      "from": {},
+      "to": {}
+    }
+  },
+  "lgBankPayout": "Bank → {name}",
+  "lgBankPayment": "{name} → Bank",
+  "lgTax": "{name} paid a tax",
+  "lgPotClaim": "{name} claimed the pot",
+  "lgTrade": "{a} ⇄ {b} trade",
+  "@lgTrade": {
+    "placeholders": {
+      "a": {},
+      "b": {}
+    }
+  },
+  "lgJailIn": "{name} went to jail",
+  "lgJailOut": "{name} paid out of jail",
+  "lgJailCardGained": "{name} got a jail card",
+  "lgJailCardUsed": "{name} used a jail card",
+  "lgBankruptcy": "{name} went bankrupt",
+  "lgTaxDeclared": "{name} declared rent tax",
+  "lgTaxEvaded": "{name} dodged rent tax",
+  "lgFaraFactura": "{name} built fără factură",
+  "lgAuditClean": "ANAF audited {name}: clean",
+  "lgAuditFine": "{name} paid the ANAF fine",
+  "lgBribeOk": "{name}'s șpagă worked",
+  "lgBribeFail": "{name}'s șpagă failed",
+  "lgCamatar": "{name} borrowed from the cămătar",
+  "lgInterest": "{name} paid loan interest",
+  "lgMissed": "{name} missed a loan payment",
+  "lgSeizure": "The cămătar seized {property}",
+  "lgRepaid": "{name} repaid a loan",
+  "lgP2p": "{from} lent to {to}",
+  "@lgP2p": {
+    "placeholders": {
+      "from": {},
+      "to": {}
+    }
+  },
+  "lgPickOk": "{thief} pickpocketed {victim}",
+  "@lgPickOk": {
+    "placeholders": {
+      "thief": {},
+      "victim": {}
+    }
+  },
+  "lgPickFail": "{thief} got caught by {victim}",
+  "@lgPickFail": {
+    "placeholders": {
+      "thief": {},
+      "victim": {}
+    }
+  },
+  "lgSlot": "{name} spun the păcănele",
+  "lgDosarStamp": "{name} paid the dosar stamp",
+  "lgDosarWait": "{property} waits on paperwork",
+  "lgMacro": "Macro event: {event}",
+  "prBase": "base rent",
+  "prFullSet": "2× full set · base {base}",
+  "prHouses": "{n, plural, =1{1 house} other{{n} houses}}",
+  "@prHouses": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "prHotel": "hotel",
+  "prRailroads": "{n, plural, =1{1 railroad} other{{n} railroads}}",
+  "@prRailroads": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "prUtility": "dice {dice} × {mult}",
+  "@prUtility": {
+    "placeholders": {
+      "dice": {
+        "type": "int"
+      },
+      "mult": {
+        "type": "int"
+      }
+    }
+  },
+  "prMortgaged": "mortgaged · no rent",
+  "prJail": "owner in jail · no rent",
+  "prDosar": "paperwork pending · no rent",
+  "prUnmortgage": "{value} + 10% interest",
+  "prDiscount": "Black Friday · list {list}",
+  "prRisk": "ANAF risk now {risk}%",
+  "@prRisk": {
+    "placeholders": {
+      "risk": {
+        "type": "int"
+      }
+    }
+  },
+  "prFine": "hidden {evaded} × 2 + 100",
+  "prBribeOk": "{chance}% odds · fine {fine} waived",
+  "@prBribeOk": {
+    "placeholders": {
+      "chance": {
+        "type": "int"
+      },
+      "fine": {}
+    }
+  },
+  "prBribeFail": "bribe {bribe} + fine {fine} · off to jail",
+  "@prBribeFail": {
+    "placeholders": {
+      "bribe": {},
+      "fine": {}
+    }
+  },
+  "prBet": "bet {bet}",
+  "prRate": "{rate}% per round",
+  "@prRate": {
+    "placeholders": {
+      "rate": {
+        "type": "int"
+      }
+    }
+  },
+  "prMissed": "{rate}% compounded · miss #{n}",
+  "@prMissed": {
+    "placeholders": {
+      "rate": {
+        "type": "int"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "prLeft": "{amount} left",
+  "prPaidOff": "paid off",
+  "prBuildings": "buildings sold for {amount}",
+  "prUntil": "no rent through round {round}",
+  "@prUntil": {
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "prTaxBase": "base {base} + inflation",
+  "prOnRent": "15% of {rent}",
+  "prTrade": "{a} ⇄ {b}",
+  "@prTrade": {
+    "placeholders": {
+      "a": {},
+      "b": {}
+    }
+  },
+  "grpBrown": "Brown",
+  "grpLightBlue": "Light blue",
+  "grpPink": "Pink",
+  "grpOrange": "Orange",
+  "grpRed": "Red",
+  "grpYellow": "Yellow",
+  "grpGreen": "Green",
+  "grpDarkBlue": "Dark blue",
+  "grpRailroad": "Railroads",
+  "grpUtility": "Utilities",
+  "stampPaid": "PLĂTIT",
+  "stampIn": "ÎNCASAT",
+  "stampAnaf": "ANAF",
+  "stampStorno": "STORNO",
+  "stampSeized": "SECHESTRU",
+  "stampDosar": "DOSAR",
+  "prHid": "hid {amount} · ANAF risk now {risk}%",
+  "prFaraFactura": "no receipt · saved {saved} · ANAF risk now {risk}%",
+  "@prHid": {
+    "placeholders": {
+      "amount": {},
+      "risk": {
+        "type": "int"
+      }
+    }
+  },
+  "@prFaraFactura": {
+    "placeholders": {
+      "saved": {},
+      "risk": {
+        "type": "int"
+      }
+    }
+  }
+}

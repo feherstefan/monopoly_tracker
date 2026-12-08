@@ -9,13 +9,14 @@ Product: **Carnet**, "Carnet: Board Game Banker" (RO "Carnet: Bancherul de joc")
 |---|---|---|
 | App: Vanilla + Mod Românesc, EN/RO, CEC passbook UI | `lib/` | done; `flutter analyze` clean |
 | LAN multiplayer: host/join over Wi-Fi, per-phone privacy | `lib/net`, `lib/state/backends.dart` | done |
-| Tests | `test/`: 170 passing (engine math, guardrails, loans, ANAF roll distribution, bankruptcy, commands, LAN integration, widget flows) | done |
+| Tests | `test/`: 180 passing (engine math, guardrails, loans, ANAF roll distribution, bankruptcy, commands, LAN integration, widget flows) | done |
 | Android release | `build/app/outputs/bundle/release/app-release.aab`, signed with the upload key | done |
 | Design system | `DESIGN.md`, `.impeccable/design.json` | done |
 | Promo video | `promo-video/`: 4 renders (EN/RO × 9:16/16:9, about 43 s) with ElevenLabs voice | done |
 | Store kit | `store-launch/`: metadata, 28 screenshots, icon, feature graphic, legal, compliance, review notes | done |
 | Marketing | `marketing/`: landing page, social pack, press pitch | done |
 | App icon | wired into Android (adaptive + monochrome), iOS, macOS, web | done |
+| Carnet Plus (one-time unlock of Mod Românesc; first game free; host-only for Wi-Fi play) | `lib/data/billing.dart`, `lib/state/plus.dart`, `lib/ui/sheets/plus_sheet.dart`; product setup in `store-launch/iap/README.md` | done; store products not created yet |
 
 ## Commands
 ```bash
@@ -44,11 +45,13 @@ python3 store-launch/metadata/validate_lengths.py
 5. **Decisions:**
    - The repo name `monopoly_tracker` contains the trademark. Rename it, or leave the store "marketing URL" empty.
    - The "Classic street names" setting (off by default) still ships the US names. Keep it for players who want names that match their board, or remove it before submitting.
-6. **Watch the promo videos once** (`promo-video/out/*.mp4`); they were checked frame by frame, not played in real time.
+6. **Carnet Plus:** accept Apple's Paid Apps agreement, set up a Play payments profile, create the `carnet_plus` product on both stores and test a sandbox purchase (`store-launch/iap/README.md`). Selling it most likely makes you an EU "trader", which puts a contact address on the store page; decide which address first.
+7. **Watch the promo videos once** (`promo-video/out/*.mp4`); they were checked frame by frame, not played in real time.
 
 ## Not verified
 - No physical device or emulator run: checks used the web build, widget tests and LAN tests on localhost. LAN play has not been tried across two real phones.
+- Carnet Plus never ran against a real store: covered by unit/widget tests with a fake store and a web run with the demo store. The `in_app_purchase` calls need a sandbox purchase on a device.
 - Store age ratings are expected values (Apple 13+, IARC PEGI 12 / Teen), not computed by the store tools.
 
 ## History
-f1e9ab1 rebuild · c4c99f7 rename · f7bc8fb DESIGN.md · e1a6773 signing · 46dadc6 marketing · 1aea14b LAN + tests · f199433 original street names · 0f1cf56 store kit + icon · 89fe88e promo video
+f1e9ab1 rebuild · c4c99f7 rename · f7bc8fb DESIGN.md · e1a6773 signing · 46dadc6 marketing · 1aea14b LAN + tests · f199433 original street names · 0f1cf56 store kit + icon · 89fe88e promo video · Carnet Plus

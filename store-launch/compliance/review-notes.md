@@ -9,7 +9,9 @@ Owner: the LAN steps match the shipped "Play together" flow (Host / Join, Bonjou
 ## Apple App Review: notes (English)
 
 ```text
-Carnet is a free banker app for physical property-trading board games played in person. One shared phone replaces the paper money. No login, no accounts, no ads, no in-app purchases, no analytics, no network server. All amounts are play money with no real-world value.
+Carnet is a free-to-download banker app for physical property-trading board games played in person. One shared phone replaces the paper money. No login, no accounts, no ads, no subscriptions, no analytics, no network server. All amounts are play money with no real-world value.
+
+IN-APP PURCHASE: Carnet Plus (carnet_plus, non-consumable) unlocks Mod Românesc. Each device gets one Mod Românesc game free, so step 5 below works without buying. To see the purchase: start a second Mod Românesc game (Menu > New game > Mod Românesc), or tap the menu item "Carnet Plus". The sheet has "Unlock for <price>" and "Restore purchase". Plus buys rules only, never in-game money; Vanilla Mode is free in full.
 
 HOW TO TEST (about 3 minutes)
 1. Launch. On "New game", type at least two player names (e.g. Ana, Bogdan). Leave "Vanilla" selected and tap "Open the passbook" (the start button).
@@ -47,7 +49,9 @@ Contact: Stefan Feher, stefanflorinf@gmail.com
 ## Google Play review: notes (English)
 
 ```text
-Carnet is a free banker app for physical property-trading board games played in person. No login or account is needed: all functionality is available immediately. No ads, no in-app purchases, no data collection, no server. All amounts are play money with no real value; the app has no financial features.
+Carnet is a free-to-download banker app for physical property-trading board games played in person. No login or account is needed: all functionality is available immediately. No ads, no subscriptions, no data collection, no server. All amounts are play money with no real value; the app has no financial features.
+
+IN-APP PURCHASE: Carnet Plus (carnet_plus, one-time product) unlocks Mod Românesc. Each device gets one Mod Românesc game free, so step 5 below works without buying. To see the purchase: start a second Mod Românesc game (Menu > New game > Mod Românesc), or tap the menu item "Carnet Plus". The sheet has "Unlock for <price>" and "Restore purchase". Plus buys rules only, never in-game money; Vanilla Mode is free in full.
 
 To test: on "New game" enter two or more player names and tap "Open the passbook". Use Pay rent, Pass GO, Buy/Auction, Trade and More on the Table tab; the Passbook tab lists every movement and "Undo last line" reverses it (STORNO stamp). Menu (•••) > New game > "Mod Românesc" enables the satirical Romanian mode: rent tax declare/evade, "Fără factură" builds on the Deeds tab, ANAF audits every 3 rounds with an optional "Șpagă" bribe, and the "Shady business" row (Cămătar loans, Ciordeală pickpocketing, Păcănele slot machine).
 
@@ -67,7 +71,9 @@ Contact: Stefan Feher, stefanflorinf@gmail.com
 Ambele magazine cer notele în engleză; varianta de mai jos e pentru referința proprietarului sau pentru recenzenți vorbitori de română.
 
 ```text
-Carnet este o aplicație gratuită de bancher pentru jocuri de societate fizice cu proprietăți, jucate față în față. Un singur telefon înlocuiește banii de hârtie. Fără cont, fără reclame, fără achiziții în aplicație, fără colectare de date, fără server. Toate sumele sunt bani de joc, fără valoare reală.
+Carnet este o aplicație gratuită de bancher pentru jocuri de societate fizice cu proprietăți, jucate față în față. Un singur telefon înlocuiește banii de hârtie. Fără cont, fără reclame, fără abonamente, fără colectare de date, fără server. Toate sumele sunt bani de joc, fără valoare reală.
+
+ACHIZIȚIE ÎN APLICAȚIE: Carnet Plus (carnet_plus, plată unică) deblochează Modul Românesc. Fiecare dispozitiv primește un joc gratuit în Modul Românesc, deci testul funcționează fără cumpărare. Pentru a vedea achiziția: pornește un al doilea joc în Modul Românesc sau alege „Carnet Plus” din meniu. Plus cumpără doar reguli, niciodată bani din joc; Modul Clasic e gratuit în întregime.
 
 Testare: la „Joc nou” scrie cel puțin două nume, apasă „Deschide carnetul”. Pe fila Masa: Plătește chirie, Trece de START, Cumpără/Licitație, Schimb, Mai mult. Fila Carnet arată fiecare mișcare, iar „Anulează ultima linie” o întoarce exact (ștampila STORNO). Meniu (•••) > Joc nou > „Mod Românesc”: impozit pe chirie declarat sau ocolit, construcții „Fără factură” în fila Titluri, control ANAF la fiecare 3 runde cu „Șpagă” opțională, plus rândul „Afaceri dubioase” (Cămătar, Ciordeală, Păcănele).
 

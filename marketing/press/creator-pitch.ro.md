@@ -60,7 +60,7 @@ Salut, {Nume}! Revin scurt cu Carnet, aplicația gratuită de bancă pentru boar
 | **Ce este** | O aplicație care ține banca la jocurile fizice cu proprietăți |
 | **Platforme** | iOS și Android |
 | **Disponibilitate** | Vine în App Store și pe Google Play |
-| **Preț** | Gratuit |
+| **Preț** | Gratuit la descărcare. Mod Românesc: primul joc gratuit, apoi Carnet Plus, o achiziție unică în aplicație |
 | **Reclame / cumpărături în aplicație** | Niciuna |
 | **Cont** | Nu e nevoie |
 | **Date colectate** | Niciuna. Jocul se salvează pe telefon |

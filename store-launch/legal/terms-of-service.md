@@ -9,7 +9,9 @@ By installing or using Carnet you agree to these terms. If you do not agree, ple
 
 ## 1. What Carnet is
 
-Carnet is a free companion app that keeps the bank for physical property-trading board games played in person. You still need your own board, dice and tokens. Carnet is not a game publisher's product and does not include any board game itself.
+Carnet is a companion app that keeps the bank for physical property-trading board games played in person. You still need your own board, dice and tokens. Carnet is not a game publisher's product and does not include any board game itself.
+
+Carnet is free to download, and Vanilla Mode is free in full. Mod Românesc can be played free once per device; after that it is unlocked by **Carnet Plus**, a one-time in-app purchase (no subscription). Carnet Plus is sold by Apple through the App Store or by Google through Google Play, under their terms, including their refund policies. It unlocks Mod Românesc for the store account that bought it, and can be restored on that account's other devices with "Restore purchase". Players who join a game over local Wi-Fi do not need it: only the device that starts the game does.
 
 ## 2. Licence
 
@@ -17,7 +19,7 @@ I grant you a personal, non-exclusive, non-transferable, revocable licence to us
 
 ## 3. Play money only
 
-All money, loans, fines, bribes and winnings in Carnet are **fictional in-game amounts with no real-world value**. They cannot be bought, sold, cashed out or exchanged for anything. Carnet has no in-app purchases and offers no real-money gambling. The Păcănele slot machine in Mod Românesc is a simulation that uses only in-game money.
+All money, loans, fines, bribes and winnings in Carnet are **fictional in-game amounts with no real-world value**. They cannot be bought, sold, cashed out or exchanged for anything. Carnet Plus unlocks game rules only; it never buys in-game money, and Carnet offers no real-money gambling. The Păcănele slot machine in Mod Românesc is a simulation that uses only in-game money.
 
 ## 4. Satire
 

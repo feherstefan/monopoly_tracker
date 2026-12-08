@@ -60,7 +60,7 @@ Hi {Name}, a quick follow-up on Carnet, the free board game bank app. Happy to s
 | **What it is** | A companion app that acts as the bank for physical property-trading board games |
 | **Platforms** | iOS and Android |
 | **Availability** | Coming to the App Store and Google Play |
-| **Price** | Free |
+| **Price** | Free to download. Mod Românesc: first game free, then Carnet Plus, a one-time in-app purchase |
 | **Ads / in-app purchases** | None |
 | **Accounts** | None needed |
 | **Data collection** | None. Games are saved on the device |

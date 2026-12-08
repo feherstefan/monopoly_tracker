@@ -47,7 +47,11 @@ Nu partajez, nu vând, nu închiriez și nu schimb date, pentru că nu am niciun
 
 ## 5. Magazinele de aplicații și găzduirea
 
-Apple (App Store) și Google (Google Play) prelucrează date conform propriilor politici atunci când cauți, descarci sau actualizezi aplicații. Dacă ai ales în setările dispozitivului să trimiți diagnostice dezvoltatorilor, Apple sau Google îmi pot arăta în consolele lor statistici agregate și anonime despre erori și utilizare. Carnet nu adaugă nimic la acestea. Dacă folosești o versiune web, site-ul care o servește poate păstra jurnale standard de server, conform politicii propriului furnizor de găzduire.
+Apple (App Store) și Google (Google Play) prelucrează date conform propriilor politici atunci când cauți, descarci sau actualizezi aplicații. Dacă ai ales în setările dispozitivului să trimiți diagnostice dezvoltatorilor, Apple sau Google îmi pot arăta în consolele lor statistici agregate și anonime despre erori și utilizare. Carnet nu adaugă nimic la acestea.
+
+Dacă cumperi Carnet Plus, achiziția este gestionată în întregime de Apple sau Google: datele tale de plată și contul de magazin nu ajung niciodată la Carnet sau la mine. Magazinul îi spune aplicației doar că deții Carnet Plus, iar aplicația păstrează acest singur fapt în stocarea locală de pe dispozitivul tău, alături de o notă dacă jocul gratuit în Modul Românesc a fost jucat. Niciuna nu este trimisă nicăieri. Pe Android, Carnet întreabă Google Play la pornire dacă Plus a fost cumpărat înainte, ca o reinstalare să se deblocheze singură.
+
+Dacă folosești o versiune web, site-ul care o servește poate păstra jurnale standard de server, conform politicii propriului furnizor de găzduire.
 
 ## 6. Confidențialitatea copiilor
 

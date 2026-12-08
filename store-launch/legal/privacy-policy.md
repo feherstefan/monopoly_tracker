@@ -47,7 +47,11 @@ I do not share, sell, rent or trade any data, because I do not have any.
 
 ## 5. App stores and hosting
 
-Apple (App Store) and Google (Google Play) process data under their own privacy policies when you browse, download or update apps. If you have opted in to share diagnostics with app developers in your device settings, Apple or Google may show me aggregated, anonymous crash and usage statistics in their developer consoles. Carnet adds nothing to that. If you use a web build, the website that serves it may keep standard server logs under its host's own policy.
+Apple (App Store) and Google (Google Play) process data under their own privacy policies when you browse, download or update apps. If you have opted in to share diagnostics with app developers in your device settings, Apple or Google may show me aggregated, anonymous crash and usage statistics in their developer consoles. Carnet adds nothing to that.
+
+If you buy Carnet Plus, the purchase is handled entirely by Apple or Google: your payment details and store account never reach Carnet or me. The store only tells the app that Carnet Plus is owned, and the app keeps that one fact in its local storage on your device, next to a note of whether the free Mod Românesc game has been played. Neither is sent anywhere. On Android, Carnet asks Google Play at start-up whether Plus was bought before, so a reinstall unlocks by itself.
+
+If you use a web build, the website that serves it may keep standard server logs under its host's own policy.
 
 ## 6. Children's privacy
 

@@ -26,6 +26,7 @@ Future<void> pumpApp(WidgetTester tester, {GameState? saved}) async {
     overrides: [
       boardProvider.overrideWithValue(classic),
       storageProvider.overrideWithValue(GameStorage(prefs)),
+      billingProvider.overrideWithValue(FakeBilling()),
     ],
     child: const CarnetApp(),
   ));

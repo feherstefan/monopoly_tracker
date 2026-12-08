@@ -11,8 +11,10 @@ import '../domain/models/prompt.dart';
 import '../net/lan_client.dart';
 import '../net/lan_services.dart';
 import 'backends.dart';
+import 'plus.dart';
 
 export 'backends.dart';
+export 'plus.dart';
 
 /// Both name sets of the board. Overridden in `main()` once assets load.
 final boardVariantsProvider = Provider<({Board carnet, Board classic})>(
@@ -111,8 +113,19 @@ class GameController extends Notifier<GameSession?> {
         _ => null,
       };
 
-  void start(List<String> names, GameSettings settings) =>
-      _local?.start(names, settings);
+  /// Opens a new game on this device. Romanian Mode needs Carnet Plus or
+  /// the free game, which this spends; false if neither is left.
+  bool start(List<String> names, GameSettings settings) {
+    final local = _local;
+    if (local == null) return false;
+    if (settings.mode == GameMode.romanian) {
+      final plus = ref.read(plusProvider.notifier);
+      if (!ref.read(plusProvider).canStartRomanian) return false;
+      plus.useTrial();
+    }
+    local.start(names, settings);
+    return true;
+  }
 
   /// Runs one command as a single undoable step (on the host, if joined).
   Future<CommandOutcome> submit(GameCommand command) =>

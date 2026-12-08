@@ -15,6 +15,13 @@ val keystoreProperties = Properties().apply {
 }
 
 android {
+    // Release lint crashes inside AGP's own Java parser on the
+    // in_app_purchase_android plugin (NoSuchMethodError in JavaDocParser),
+    // so skip the release-only lint pass. `flutter analyze` still runs.
+    lint {
+        checkReleaseBuilds = false
+    }
+
     namespace = "com.feherstefan.carnet"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion

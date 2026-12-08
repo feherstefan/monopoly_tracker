@@ -6,7 +6,7 @@ Paste each fenced block into the matching App Store Connect field. Lengths are c
 - SKU (suggested): `carnet-ios-001`
 - Primary language: English (U.S.). Add Romanian as a second localization (`app-store.ro.md`).
 - Developer / seller name: Stefan Feher
-- Price: Free. In-app purchases: none.
+- Price: Free. In-app purchase: **Carnet Plus** (`carnet_plus`, non-consumable; see `../iap/README.md`).
 
 ### Name
 <!-- limit: 30 -->
@@ -57,12 +57,13 @@ A loud, satirical Romanian economy layered on top of the standard rules. The jok
 • Păcănele: a slot machine that uses in-game play money only, locked while you owe a loan shark or hold under 100
 • Dosar cu Șină: bureaucracy delays
 • ROBOR events that shake the whole economy
+Your first Mod Românesc game is free. Carnet Plus, a one-time purchase, keeps it for good, and only the host's phone needs it.
 
 Play together over local Wi-Fi
 One phone hosts the bank; the others join on the same Wi-Fi, found automatically nearby or with the host's address and a 4-digit room code. Each phone can sit as one player and keep its own Mod Românesc secrets (hidden cash, ANAF risk) to itself. Undo stays with the host. Phones talk directly to each other: no internet server, no account.
 
 Private by design
-No accounts, no ads, no in-app purchases, no analytics, no tracking. Your games are stored only on your device. The optional local Wi-Fi mode talks only to devices on your own network.
+No accounts, no ads, no subscriptions, no analytics, no tracking. Your games are stored only on your device. The optional local Wi-Fi mode talks only to devices on your own network.
 
 English and Romanian. Light and dark themes.
 

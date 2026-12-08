@@ -36,6 +36,7 @@ Never invent prices, user counts, testimonials, ratings, press quotes or awards.
 ## Brand rules
 
 - **Trademarks:** never write the name of any commercial board game or its publisher, hashtags included. Say "board game night" or "property-trading board games" ("seară de board games", "jocuri cu proprietăți").
+- **Price:** the app and Vanilla Mode are free; Mod Românesc is free for the first game, then Carnet Plus (one-time in-app purchase, no subscription; only the host's phone needs it). EU consumer rules say "free" next to an app with in-app purchases must not mislead, so any copy that calls Mod Românesc free says "first game".
 - **Satire:** Mod Românesc makes fun of bureaucracy and economic clichés, never of Romanians as a people. Keep it affectionate. If someone is offended, thank them, explain, and point to Vanilla. Don't argue.
 - **Visual world:** CEC savings passbook. Bottle green #0F4D3A, mint paper #E4EEE6, violet stamp ink #5B3A8C, storno red #B3261E. Archivo + JetBrains Mono. Rubber stamps PLĂTIT / ÎNCASAT / ANAF / STORNO.
 - **Romanian:** comma-below diacritics only (ș ț, not ş ţ).

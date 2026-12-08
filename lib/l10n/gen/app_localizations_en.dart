@@ -1332,4 +1332,61 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get classicNamesDesc =>
       'Show the US street names printed on the classic board, to match yours. Same prices and rents either way.';
+
+  @override
+  String get plusTitle => 'Carnet Plus';
+
+  @override
+  String get plusPitch =>
+      'Mod Românesc, for good. One payment. No subscription, no ads.';
+
+  @override
+  String get plusPerkRules =>
+      'Every Mod Românesc rule: the 15% rent tax you can dodge, ANAF audits, șpagă, cămătari, păcănele, the dosar cu șină and ROBOR.';
+
+  @override
+  String get plusPerkTable =>
+      'Only the host needs it. Everyone who joins over Wi-Fi plays Mod Românesc too.';
+
+  @override
+  String get plusPerkVanilla =>
+      'Vanilla Mode stays free, with everything in it.';
+
+  @override
+  String plusBuy(String price) {
+    return 'Unlock for $price';
+  }
+
+  @override
+  String get plusBuyNoPrice => 'Unlock Carnet Plus';
+
+  @override
+  String get plusRestore => 'Restore purchase';
+
+  @override
+  String get plusOwned => 'Carnet Plus is unlocked on this device. Mulțumim!';
+
+  @override
+  String get plusTrialNote => 'Your first Mod Românesc game is on the house.';
+
+  @override
+  String get plusTrialUsed =>
+      'You\'ve played your free Mod Românesc game. Carnet Plus keeps it going.';
+
+  @override
+  String get plusPending =>
+      'The purchase is waiting for approval. Mod Românesc unlocks once the store confirms it.';
+
+  @override
+  String get plusFailed => 'Couldn\'t reach the store. Try again in a moment.';
+
+  @override
+  String get plusNothingToRestore =>
+      'No Carnet Plus purchase found for this store account.';
+
+  @override
+  String get plusBadgeTrial => '1st game free';
+
+  @override
+  String get plusStampOwned => 'ACHITAT';
 }

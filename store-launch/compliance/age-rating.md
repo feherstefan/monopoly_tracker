@@ -3,7 +3,8 @@
 Answers for every questionnaire both stores ask before release. Where a store computes the result itself, the "expected" value is what these answers should produce; the store's computed value is the one that counts.
 
 Facts these answers rest on (check them against the final build before submitting):
-- No accounts, no ads, no in-app purchases, no analytics or crash-reporting SDKs, no servers. Games are saved in local storage on the device.
+- One in-app purchase: Carnet Plus, a non-consumable unlock for Mod Românesc. No consumables, no currency, no loot boxes.
+- No accounts, no ads, no analytics or crash-reporting SDKs, no servers. Games are saved in local storage on the device.
 - Optional LAN mode ("Play together"): devices on the same Wi-Fi exchange game state directly over plain WebSocket + Bonjour/mDNS (`_carnet._tcp`). No internet traffic. No chat or free-text messaging: the only typed text that travels is player names.
 - Mod Românesc contains **Păcănele**, a slot machine played with in-game play money only (57% lose / 40% pays 2× / 3% pays 4×; one spin a turn; blocked while the player owes a loan shark or holds under 100). No real money can enter or leave. No prizes.
 - Satire of bribery (Șpagă), tax evasion, loan sharks and pickpocketing, all as cartoonish game mechanics with no violence or crude language.
@@ -68,7 +69,7 @@ Play Console > Policy > App content > Content rating. Category: **Game**.
 | Miscellaneous: crude/discriminatory content | No |
 | Users interact or exchange content (chat, UGC, sharing)? | **No**. The LAN mode syncs game state between devices in the same room; there is no chat, no free-text messaging, no public sharing. If a future version adds chat or nicknames visible beyond the local table, change this to Yes. |
 | Shares the user's physical location with others | No |
-| Allows purchase of digital goods | No |
+| Allows purchase of digital goods | **Yes**: one non-consumable, Carnet Plus, which unlocks Mod Românesc. It never sells in-game money, chances or items for Păcănele. |
 | Unrestricted internet access (web browser, search) | No |
 | Is the app a web browser or search engine? | No |
 | If the questionnaire asks about references to crime or illegal activity | **Yes, mild and satirical**: bribery and tax evasion presented as comedy with in-game consequences (fines, jail). No depiction of violence or drugs. |

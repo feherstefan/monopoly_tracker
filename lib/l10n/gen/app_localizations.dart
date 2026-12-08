@@ -2167,6 +2167,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show the US street names printed on the classic board, to match yours. Same prices and rents either way.'**
   String get classicNamesDesc;
+
+  /// No description provided for @plusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Carnet Plus'**
+  String get plusTitle;
+
+  /// No description provided for @plusPitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Mod Românesc, for good. One payment. No subscription, no ads.'**
+  String get plusPitch;
+
+  /// No description provided for @plusPerkRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Every Mod Românesc rule: the 15% rent tax you can dodge, ANAF audits, șpagă, cămătari, păcănele, the dosar cu șină and ROBOR.'**
+  String get plusPerkRules;
+
+  /// No description provided for @plusPerkTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the host needs it. Everyone who joins over Wi-Fi plays Mod Românesc too.'**
+  String get plusPerkTable;
+
+  /// No description provided for @plusPerkVanilla.
+  ///
+  /// In en, this message translates to:
+  /// **'Vanilla Mode stays free, with everything in it.'**
+  String get plusPerkVanilla;
+
+  /// No description provided for @plusBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock for {price}'**
+  String plusBuy(String price);
+
+  /// No description provided for @plusBuyNoPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock Carnet Plus'**
+  String get plusBuyNoPrice;
+
+  /// No description provided for @plusRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchase'**
+  String get plusRestore;
+
+  /// No description provided for @plusOwned.
+  ///
+  /// In en, this message translates to:
+  /// **'Carnet Plus is unlocked on this device. Mulțumim!'**
+  String get plusOwned;
+
+  /// No description provided for @plusTrialNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first Mod Românesc game is on the house.'**
+  String get plusTrialNote;
+
+  /// No description provided for @plusTrialUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve played your free Mod Românesc game. Carnet Plus keeps it going.'**
+  String get plusTrialUsed;
+
+  /// No description provided for @plusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'The purchase is waiting for approval. Mod Românesc unlocks once the store confirms it.'**
+  String get plusPending;
+
+  /// No description provided for @plusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach the store. Try again in a moment.'**
+  String get plusFailed;
+
+  /// No description provided for @plusNothingToRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'No Carnet Plus purchase found for this store account.'**
+  String get plusNothingToRestore;
+
+  /// No description provided for @plusBadgeTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'1st game free'**
+  String get plusBadgeTrial;
+
+  /// No description provided for @plusStampOwned.
+  ///
+  /// In en, this message translates to:
+  /// **'ACHITAT'**
+  String get plusStampOwned;
 }
 
 class _AppLocalizationsDelegate

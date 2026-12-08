@@ -13,6 +13,8 @@ class GameStorage {
   static const _gameKey = 'game.v1';
   static const _localeKey = 'locale';
   static const _classicNamesKey = 'classicStreetNames';
+  static const _plusOwnedKey = 'plus.owned';
+  static const _plusTrialUsedKey = 'plus.trialUsed';
 
   /// Undo history kept across restarts. In-memory history is longer.
   static const persistedUndoDepth = 40;
@@ -53,6 +55,15 @@ class GameStorage {
   bool loadClassicNames() => _prefs.getBool(_classicNamesKey) ?? false;
   Future<void> saveClassicNames(bool value) =>
       _prefs.setBool(_classicNamesKey, value);
+
+  /// Carnet Plus, as last confirmed by the store on this device.
+  bool loadPlusOwned() => _prefs.getBool(_plusOwnedKey) ?? false;
+  Future<void> savePlusOwned(bool value) =>
+      _prefs.setBool(_plusOwnedKey, value);
+
+  /// Whether the free Romanian Mode game has been played on this device.
+  bool loadPlusTrialUsed() => _prefs.getBool(_plusTrialUsedKey) ?? false;
+  Future<void> savePlusTrialUsed() => _prefs.setBool(_plusTrialUsedKey, true);
 
   String? loadLocale() => _prefs.getString(_localeKey);
   Future<void> saveLocale(String? code) => code == null

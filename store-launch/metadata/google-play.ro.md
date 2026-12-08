@@ -45,12 +45,13 @@ O economie românească satirică și gălăgioasă, peste regulile standard. Gl
 • Păcănele: aparat care folosește doar bani de joc, blocat cât ai datorie la cămătar sau sub 100 numerar
 • Dosar cu Șină: întârzieri birocratice
 • ROBOR: evenimente care zguduie toată economia
+Primul joc în Modul Românesc e gratuit. Carnet Plus, o plată unică, îl păstrează pe viață și trebuie doar pe telefonul gazdei.
 
 Jucați împreună pe Wi-Fi-ul local
 Un telefon ține banca; celelalte intră din același Wi-Fi, găsind masa automat sau cu adresa gazdei și un cod din 4 cifre. Fiecare telefon poate fi un jucător și își păstrează secretele din Modul Românesc (bani ascunși, risc ANAF). Anularea rămâne la gazdă. Telefoanele vorbesc direct între ele: fără server pe internet, fără cont.
 
 Privat din construcție
-Fără cont, fără reclame, fără achiziții în aplicație, fără statistici, fără urmărire. Jocurile se salvează doar pe dispozitivul tău. Modul opțional pe Wi-Fi local comunică doar cu dispozitivele din rețeaua ta.
+Fără cont, fără reclame, fără abonamente, fără statistici, fără urmărire. Jocurile se salvează doar pe dispozitivul tău. Modul opțional pe Wi-Fi local comunică doar cu dispozitivele din rețeaua ta.
 
 Engleză și română. Temă luminoasă și întunecată.
 

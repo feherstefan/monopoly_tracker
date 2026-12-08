@@ -659,5 +659,28 @@
     }
   },
   "classicNames": "Classic street names",
-  "classicNamesDesc": "Show the US street names printed on the classic board, to match yours. Same prices and rents either way."
+  "classicNamesDesc": "Show the US street names printed on the classic board, to match yours. Same prices and rents either way.",
+  "plusTitle": "Carnet Plus",
+  "plusPitch": "Mod Românesc, for good. One payment. No subscription, no ads.",
+  "plusPerkRules": "Every Mod Românesc rule: the 15% rent tax you can dodge, ANAF audits, șpagă, cămătari, păcănele, the dosar cu șină and ROBOR.",
+  "plusPerkTable": "Only the host needs it. Everyone who joins over Wi-Fi plays Mod Românesc too.",
+  "plusPerkVanilla": "Vanilla Mode stays free, with everything in it.",
+  "plusBuy": "Unlock for {price}",
+  "@plusBuy": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "plusBuyNoPrice": "Unlock Carnet Plus",
+  "plusRestore": "Restore purchase",
+  "plusOwned": "Carnet Plus is unlocked on this device. Mulțumim!",
+  "plusTrialNote": "Your first Mod Românesc game is on the house.",
+  "plusTrialUsed": "You've played your free Mod Românesc game. Carnet Plus keeps it going.",
+  "plusPending": "The purchase is waiting for approval. Mod Românesc unlocks once the store confirms it.",
+  "plusFailed": "Couldn't reach the store. Try again in a moment.",
+  "plusNothingToRestore": "No Carnet Plus purchase found for this store account.",
+  "plusBadgeTrial": "1st game free",
+  "plusStampOwned": "ACHITAT"
 }

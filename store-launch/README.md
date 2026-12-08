@@ -43,7 +43,7 @@ Everything needed to submit **Carnet: Board Game Banker** / **Carnet: Bancherul 
 - [ ] Re-run `python3 metadata/validate_lengths.py` after any copy edit.
 
 ### Apple App Store
-- [ ] Enrol in the Apple Developer Program (99 USD/year) as Stefan Feher (individual) or an organisation, then accept the agreements in App Store Connect. For a free app the Paid Apps agreement and banking/tax forms are not required. EU distribution also needs the trader status declaration (DSA): as an individual without a business, declare yourself a non-trader, or a trader if you will publish a business address/phone.
+- [ ] Enrol in the Apple Developer Program (99 USD/year) as Stefan Feher (individual) or an organisation, then accept the agreements in App Store Connect. Carnet sells an in-app purchase, so also accept the **Paid Apps agreement** and fill in banking and tax forms (Business section); in-app purchases can't be submitted until they are active. EU distribution also needs the trader status declaration (DSA). Selling Carnet Plus most likely makes you a **trader**: Apple then shows an address, phone number and email on the EU product page. Decide what address to publish (some developers use a registered PFA address) before you declare. Google Play shows the same details for paid products under its own trader verification.
 - [ ] In Certificates, Identifiers & Profiles register the App ID `com.feherstefan.carnet` (no special capabilities needed).
 - [ ] In App Store Connect create the app: platform iOS, name "Carnet: Board Game Banker", primary language English (U.S.), bundle ID above, SKU `carnet-ios-001`.
 - [ ] Items 3 and 4 above; set the version to 1.0.0 (build 1) in `pubspec.yaml` (already `1.0.0+1`).
@@ -51,6 +51,7 @@ Everything needed to submit **Carnet: Board Game Banker** / **Carnet: Bancherul 
 - [ ] App Information: categories Games (Board, Family) + Utilities; content rights "does not contain third-party content"; age rating questionnaire from `compliance/age-rating.md` (expected 13+).
 - [ ] App Privacy: "Data Not Collected"; Privacy Policy URL = hosted page.
 - [ ] Pricing and Availability: Free, all territories (or as you prefer).
+- [ ] In-App Purchases > create **Carnet Plus** as in `iap/README.md` (non-consumable `carnet_plus`, price, EN/RO name and description, review screenshot `iap/review-screenshot-en.png`). Then, on the version page, add it under "In-App Purchases and Subscriptions" so it is reviewed with the build.
 - [ ] Version page, English (U.S.): paste fields from `metadata/app-store.en.md`; upload `screenshots/ios-6.9/en/01–05.png` to the 6.9" slot and `screenshots/ipad-13/en/01.png` to the 13" iPad slot; Support URL = hosted page + `#support`; copyright "© 2026 Stefan Feher".
 - [ ] Add the Romanian localization: paste `metadata/app-store.ro.md`, upload `screenshots/ios-6.9/ro/01–05.png` (the iPad slot falls back to English).
 - [ ] App Review Information: no sign-in required; contact name, email and your phone number; paste the Apple notes from `compliance/review-notes.md`.
@@ -61,10 +62,11 @@ Everything needed to submit **Carnet: Board Game Banker** / **Carnet: Bancherul 
 - [ ] Create an upload keystore and keep it backed up outside the repo: `keytool -genkey -v -keystore ~/carnet-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload`. Reference it from `android/key.properties` (git-ignored) and the `signingConfigs` block in `android/app/build.gradle.kts`. Enrol in Play App Signing (default).
 - [ ] Build: `flutter build appbundle --release` → `build/app/outputs/bundle/release/app-release.aab`.
 - [ ] Create the app in Play Console: name "Carnet: Board Game Banker", default language English (United States), **Game**, **Free**.
-- [ ] App content: privacy policy URL; Ads: No; App access: all functionality available; Content rating (IARC) per `compliance/age-rating.md` (expected PEGI 12 / Teen); Target audience 13–15, 16–17, 18+, "appeals to children": No; Data safety: no data collected or shared; Financial features: none; Government/news/health: No.
+- [ ] App content: privacy policy URL; Ads: No; App access: all functionality available; Content rating (IARC) per `compliance/age-rating.md` (expected PEGI 12 / Teen); Target audience 13–15, 16–17, 18+, "appeals to children": No; Data safety: no data collected or shared (purchases go through Google Play Billing; the app keeps only an on-device "Plus owned" flag); Financial features: none; Government/news/health: No.
 - [ ] Store settings: category Game > Board, tags from `google-play.en.md`, contact email stefanflorinf@gmail.com, website optional (see item 1).
 - [ ] Main store listing: paste `metadata/google-play.en.md`; upload `icon/play-store-512.png`, `graphics/feature-graphic-1024x500.png`, `screenshots/android-phone/en/01–05.png`.
 - [ ] Translations > Romanian (ro): paste `metadata/google-play.ro.md`; upload `graphics/feature-graphic-1024x500.ro.png` and `screenshots/android-phone/ro/01–05.png`.
+- [ ] Set up a payments profile (Setup > Payments profile) so the app can sell; then Monetize with Play > Products > One-time products > create **Carnet Plus** as in `iap/README.md` (id `carnet_plus`) and activate it. Play only lets you create products after an AAB that uses billing has been uploaded to a test track, so do this after the first closed-testing upload.
 - [ ] Testing > Closed testing: upload the AAB, add 12+ testers, run 14 days; then apply for production access.
 - [ ] Production: create release 1.0.0 with the release notes (`<en-US>` and `<ro>`), paste the Google notes from `compliance/review-notes.md` where asked, roll out.
 

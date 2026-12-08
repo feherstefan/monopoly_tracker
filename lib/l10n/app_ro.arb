@@ -344,5 +344,21 @@
   "undoHostOnly": "Doar gazda poate da înapoi",
   "lgTaxSealed": "{name} s-a înțeles cu fiscul între patru ochi",
   "classicNames": "Nume clasice de străzi",
-  "classicNamesDesc": "Afișează numele americane de pe tabla clasică, ca să se potrivească cu a ta. Prețurile și chiriile rămân aceleași."
+  "classicNamesDesc": "Afișează numele americane de pe tabla clasică, ca să se potrivească cu a ta. Prețurile și chiriile rămân aceleași.",
+  "plusTitle": "Carnet Plus",
+  "plusPitch": "Modul Românesc, pe viață. O singură plată. Fără abonament, fără reclame.",
+  "plusPerkRules": "Toate regulile Modului Românesc: impozitul de 15% pe chirie, pe care-l poți ocoli, controalele ANAF, șpaga, cămătarii, păcănelele, dosarul cu șină și ROBOR-ul.",
+  "plusPerkTable": "Îl cumpără doar gazda. Toți cei care intră prin Wi-Fi joacă și ei Mod Românesc.",
+  "plusPerkVanilla": "Modul Clasic rămâne gratuit, cu tot ce are.",
+  "plusBuy": "Deblochează cu {price}",
+  "plusBuyNoPrice": "Deblochează Carnet Plus",
+  "plusRestore": "Restaurează achiziția",
+  "plusOwned": "Carnet Plus e deblocat pe acest dispozitiv. Mulțumim!",
+  "plusTrialNote": "Primul joc în Mod Românesc e din partea casei.",
+  "plusTrialUsed": "Ai jucat jocul gratuit în Mod Românesc. Carnet Plus îl ține în viață.",
+  "plusPending": "Plata așteaptă aprobarea. Modul Românesc se deblochează când confirmă magazinul.",
+  "plusFailed": "N-am putut ajunge la magazin. Mai încearcă puțin mai târziu.",
+  "plusNothingToRestore": "Nu există nicio achiziție Carnet Plus pe acest cont de magazin.",
+  "plusBadgeTrial": "Primul joc gratis",
+  "plusStampOwned": "ACHITAT"
 }

@@ -5,6 +5,7 @@ import '../../domain/models/prompt.dart';
 import '../../net/lan_client.dart';
 import '../../state/game_controller.dart';
 import '../format/format.dart';
+import '../sheets/plus_sheet.dart';
 import '../sheets/prompt_dialog.dart';
 import '../theme/passbook_theme.dart';
 import '../widgets/paper.dart';
@@ -117,6 +118,10 @@ class _ShellState extends ConsumerState<Shell> {
           tooltip: l.settings,
           iconColor: pb.onCover,
           onSelected: (v) async {
+            if (v == 'plus') {
+              await showPlusSheet(context);
+              return;
+            }
             if (v == 'together') {
               await PlayTogetherScreen.open(context);
               return;
@@ -155,6 +160,8 @@ class _ShellState extends ConsumerState<Shell> {
           },
           itemBuilder: (_) => [
             PopupMenuItem(value: 'together', child: Text(l.playTogether)),
+            if (!net.isClient && ref.read(plusProvider).hasStore)
+              PopupMenuItem(value: 'plus', child: Text(l.plusTitle)),
             CheckedPopupMenuItem(
               value: 'names',
               checked: ref.read(classicNamesProvider),

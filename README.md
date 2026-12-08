@@ -67,6 +67,15 @@ assets/boards/carnet-names.json  Carnet's own street names (the default;
 
 **Decisions live in state.** When Romanian Mode needs a choice (declare or evade, pay the fine or bribe, pay the stamp or wait), the engine enqueues a `Prompt` in `GameState`. The shell shows it as a dialog. Because the prompt is part of the state, it survives restarts and undo.
 
+## Carnet Plus
+
+Vanilla Mode is free. Mod Românesc is free for one game per device, then unlocked by **Carnet Plus**, a one-time in-app purchase (`carnet_plus`). Only the device that starts a game needs it; phones that join over Wi-Fi play the host's mode.
+
+- `lib/data/billing.dart`: the store behind a small `Billing` interface (`in_app_purchase` on Android, iOS and macOS; nothing to sell on web and desktop, where Plus counts as owned).
+- `lib/state/plus.dart`: ownership, the free game, buy and restore. `GameController.start` refuses a Mod Românesc game once neither is left.
+- `lib/ui/sheets/plus_sheet.dart`: the purchase sheet. `--dart-define=CARNET_DEMO_STORE=true` swaps in a pretend store for captures.
+- Store setup: `store-launch/iap/README.md`.
+
 ## Rules implemented
 
 Vanilla: starting cash and GO salary, liquid cash vs net worth, auto-rent (2× full set, houses and hotel, railroads 25/50/100/200, utilities 4×/10× dice), even building, selling buildings at half price, mortgage and 10% unmortgage interest (mortgaged deeds collect nothing), atomic trades (cash, deeds, jail cards), a quick auction with a resetting 10-second clock, Free Parking pot, double GO on an exact landing, no rent in jail, and bankruptcy to a creditor or to the bank.

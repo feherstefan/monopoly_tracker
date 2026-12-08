@@ -1338,4 +1338,62 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get classicNamesDesc =>
       'Afișează numele americane de pe tabla clasică, ca să se potrivească cu a ta. Prețurile și chiriile rămân aceleași.';
+
+  @override
+  String get plusTitle => 'Carnet Plus';
+
+  @override
+  String get plusPitch =>
+      'Modul Românesc, pe viață. O singură plată. Fără abonament, fără reclame.';
+
+  @override
+  String get plusPerkRules =>
+      'Toate regulile Modului Românesc: impozitul de 15% pe chirie, pe care-l poți ocoli, controalele ANAF, șpaga, cămătarii, păcănelele, dosarul cu șină și ROBOR-ul.';
+
+  @override
+  String get plusPerkTable =>
+      'Îl cumpără doar gazda. Toți cei care intră prin Wi-Fi joacă și ei Mod Românesc.';
+
+  @override
+  String get plusPerkVanilla => 'Modul Clasic rămâne gratuit, cu tot ce are.';
+
+  @override
+  String plusBuy(String price) {
+    return 'Deblochează cu $price';
+  }
+
+  @override
+  String get plusBuyNoPrice => 'Deblochează Carnet Plus';
+
+  @override
+  String get plusRestore => 'Restaurează achiziția';
+
+  @override
+  String get plusOwned =>
+      'Carnet Plus e deblocat pe acest dispozitiv. Mulțumim!';
+
+  @override
+  String get plusTrialNote => 'Primul joc în Mod Românesc e din partea casei.';
+
+  @override
+  String get plusTrialUsed =>
+      'Ai jucat jocul gratuit în Mod Românesc. Carnet Plus îl ține în viață.';
+
+  @override
+  String get plusPending =>
+      'Plata așteaptă aprobarea. Modul Românesc se deblochează când confirmă magazinul.';
+
+  @override
+  String get plusFailed =>
+      'N-am putut ajunge la magazin. Mai încearcă puțin mai târziu.';
+
+  @override
+  String get plusNothingToRestore =>
+      'Nu există nicio achiziție Carnet Plus pe acest cont de magazin.';
+
+  @override
+  String get plusBadgeTrial => 'Primul joc gratis';
+
+  @override
+  String get plusStampOwned => 'ACHITAT';
 }

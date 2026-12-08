@@ -9,7 +9,9 @@ Prin instalarea sau folosirea aplicației Carnet ești de acord cu acești terme
 
 ## 1. Ce este Carnet
 
-Carnet este o aplicație gratuită care ține banca pentru jocuri de societate fizice cu proprietăți, jucate față în față. Ai nevoie în continuare de propria tablă, zaruri și pioni. Carnet nu este produsul vreunui editor de jocuri și nu include niciun joc de societate.
+Carnet este o aplicație care ține banca pentru jocuri de societate fizice cu proprietăți, jucate față în față. Ai nevoie în continuare de propria tablă, zaruri și pioni. Carnet nu este produsul vreunui editor de jocuri și nu include niciun joc de societate.
+
+Carnet se descarcă gratuit, iar Modul Clasic e gratuit în întregime. Modul Românesc se poate juca gratuit o dată pe fiecare dispozitiv; după aceea se deblochează cu **Carnet Plus**, o achiziție unică în aplicație (fără abonament). Carnet Plus este vândut de Apple prin App Store sau de Google prin Google Play, conform termenilor lor, inclusiv politicilor lor de rambursare. Deblochează Modul Românesc pentru contul de magazin care l-a cumpărat și poate fi restaurat pe celelalte dispozitive ale acelui cont cu „Restaurează achiziția”. Jucătorii care intră într-un joc prin Wi-Fi local nu au nevoie de el: doar dispozitivul care pornește jocul.
 
 ## 2. Licența
 
@@ -17,7 +19,7 @@ Carnet este o aplicație gratuită care ține banca pentru jocuri de societate f
 
 ## 3. Doar bani de joc
 
-Toți banii, împrumuturile, amenzile, șpăgile și câștigurile din Carnet sunt **sume fictive, fără nicio valoare reală**. Nu pot fi cumpărate, vândute, încasate sau schimbate pe nimic. Carnet nu are achiziții în aplicație și nu oferă jocuri de noroc cu bani reali. Păcănelele din Modul Românesc sunt o simulare care folosește doar bani din joc.
+Toți banii, împrumuturile, amenzile, șpăgile și câștigurile din Carnet sunt **sume fictive, fără nicio valoare reală**. Nu pot fi cumpărate, vândute, încasate sau schimbate pe nimic. Carnet Plus deblochează doar reguli de joc; nu cumpără niciodată bani din joc, iar Carnet nu oferă jocuri de noroc cu bani reali. Păcănelele din Modul Românesc sunt o simulare care folosește doar bani din joc.
 
 ## 4. Satiră
 

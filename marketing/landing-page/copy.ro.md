@@ -104,10 +104,10 @@
 **Titlu secțiune:** Întrebări de la masă
 
 1. **Chiar e gratuit?**
-   Da. Fără preț, fără reclame, fără cumpărături în aplicație, fără conturi.
+   Aplicația și Modul Clasic sunt gratuite, fără reclame și fără conturi. Primul joc în Mod Românesc e tot gratuit; după aceea e Carnet Plus, o singură plată, fără abonament, și trebuie doar pe telefonul gazdei.
 
 2. **Păcănelele din Mod Românesc sunt jocuri de noroc pe bani reali?**
-   Nu. Păcănelele folosesc doar banii de joc. Nu intră bani reali, nu ies bani reali și n-ai ce cumpăra. Ba chiar aplicația nu te lasă să joci la păcănele pe bani (de joc) împrumutați.
+   Nu. Păcănelele folosesc doar banii de joc. Nu intră bani reali, nu ies bani reali și banii de joc nu se vând. Ba chiar aplicația nu te lasă să joci la păcănele pe bani (de joc) împrumutați.
 
 3. **Are nevoie de internet?**
    Nu. Carnet merge complet offline. Modul opțional de joc împreună folosește doar Wi-Fi-ul local: un telefon e gazda, ceilalți intră, nimic nu pleacă pe internet.

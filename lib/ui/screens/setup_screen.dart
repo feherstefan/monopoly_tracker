@@ -6,6 +6,7 @@ import '../../domain/models/game_settings.dart';
 import '../../state/game_controller.dart';
 import '../format/format.dart';
 import '../sheets/common.dart';
+import '../sheets/plus_sheet.dart';
 import '../theme/passbook_theme.dart';
 import '../widgets/paper.dart';
 import 'play_together_screen.dart';
@@ -38,7 +39,7 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
     final navigator = Navigator.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final failed = context.l10n.hostFailed;
-    start();
+    if (!await start()) return;
     if (!await ref.read(gameProvider.notifier).startHosting()) {
       messenger.showSnackBar(SnackBar(content: Text(failed)));
       return;
@@ -47,7 +48,16 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
         MaterialPageRoute<void>(builder: (_) => const PlayTogetherScreen()));
   }
 
-  void start() {
+  /// Picks Romanian Mode, through the Plus sheet if it's locked.
+  Future<void> chooseRomanian() async {
+    if (!ref.read(plusProvider).canStartRomanian &&
+        !await showPlusSheet(context)) {
+      return;
+    }
+    if (mounted) setState(() => mode = GameMode.romanian);
+  }
+
+  Future<bool> start() async {
     final l = context.l10n;
     final list = [
       for (var i = 0; i < names.length; i++)
@@ -55,15 +65,18 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
             ? l.playerNameHint(i + 1)
             : names[i].text.trim()
     ];
-    ref.read(gameProvider.notifier).start(
-          list,
-          GameSettings(
-            mode: mode,
-            startingCash: int.tryParse(startCash.text) ?? 1500,
-            goSalary: int.tryParse(goSalary.text) ?? 200,
-            houseRules: rules,
-          ),
-        );
+    final settings = GameSettings(
+      mode: mode,
+      startingCash: int.tryParse(startCash.text) ?? 1500,
+      goSalary: int.tryParse(goSalary.text) ?? 200,
+      houseRules: rules,
+    );
+    final game = ref.read(gameProvider.notifier);
+    if (game.start(list, settings)) return true;
+    // Romanian Mode locked since it was picked (the free game went on
+    // another start). Offer Plus, then try once more.
+    if (await showPlusSheet(context)) return game.start(list, settings);
+    return false;
   }
 
   @override
@@ -71,6 +84,7 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
     final l = context.l10n;
     final pb = Pb.of(context);
     final canHost = ref.watch(lanServicesProvider).canHost;
+    final plus = ref.watch(plusProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -133,7 +147,10 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
                   body: l.modeRomanianDesc,
                   selected: mode == GameMode.romanian,
                   accent: pb.stamp,
-                  onTap: () => setState(() => mode = GameMode.romanian),
+                  badge: plus.unlocked
+                      ? null
+                      : _PlusBadge(locked: !plus.canStartRomanian),
+                  onTap: chooseRomanian,
                 ),
                 FieldLabel(l.houseRules),
                 _Rule(
@@ -210,6 +227,7 @@ class _ModeChoice extends StatelessWidget {
     required this.selected,
     required this.onTap,
     this.accent,
+    this.badge,
   });
 
   final String title;
@@ -217,6 +235,7 @@ class _ModeChoice extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
   final Color? accent;
+  final Widget? badge;
 
   @override
   Widget build(BuildContext context) {
@@ -242,8 +261,17 @@ class _ModeChoice extends StatelessWidget {
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title,
-                        style: archivo(17, FontWeight.w800, color: pb.ink)),
+                    Wrap(
+                      spacing: 10,
+                      runSpacing: 4,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(title,
+                            style:
+                                archivo(17, FontWeight.w800, color: pb.ink)),
+                        if (badge != null) badge!,
+                      ],
+                    ),
                     const SizedBox(height: 3),
                     Text(body,
                         style: archivo(14, FontWeight.w400,
@@ -253,6 +281,37 @@ class _ModeChoice extends StatelessWidget {
           ]),
         ),
       ),
+    );
+  }
+}
+
+/// "1st game free" while the free game lasts, then a Carnet Plus lock.
+class _PlusBadge extends StatelessWidget {
+  const _PlusBadge({required this.locked});
+  final bool locked;
+
+  @override
+  Widget build(BuildContext context) {
+    final pb = Pb.of(context);
+    final l = context.l10n;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+      decoration: BoxDecoration(
+        color: locked ? pb.stamp : Colors.transparent,
+        border: Border.all(color: pb.stamp, width: 1.4),
+        borderRadius: BorderRadius.circular(5),
+      ),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        if (locked) ...[
+          Icon(Icons.lock, size: 12, color: Theme.of(context).colorScheme.onSecondary),
+          const SizedBox(width: 4),
+        ],
+        Text(
+          (locked ? l.plusTitle : l.plusBadgeTrial).toUpperCase(),
+          style: archivo(10.5, FontWeight.w800,
+              color: locked ? Theme.of(context).colorScheme.onSecondary : pb.stamp, spacing: 1),
+        ),
+      ]),
     );
   }
 }

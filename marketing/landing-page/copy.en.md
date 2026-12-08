@@ -104,10 +104,10 @@
 **Section title:** Questions from the table
 
 1. **Is it really free?**
-   Yes. No price, no ads, no in-app purchases, no accounts.
+   The app and Vanilla Mode are free, with no ads and no accounts. Your first Mod Românesc game is free too; after that it's Carnet Plus, one payment, no subscription, and only the host's phone needs it.
 
 2. **Is Mod Românesc real gambling?**
-   No. Păcănele uses the game's play money only. No real money goes in, nothing comes out, and there's nothing to buy. The app even stops you from playing slots on borrowed (play) money.
+   No. Păcănele uses the game's play money only. No real money goes in, nothing comes out, and no play money is for sale. The app even stops you from playing slots on borrowed (play) money.
 
 3. **Does it need internet?**
    No. Carnet works fully offline. The optional play-together mode uses your local Wi-Fi only: one phone hosts, the others join, and nothing goes to the internet.

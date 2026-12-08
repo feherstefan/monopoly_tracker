@@ -58,6 +58,7 @@ Future<void> pumpApp(WidgetTester tester,
       engineProvider.overrideWithValue(
           GameEngine(classic, random: ScriptedRandom(rolls))),
       lanServicesProvider.overrideWithValue(lan ?? fakeLan()),
+      billingProvider.overrideWithValue(FakeBilling()),
       if (net != null) netProvider.overrideWith(() => FixedNet(net)),
     ],
     child: const CarnetApp(),

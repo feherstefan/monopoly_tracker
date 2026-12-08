@@ -5,7 +5,7 @@ Five short-form scripts for **Carnet: Board Game Banker**. Vertical 9:16, 1080×
 **Ground rules for every video**
 - Never show or say the name of any commercial board game or publisher. Don't show a branded board, box or logo in frame. Shoot the table from angles where only generic pieces show (dice, tokens, colour-set cards, little houses), or blur the board.
 - Real app footage only: screen-record the actual app. Never fake a feature.
-- Don't claim numbers (downloads, users, ratings). Don't show a price other than "free".
+- Don't claim numbers (downloads, users, ratings). Don't show a price. "Free" is fine for the app and Vanilla Mode; for Mod Românesc say "first game free" (Carnet Plus unlocks it after that).
 - Store line is always: "Coming to the App Store and Google Play." No dates.
 - Use trending sounds only from the platform's commercial-safe library if posting as a business account.
 

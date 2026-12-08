@@ -1,0 +1,696 @@
+{
+  "lang": "ro",
+  "source": "audio-aligned",
+  "audioFile": "audio/voiceover-ro.mp3",
+  "duration": 40.32,
+  "beats": {
+    "hook": {
+      "start": 0,
+      "end": 2.885
+    },
+    "vanilla": {
+      "start": 2.941,
+      "end": 10.465
+    },
+    "passbook": {
+      "start": 10.523,
+      "end": 15.287
+    },
+    "calm": {
+      "start": 15.346,
+      "end": 18.244
+    },
+    "switch": {
+      "start": 18.309,
+      "end": 21.296
+    },
+    "anaf": {
+      "start": 21.355,
+      "end": 24.87
+    },
+    "spaga": {
+      "start": 24.927,
+      "end": 27.398
+    },
+    "camatari": {
+      "start": 27.447,
+      "end": 30.612
+    },
+    "pacanele": {
+      "start": 30.662,
+      "end": 33.016
+    },
+    "payoff": {
+      "start": 33.072,
+      "end": 36.509
+    },
+    "end": {
+      "start": 36.572,
+      "end": 40.117
+    }
+  },
+  "segments": [
+    {
+      "text": "Seară de joc.",
+      "start": 0,
+      "end": 1.066,
+      "words": [
+        {
+          "text": "Seară",
+          "start": 0,
+          "end": 0.294
+        },
+        {
+          "text": "de",
+          "start": 0.353,
+          "end": 0.471
+        },
+        {
+          "text": "joc.",
+          "start": 0.53,
+          "end": 1.066
+        }
+      ]
+    },
+    {
+      "text": "Un singur telefon e banca.",
+      "start": 1.124,
+      "end": 2.885,
+      "words": [
+        {
+          "text": "Un",
+          "start": 1.124,
+          "end": 1.237
+        },
+        {
+          "text": "singur",
+          "start": 1.294,
+          "end": 1.634
+        },
+        {
+          "text": "telefon",
+          "start": 1.69,
+          "end": 2.087
+        },
+        {
+          "text": "e",
+          "start": 2.143,
+          "end": 2.2
+        },
+        {
+          "text": "banca.",
+          "start": 2.257,
+          "end": 2.885
+        }
+      ]
+    },
+    {
+      "text": "Carnet înlocuiește banii de",
+      "start": 2.941,
+      "end": 4.442,
+      "words": [
+        {
+          "text": "Carnet",
+          "start": 2.941,
+          "end": 3.275
+        },
+        {
+          "text": "înlocuiește",
+          "start": 3.33,
+          "end": 3.942
+        },
+        {
+          "text": "banii",
+          "start": 3.997,
+          "end": 4.275
+        },
+        {
+          "text": "de",
+          "start": 4.331,
+          "end": 4.442
+        }
+      ]
+    },
+    {
+      "text": "hârtie și face calculele.",
+      "start": 4.497,
+      "end": 6.17,
+      "words": [
+        {
+          "text": "hârtie",
+          "start": 4.497,
+          "end": 4.831
+        },
+        {
+          "text": "și",
+          "start": 4.887,
+          "end": 4.998
+        },
+        {
+          "text": "face",
+          "start": 5.053,
+          "end": 5.276
+        },
+        {
+          "text": "calculele.",
+          "start": 5.331,
+          "end": 6.17
+        }
+      ]
+    },
+    {
+      "text": "Chirii, seturi de culori,",
+      "start": 6.225,
+      "end": 7.821,
+      "words": [
+        {
+          "text": "Chirii,",
+          "start": 6.225,
+          "end": 6.723
+        },
+        {
+          "text": "seturi",
+          "start": 6.777,
+          "end": 7.105
+        },
+        {
+          "text": "de",
+          "start": 7.16,
+          "end": 7.269
+        },
+        {
+          "text": "culori,",
+          "start": 7.324,
+          "end": 7.821
+        }
+      ]
+    },
+    {
+      "text": "case, ipoteci, schimburi, licitații.",
+      "start": 7.875,
+      "end": 10.465,
+      "words": [
+        {
+          "text": "case,",
+          "start": 7.875,
+          "end": 8.263
+        },
+        {
+          "text": "ipoteci,",
+          "start": 8.318,
+          "end": 8.87
+        },
+        {
+          "text": "schimburi,",
+          "start": 8.924,
+          "end": 9.585
+        },
+        {
+          "text": "licitații.",
+          "start": 9.64,
+          "end": 10.465
+        }
+      ]
+    },
+    {
+      "text": "Fiecare mișcare intră în carnet, iar",
+      "start": 10.523,
+      "end": 12.874,
+      "words": [
+        {
+          "text": "Fiecare",
+          "start": 10.523,
+          "end": 10.955
+        },
+        {
+          "text": "mișcare",
+          "start": 11.017,
+          "end": 11.449
+        },
+        {
+          "text": "intră",
+          "start": 11.51,
+          "end": 11.819
+        },
+        {
+          "text": "în",
+          "start": 11.881,
+          "end": 12.004
+        },
+        {
+          "text": "carnet,",
+          "start": 12.066,
+          "end": 12.627
+        },
+        {
+          "text": "iar",
+          "start": 12.689,
+          "end": 12.874
+        }
+      ]
+    },
+    {
+      "text": "orice greșeală se anulează exact.",
+      "start": 12.936,
+      "end": 15.287,
+      "words": [
+        {
+          "text": "orice",
+          "start": 12.936,
+          "end": 13.245
+        },
+        {
+          "text": "greșeală",
+          "start": 13.306,
+          "end": 13.8
+        },
+        {
+          "text": "se",
+          "start": 13.862,
+          "end": 13.985
+        },
+        {
+          "text": "anulează",
+          "start": 14.047,
+          "end": 14.54
+        },
+        {
+          "text": "exact.",
+          "start": 14.602,
+          "end": 15.287
+        }
+      ]
+    },
+    {
+      "text": "Ăsta e modul Vanilla.",
+      "start": 15.346,
+      "end": 16.787,
+      "words": [
+        {
+          "text": "Ăsta",
+          "start": 15.346,
+          "end": 15.566
+        },
+        {
+          "text": "e",
+          "start": 15.622,
+          "end": 15.677
+        },
+        {
+          "text": "modul",
+          "start": 15.732,
+          "end": 16.008
+        },
+        {
+          "text": "Vanilla.",
+          "start": 16.063,
+          "end": 16.787
+        }
+      ]
+    },
+    {
+      "text": "Calm.",
+      "start": 16.845,
+      "end": 17.462,
+      "words": [
+        {
+          "text": "Calm.",
+          "start": 16.845,
+          "end": 17.462
+        }
+      ]
+    },
+    {
+      "text": "Corect.",
+      "start": 17.523,
+      "end": 18.244,
+      "words": [
+        {
+          "text": "Corect.",
+          "start": 17.523,
+          "end": 18.244
+        }
+      ]
+    },
+    {
+      "text": "Acum apasă butonul.",
+      "start": 18.309,
+      "end": 19.984,
+      "words": [
+        {
+          "text": "Acum",
+          "start": 18.309,
+          "end": 18.587
+        },
+        {
+          "text": "apasă",
+          "start": 18.656,
+          "end": 19.004
+        },
+        {
+          "text": "butonul.",
+          "start": 19.074,
+          "end": 19.984
+        }
+      ]
+    },
+    {
+      "text": "Mod Românesc!",
+      "start": 20.054,
+      "end": 21.296,
+      "words": [
+        {
+          "text": "Mod",
+          "start": 20.054,
+          "end": 20.26
+        },
+        {
+          "text": "Românesc!",
+          "start": 20.328,
+          "end": 21.296
+        }
+      ]
+    },
+    {
+      "text": "Ascunzi impozitul pe chirie... până",
+      "start": 21.355,
+      "end": 23.499,
+      "words": [
+        {
+          "text": "Ascunzi",
+          "start": 21.355,
+          "end": 21.696
+        },
+        {
+          "text": "impozitul",
+          "start": 21.744,
+          "end": 22.182
+        },
+        {
+          "text": "pe",
+          "start": 22.231,
+          "end": 22.328
+        },
+        {
+          "text": "chirie...",
+          "start": 22.377,
+          "end": 23.238
+        },
+        {
+          "text": "până",
+          "start": 23.289,
+          "end": 23.499
+        }
+      ]
+    },
+    {
+      "text": "bate ANAF-ul la ușă.",
+      "start": 23.551,
+      "end": 24.87,
+      "words": [
+        {
+          "text": "bate",
+          "start": 23.551,
+          "end": 23.762
+        },
+        {
+          "text": "ANAF-ul",
+          "start": 23.814,
+          "end": 24.182
+        },
+        {
+          "text": "la",
+          "start": 24.235,
+          "end": 24.34
+        },
+        {
+          "text": "ușă.",
+          "start": 24.392,
+          "end": 24.87
+        }
+      ]
+    },
+    {
+      "text": "Dai șpagă?",
+      "start": 24.927,
+      "end": 25.849,
+      "words": [
+        {
+          "text": "Dai",
+          "start": 24.927,
+          "end": 25.11
+        },
+        {
+          "text": "șpagă?",
+          "start": 25.171,
+          "end": 25.849
+        }
+      ]
+    },
+    {
+      "text": "Cincizeci la sută șanse.",
+      "start": 25.905,
+      "end": 27.398,
+      "words": [
+        {
+          "text": "Cincizeci",
+          "start": 25.905,
+          "end": 26.367
+        },
+        {
+          "text": "la",
+          "start": 26.418,
+          "end": 26.521
+        },
+        {
+          "text": "sută",
+          "start": 26.572,
+          "end": 26.777
+        },
+        {
+          "text": "șanse.",
+          "start": 26.828,
+          "end": 27.398
+        }
+      ]
+    },
+    {
+      "text": "Te împrumuți la cămătari, cu",
+      "start": 27.447,
+      "end": 28.865,
+      "words": [
+        {
+          "text": "Te",
+          "start": 27.447,
+          "end": 27.541
+        },
+        {
+          "text": "împrumuți",
+          "start": 27.588,
+          "end": 28.012
+        },
+        {
+          "text": "la",
+          "start": 28.059,
+          "end": 28.153
+        },
+        {
+          "text": "cămătari,",
+          "start": 28.201,
+          "end": 28.723
+        },
+        {
+          "text": "cu",
+          "start": 28.77,
+          "end": 28.865
+        }
+      ]
+    },
+    {
+      "text": "cincisprezece la sută pe rundă.",
+      "start": 28.912,
+      "end": 30.612,
+      "words": [
+        {
+          "text": "cincisprezece",
+          "start": 28.912,
+          "end": 29.524
+        },
+        {
+          "text": "la",
+          "start": 29.571,
+          "end": 29.665
+        },
+        {
+          "text": "sută",
+          "start": 29.712,
+          "end": 29.901
+        },
+        {
+          "text": "pe",
+          "start": 29.948,
+          "end": 30.042
+        },
+        {
+          "text": "rundă.",
+          "start": 30.089,
+          "end": 30.612
+        }
+      ]
+    },
+    {
+      "text": "Joci la păcănele.",
+      "start": 30.662,
+      "end": 31.833,
+      "words": [
+        {
+          "text": "Joci",
+          "start": 30.662,
+          "end": 30.874
+        },
+        {
+          "text": "la",
+          "start": 30.927,
+          "end": 31.033
+        },
+        {
+          "text": "păcănele.",
+          "start": 31.086,
+          "end": 31.833
+        }
+      ]
+    },
+    {
+      "text": "Mai ciordești ceva.",
+      "start": 31.883,
+      "end": 33.016,
+      "words": [
+        {
+          "text": "Mai",
+          "start": 31.883,
+          "end": 32.024
+        },
+        {
+          "text": "ciordești",
+          "start": 32.071,
+          "end": 32.494
+        },
+        {
+          "text": "ceva.",
+          "start": 32.541,
+          "end": 33.016
+        }
+      ]
+    },
+    {
+      "text": "Haos la masă.",
+      "start": 33.072,
+      "end": 34.284,
+      "words": [
+        {
+          "text": "Haos",
+          "start": 33.072,
+          "end": 33.34
+        },
+        {
+          "text": "la",
+          "start": 33.407,
+          "end": 33.541
+        },
+        {
+          "text": "masă.",
+          "start": 33.608,
+          "end": 34.284
+        }
+      ]
+    },
+    {
+      "text": "Matematică exactă în bancă.",
+      "start": 34.351,
+      "end": 36.509,
+      "words": [
+        {
+          "text": "Matematică",
+          "start": 34.351,
+          "end": 35.023
+        },
+        {
+          "text": "exactă",
+          "start": 35.09,
+          "end": 35.494
+        },
+        {
+          "text": "în",
+          "start": 35.561,
+          "end": 35.696
+        },
+        {
+          "text": "bancă.",
+          "start": 35.763,
+          "end": 36.509
+        }
+      ]
+    },
+    {
+      "text": "Carnet.",
+      "start": 36.572,
+      "end": 37.294,
+      "words": [
+        {
+          "text": "Carnet.",
+          "start": 36.572,
+          "end": 37.294
+        }
+      ]
+    },
+    {
+      "text": "Bancherul de joc.",
+      "start": 37.353,
+      "end": 38.646,
+      "words": [
+        {
+          "text": "Bancherul",
+          "start": 37.353,
+          "end": 37.88
+        },
+        {
+          "text": "de",
+          "start": 37.938,
+          "end": 38.055
+        },
+        {
+          "text": "joc.",
+          "start": 38.114,
+          "end": 38.646
+        }
+      ]
+    },
+    {
+      "text": "În română și engleză.",
+      "start": 38.703,
+      "end": 40.117,
+      "words": [
+        {
+          "text": "În",
+          "start": 38.703,
+          "end": 38.811
+        },
+        {
+          "text": "română",
+          "start": 38.865,
+          "end": 39.19
+        },
+        {
+          "text": "și",
+          "start": 39.244,
+          "end": 39.353
+        },
+        {
+          "text": "engleză.",
+          "start": 39.407,
+          "end": 40.117
+        }
+      ]
+    }
+  ]
+}

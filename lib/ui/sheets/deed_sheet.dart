@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../domain/commands/game_command.dart';
 import '../../domain/models/board.dart';
 import '../../state/game_controller.dart';
 import '../actions.dart';
@@ -27,7 +28,7 @@ class DeedSheet extends ConsumerWidget {
     final owner = deed == null ? null : s.player(deed.ownerId);
     final ownerId = deed?.ownerId;
 
-    void run(GameStateFn f) => act(context, ref, f);
+    void run(GameCommand command) => act(context, ref, command);
 
     final rentLabels = <(String, int)>[
       if (def.isStreet) ...[
@@ -55,7 +56,7 @@ class DeedSheet extends ConsumerWidget {
             _ok(() => engine.checkCanBuild(s, ownerId!, propertyId));
         actions.add(FilledButton(
           onPressed: canBuild
-              ? () => run((e, st) => e.build(st, ownerId!, propertyId))
+              ? () => run(GameCommand.build(ownerId!, propertyId))
               : null,
           child: Text(l.deedBuild(context.money(def.houseCost))),
         ));
@@ -66,8 +67,7 @@ class DeedSheet extends ConsumerWidget {
                 foregroundColor: pb.stamp,
                 side: BorderSide(color: pb.stamp, width: 1.5)),
             onPressed: canBuild
-                ? () => run((e, st) =>
-                    e.romanian.buildFaraFactura(st, ownerId!, propertyId))
+                ? () => run(GameCommand.buildFaraFactura(ownerId!, propertyId))
                 : null,
             child: Text(l.deedFaraFactura(context.money(q.cost))),
           ));
@@ -75,7 +75,7 @@ class DeedSheet extends ConsumerWidget {
         if (deed.houses > 0) {
           actions.add(OutlinedButton(
             onPressed: () =>
-                run((e, st) => e.sellBuilding(st, ownerId!, propertyId)),
+                run(GameCommand.sellBuilding(ownerId!, propertyId)),
             child: Text(l.deedSell(context.money(def.houseCost ~/ 2))),
           ));
         }
@@ -83,13 +83,12 @@ class DeedSheet extends ConsumerWidget {
       actions.add(deed.mortgaged
           ? OutlinedButton(
               onPressed: () =>
-                  run((e, st) => e.unmortgage(st, ownerId!, propertyId)),
+                  run(GameCommand.unmortgage(ownerId!, propertyId)),
               child: Text(
                   l.deedUnmortgage(context.money(eco.unmortgageCost(def)))),
             )
           : OutlinedButton(
-              onPressed: () =>
-                  run((e, st) => e.mortgage(st, ownerId!, propertyId)),
+              onPressed: () => run(GameCommand.mortgage(ownerId!, propertyId)),
               child: Text(l.deedMortgage(context.money(def.mortgageValue))),
             ));
     }

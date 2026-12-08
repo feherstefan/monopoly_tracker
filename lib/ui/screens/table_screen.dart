@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../domain/commands/game_command.dart';
 import '../../domain/models/game_state.dart';
 import '../../domain/models/player.dart';
 import '../../state/game_controller.dart';
@@ -63,6 +64,7 @@ class _ActiveBlock extends ConsumerWidget {
     final p = state.activePlayer;
     final camatar = state.camatarLoanOf(p.id);
     final macro = state.activeMacro();
+    final secrets = ref.watch(netProvider).showsSecretsOf(p.id);
 
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 18, 20, 16),
@@ -118,10 +120,13 @@ class _ActiveBlock extends ConsumerWidget {
           if (p.inJail) Fact(l.inJail, color: pb.storno, icon: Icons.lock),
           if (p.jailCards > 0) Fact(l.jailCardsCount(p.jailCards)),
           if (state.isRomanian) ...[
-            Fact(l.auditRisk(p.ro.auditRisk), color: pb.stamp),
-            if (p.ro.evadedTotal > 0)
-              Fact(l.evadedAmount(context.money(p.ro.evadedTotal)),
-                  color: pb.stamp),
+            // On a shared table each phone keeps its own ANAF secrets.
+            if (secrets) ...[
+              Fact(l.auditRisk(p.ro.auditRisk), color: pb.stamp),
+              if (p.ro.evadedTotal > 0)
+                Fact(l.evadedAmount(context.money(p.ro.evadedTotal)),
+                    color: pb.stamp),
+            ],
             if (camatar != null)
               Fact(
                   l.loanOwes(context.money(camatar.principal),
@@ -178,10 +183,12 @@ class _Actions extends ConsumerWidget {
           big(l.actionRent, Icons.payments_outlined,
               () => showPaperSheet(context, (_) => const RentSheet())),
           const SizedBox(width: 8),
-          big(l.actionGo, Icons.flag_outlined, () {
-            if (act(context, ref, (e, st) => e.collectGo(st, p.id))) {
-              announce(context, ref,
-                  '${l.lgGo(p.name)} · +${context.money(ref.read(engineProvider).economy.goPayout(state))}');
+          big(l.actionGo, Icons.flag_outlined, () async {
+            final pay = ref.read(engineProvider).economy.goPayout(state);
+            if (await act(context, ref, GameCommand.collectGo(p.id)) &&
+                context.mounted) {
+              announce(
+                  context, ref, '${l.lgGo(p.name)} · +${context.money(pay)}');
             }
           }),
           const SizedBox(width: 8),
@@ -206,7 +213,7 @@ class _Actions extends ConsumerWidget {
                 backgroundColor: pb.ink,
                 foregroundColor: pb.paper,
               ),
-              onPressed: () => act(context, ref, (e, st) => e.endTurn(st)),
+              onPressed: () => act(context, ref, GameCommand.endTurn()),
               icon: const Icon(Icons.arrow_forward),
               label:
                   Text(l.endTurnTo(next.name), overflow: TextOverflow.ellipsis),
@@ -428,7 +435,7 @@ class _Recent extends ConsumerWidget {
             entry: e,
             state: state,
             board: board,
-            fresh: e.seq == newest && session.canUndo,
+            fresh: e.seq == newest && session.latestUndoable,
           ),
       ]),
     );

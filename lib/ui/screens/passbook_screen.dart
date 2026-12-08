@@ -16,6 +16,7 @@ class PassbookScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final session = ref.watch(gameProvider)!;
+    final client = ref.watch(netProvider).isClient;
     final s = session.state;
     final board = ref.watch(boardProvider);
     final pb = Pb.of(context);
@@ -56,7 +57,7 @@ class PassbookScreen extends ConsumerWidget {
         entry: e,
         state: s,
         board: board,
-        fresh: e.seq == newest && session.canUndo,
+        fresh: e.seq == newest && session.latestUndoable,
       ));
     }
 
@@ -83,7 +84,7 @@ class PassbookScreen extends ConsumerWidget {
                   ? () => ref.read(gameProvider.notifier).undo()
                   : null,
               icon: const Icon(Icons.undo),
-              label: Text(l.undoLast),
+              label: Text(client ? l.undoHostOnly : l.undoLast),
             ),
           ]),
         )
@@ -102,7 +103,11 @@ class PassbookScreen extends ConsumerWidget {
                   ? () => ref.read(gameProvider.notifier).undo()
                   : null,
               icon: const Icon(Icons.undo),
-              label: Text(session.canUndo ? l.undoLast : l.nothingToUndo),
+              label: Text(client
+                  ? l.undoHostOnly
+                  : session.canUndo
+                      ? l.undoLast
+                      : l.nothingToUndo),
             ),
           ),
         ),

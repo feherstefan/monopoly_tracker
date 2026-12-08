@@ -8,6 +8,7 @@ import '../format/format.dart';
 import '../sheets/common.dart';
 import '../theme/passbook_theme.dart';
 import '../widgets/paper.dart';
+import 'play_together_screen.dart';
 import 'shell.dart';
 
 /// Opening a new passbook: players, money, mode, house rules.
@@ -33,6 +34,19 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
     super.dispose();
   }
 
+  Future<void> startAndHost() async {
+    final navigator = Navigator.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final failed = context.l10n.hostFailed;
+    start();
+    if (!await ref.read(gameProvider.notifier).startHosting()) {
+      messenger.showSnackBar(SnackBar(content: Text(failed)));
+      return;
+    }
+    await navigator.push(
+        MaterialPageRoute<void>(builder: (_) => const PlayTogetherScreen()));
+  }
+
   void start() {
     final l = context.l10n;
     final list = [
@@ -56,6 +70,7 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final pb = Pb.of(context);
+    final canHost = ref.watch(lanServicesProvider).canHost;
 
     return Scaffold(
       appBar: AppBar(
@@ -154,6 +169,24 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
                 ]),
                 const SizedBox(height: 28),
                 FilledButton(onPressed: start, child: Text(l.startGame)),
+                FieldLabel(l.playTogether),
+                Text(canHost ? l.playTogetherSetupHint : l.webJoinOnly,
+                    style: archivo(14, FontWeight.w400,
+                        color: pb.inkMuted, height: 1.35)),
+                const SizedBox(height: 12),
+                if (canHost) ...[
+                  OutlinedButton.icon(
+                    onPressed: startAndHost,
+                    icon: const Icon(Icons.wifi_tethering),
+                    label: Text(l.startAndHost),
+                  ),
+                  const SizedBox(height: 10),
+                ],
+                OutlinedButton.icon(
+                  onPressed: () => PlayTogetherScreen.open(context),
+                  icon: const Icon(Icons.login),
+                  label: Text(l.joinSection),
+                ),
               ],
             ),
           ),

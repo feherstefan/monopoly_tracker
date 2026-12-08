@@ -66,5 +66,11 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Carnet uses your local network to host or join a game table with other phones on the same Wi-Fi.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_carnet._tcp</string>
+	</array>
 </dict>
 </plist>

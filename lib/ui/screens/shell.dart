@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../domain/models/prompt.dart';
+import '../../net/lan_client.dart';
 import '../../state/game_controller.dart';
 import '../format/format.dart';
 import '../sheets/prompt_dialog.dart';
@@ -9,6 +10,7 @@ import '../theme/passbook_theme.dart';
 import '../widgets/paper.dart';
 import 'deeds_screen.dart';
 import 'passbook_screen.dart';
+import 'play_together_screen.dart';
 import 'table_screen.dart';
 import 'trade_screen.dart';
 
@@ -36,8 +38,7 @@ class _ShellState extends ConsumerState<Shell> {
       await showPromptDialog(context, ref, p);
       showingPrompt = null;
       if (!mounted) return;
-      final next = ref.read(gameProvider)?.state.prompts ?? const [];
-      _maybePrompt(next);
+      _maybePrompt(ref.read(visiblePromptsProvider));
     });
   }
 
@@ -45,15 +46,14 @@ class _ShellState extends ConsumerState<Shell> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback(
-        (_) => _maybePrompt(ref.read(gameProvider)?.state.prompts ?? const []));
+        (_) => _maybePrompt(ref.read(visiblePromptsProvider)));
   }
 
   @override
   Widget build(BuildContext context) {
-    ref.listen(gameProvider.select((s) => s?.state.prompts), (_, next) {
-      if (next != null) _maybePrompt(next);
-    });
+    ref.listen(visiblePromptsProvider, (_, next) => _maybePrompt(next));
     final session = ref.watch(gameProvider)!;
+    final net = ref.watch(netProvider);
     final s = session.state;
     final l = context.l10n;
     final pb = Pb.of(context);
@@ -96,11 +96,15 @@ class _ShellState extends ConsumerState<Shell> {
                   color: s.isRomanian ? pb.cover : pb.onCover, spacing: 1),
             ),
           ),
+          if (net.role != NetRole.local) ...[
+            const SizedBox(width: 10),
+            const ConnectionChip(),
+          ],
         ]),
       ),
       actions: [
         IconButton(
-          tooltip: l.undoLast,
+          tooltip: net.isClient ? l.undoHostOnly : l.undoLast,
           onPressed: session.canUndo
               ? () => ref.read(gameProvider.notifier).undo()
               : null,
@@ -113,6 +117,14 @@ class _ShellState extends ConsumerState<Shell> {
           tooltip: l.settings,
           iconColor: pb.onCover,
           onSelected: (v) async {
+            if (v == 'together') {
+              await PlayTogetherScreen.open(context);
+              return;
+            }
+            if (v == 'leave') {
+              await ref.read(gameProvider.notifier).leave();
+              return;
+            }
             if (v == 'new') {
               final ok = await showDialog<bool>(
                 context: context,
@@ -136,8 +148,13 @@ class _ShellState extends ConsumerState<Shell> {
               if (ok == true) ref.read(gameProvider.notifier).clear();
             }
           },
-          itemBuilder: (_) =>
-              [PopupMenuItem(value: 'new', child: Text(l.newGame))],
+          itemBuilder: (_) => [
+            PopupMenuItem(value: 'together', child: Text(l.playTogether)),
+            if (net.isClient)
+              PopupMenuItem(value: 'leave', child: Text(l.leaveTable))
+            else
+              PopupMenuItem(value: 'new', child: Text(l.newGame)),
+          ],
         ),
       ],
     );
@@ -145,7 +162,26 @@ class _ShellState extends ConsumerState<Shell> {
     return LayoutBuilder(builder: (context, c) {
       // Material medium width and up: rail instead of bottom bar.
       final wide = c.maxWidth >= 600;
-      final body = Paper(child: IndexedStack(index: tab, children: pages));
+      final lost = net.isClient && net.link == LinkState.failed;
+      final body = Paper(
+        child: Column(children: [
+          if (lost)
+            MaterialBanner(
+              backgroundColor: pb.paperDeep,
+              leading: Icon(Icons.link_off, color: pb.storno),
+              content: Text(
+                  joinErrorText(l, net.error ?? JoinError.unreachable),
+                  style: archivo(15, FontWeight.w600, color: pb.ink)),
+              actions: [
+                TextButton(
+                  onPressed: () => ref.read(gameProvider.notifier).leave(),
+                  child: Text(l.leaveTable),
+                ),
+              ],
+            ),
+          Expanded(child: IndexedStack(index: tab, children: pages)),
+        ]),
+      );
       if (!wide) {
         return Scaffold(
           appBar: appBar,

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../domain/commands/game_command.dart';
 import '../../state/game_controller.dart';
 import '../actions.dart';
 import '../format/format.dart';
@@ -43,10 +44,10 @@ class _BuySheetState extends ConsumerState<BuySheet> {
         FilledButton(
           onPressed: selected == null
               ? null
-              : () {
-                  final id = selected.id;
-                  if (act(
-                      context, ref, (e, st) => e.buyProperty(st, buyer!, id))) {
+              : () async {
+                  if (await act(context, ref,
+                          GameCommand.buyProperty(buyer!, selected.id)) &&
+                      context.mounted) {
                     Navigator.pop(context);
                   }
                 },
@@ -123,7 +124,7 @@ class _AuctionSheetState extends ConsumerState<AuctionSheet> {
     });
     timer?.cancel();
     timer = Timer.periodic(const Duration(seconds: 1), (t) {
-      if (!mounted) return;
+      if (!context.mounted) return;
       setState(() => left = (left - 1).clamp(0, clock));
       if (left == 0) t.cancel();
     });
@@ -144,13 +145,14 @@ class _AuctionSheetState extends ConsumerState<AuctionSheet> {
         FilledButton(
           onPressed: leader == null
               ? null
-              : () {
+              : () async {
                   final who = leader!, price = high;
-                  if (act(
-                      context,
-                      ref,
-                      (e, st) =>
-                          e.auctionSale(st, who, widget.propertyId, price))) {
+                  if (await act(
+                          context,
+                          ref,
+                          GameCommand.auctionSale(
+                              who, widget.propertyId, price)) &&
+                      context.mounted) {
                     Navigator.pop(context);
                   }
                 },

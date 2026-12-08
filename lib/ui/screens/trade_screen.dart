@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../domain/commands/game_command.dart';
 import '../../domain/models/game_state.dart';
 import '../../domain/models/trade_offer.dart';
 import '../../state/game_controller.dart';
@@ -102,8 +103,9 @@ class _TradeScreenState extends ConsumerState<TradeScreen> {
               FilledButton.icon(
                 onPressed: offer.isEmpty
                     ? null
-                    : () {
-                        if (act(context, ref, (e, st) => e.trade(st, offer))) {
+                    : () async {
+                        if (await act(context, ref, GameCommand.trade(offer)) &&
+                            context.mounted) {
                           announce(context, ref, l.tradeDone);
                           setState(() => _reset(ref.read(gameProvider)!.state));
                         }

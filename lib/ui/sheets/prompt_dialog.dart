@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../domain/models/game_state.dart';
+import '../../domain/commands/game_command.dart';
 import '../../domain/models/prompt.dart';
+import '../../net/protocol.dart';
 import '../../state/game_controller.dart';
 import '../actions.dart';
 import '../format/format.dart';
@@ -20,12 +21,31 @@ Future<void> showPromptDialog(
   );
 }
 
-class _PromptDialog extends ConsumerWidget {
+class _PromptDialog extends ConsumerStatefulWidget {
   const _PromptDialog({required this.prompt});
   final Prompt prompt;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_PromptDialog> createState() => _PromptDialogState();
+}
+
+class _PromptDialogState extends ConsumerState<_PromptDialog> {
+  bool closed = false;
+
+  Prompt get prompt => widget.prompt;
+
+  /// Closes once, whether resolved here, elsewhere at the table, or undone.
+  void close() {
+    if (closed || !mounted) return;
+    closed = true;
+    Navigator.pop(context);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    ref.listen(visiblePromptsProvider, (_, next) {
+      if (!next.any((p) => p.id == prompt.id)) Future.microtask(close);
+    });
     final s = ref.watch(gameProvider)?.state;
     final l = context.l10n;
     final pb = Pb.of(context);
@@ -33,8 +53,8 @@ class _PromptDialog extends ConsumerWidget {
     final name = s.tryPlayer(prompt.playerId)?.name ?? '';
     final board = ref.watch(boardProvider);
 
-    void resolve(GameStateFn f) {
-      if (act(context, ref, f)) Navigator.pop(context);
+    Future<void> resolve(GameCommand command) async {
+      if (await act(context, ref, command)) close();
     }
 
     // The stamp lands on the notice itself, struck across the headline's
@@ -65,16 +85,16 @@ class _PromptDialog extends ConsumerWidget {
           l.taxPromptBody(context.money(p.tax)),
           [
             FilledButton(
-              onPressed: () => resolve(
-                  (e, st) => e.romanian.resolveTax(st, p.id, declare: true)),
+              onPressed: () =>
+                  resolve(GameCommand.resolveTax(p.id, declare: true)),
               child: Text(l.declare(context.money(p.tax))),
             ),
             OutlinedButton(
               style: OutlinedButton.styleFrom(
                   foregroundColor: pb.stamp,
                   side: BorderSide(color: pb.stamp, width: 1.5)),
-              onPressed: () => resolve(
-                  (e, st) => e.romanian.resolveTax(st, p.id, declare: false)),
+              onPressed: () =>
+                  resolve(GameCommand.resolveTax(p.id, declare: false)),
               child: Text(l.evade),
             ),
           ],
@@ -84,16 +104,16 @@ class _PromptDialog extends ConsumerWidget {
           '${l.auditBody(name, context.money(p.evaded), context.money(p.fine))}\n\n${l.bribeHint}',
           [
             FilledButton(
-              onPressed: () => resolve(
-                  (e, st) => e.romanian.resolveAudit(st, p.id, bribe: false)),
+              onPressed: () =>
+                  resolve(GameCommand.resolveAudit(p.id, bribe: false)),
               child: Text(l.payFine(context.money(p.fine))),
             ),
             OutlinedButton(
               style: OutlinedButton.styleFrom(
                   foregroundColor: pb.stamp,
                   side: BorderSide(color: pb.stamp, width: 1.5)),
-              onPressed: () => resolve(
-                  (e, st) => e.romanian.resolveAudit(st, p.id, bribe: true)),
+              onPressed: () =>
+                  resolve(GameCommand.resolveAudit(p.id, bribe: true)),
               child: Text(l.bribe(context.money(p.bribeCost), p.bribeChance)),
             ),
           ],
@@ -101,7 +121,7 @@ class _PromptDialog extends ConsumerWidget {
       AuditCleanPrompt _ => (
           header(l.stampAnaf, l.auditCleanTitle),
           l.auditCleanBody(name),
-          [_ack(context, ref, l.gotIt)],
+          [_ack(l.gotIt)],
         ),
       DosarPrompt p => (
           header(l.stampDosar, l.dosarTitle),
@@ -109,13 +129,13 @@ class _PromptDialog extends ConsumerWidget {
               board.tryGet(p.propertyId)?.name ?? '', context.money(p.fee)),
           [
             FilledButton(
-              onPressed: () => resolve(
-                  (e, st) => e.romanian.resolveDosar(st, p.id, payStamp: true)),
+              onPressed: () =>
+                  resolve(GameCommand.resolveDosar(p.id, payStamp: true)),
               child: Text(l.payStamp(context.money(p.fee))),
             ),
             OutlinedButton(
-              onPressed: () => resolve((e, st) =>
-                  e.romanian.resolveDosar(st, p.id, payStamp: false)),
+              onPressed: () =>
+                  resolve(GameCommand.resolveDosar(p.id, payStamp: false)),
               child: Text(l.waitRound),
             ),
           ],
@@ -124,7 +144,7 @@ class _PromptDialog extends ConsumerWidget {
           header('ROBOR', macroName(l, s.macro!.type).toUpperCase(),
               color: pb.storno),
           macroBody(l, s.macro!.type),
-          [_ack(context, ref, l.gotIt)],
+          [_ack(l.gotIt)],
         ),
     };
 
@@ -153,11 +173,19 @@ class _PromptDialog extends ConsumerWidget {
     );
   }
 
-  Widget _ack(BuildContext context, WidgetRef ref, String label) =>
-      FilledButton(
-        onPressed: () {
-          act(context, ref, (e, GameState st) => st.dismissPrompt(prompt.id));
-          Navigator.pop(context);
+  /// Acknowledges a notice. A client hides a table-wide notice just for
+  /// itself; the host (or a lone device) clears it for everyone.
+  Widget _ack(String label) => FilledButton(
+        onPressed: () async {
+          final net = ref.read(netProvider);
+          if (net.isClient && isTablePrompt(prompt)) {
+            ref.read(gameProvider.notifier).dismissLocally(prompt.id);
+            close();
+            return;
+          }
+          if (await act(context, ref, GameCommand.dismissPrompt(prompt.id))) {
+            close();
+          }
         },
         child: Text(label),
       );

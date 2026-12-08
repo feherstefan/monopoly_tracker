@@ -6,6 +6,7 @@ import '../../domain/models/game_state.dart';
 import '../../domain/models/ledger_entry.dart';
 import '../../domain/models/macro_event.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../../net/protocol.dart';
 import 'format.dart';
 
 enum StampKind { paid, received, anaf, seized, dosar }
@@ -107,6 +108,8 @@ class LedgerText {
           stamp: StampKind.seized),
       LedgerType.taxDeclared => t(l.lgTaxDeclared(from),
           proof: l.prOnRent(m(e.detail['rent'])), stamp: StampKind.anaf),
+      LedgerType.taxEvaded when isSealed(e) =>
+        t(l.lgTaxSealed(from), f: MoneyFlow.none, amount: 0),
       LedgerType.taxEvaded => t(l.lgTaxEvaded(from),
           proof: l.prHid(m(e.amount), n('risk')), f: MoneyFlow.none),
       LedgerType.faraFactura =>

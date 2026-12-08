@@ -41,7 +41,12 @@ lib/
       rule_error.dart       guardrails as typed errors (localised in the UI)
       random_source.dart    injectable dice; tests script every roll
   data/                     board asset loader, local persistence
-  state/game_controller.dart  Riverpod: session, undo stack, locale
+  domain/commands/          GameCommand: every action as serializable data
+  state/
+    game_controller.dart    Riverpod: session, undo stack, locale
+    backends.dart           Local / Host / Client game backends
+  net/                      LAN play: protocol v1, WebSocket host + client,
+                            Bonjour discovery (_carnet._tcp), redaction
   l10n/                     app_en.arb, app_ro.arb (+ generated code)
   ui/
     theme/                  CEC passbook theme (light + dark)
@@ -53,6 +58,8 @@ assets/boards/classic.json  the board's deeds; another board is another file
 ```
 
 **How state flows.** Every action is a pure engine transition `GameState → GameState`. `GameController.apply` runs it, pushes the previous state onto the undo stack, and saves the result. Undo pops a snapshot, so it is exact by construction: money, deeds, loans, hidden ANAF state and pending prompts all roll back together. A rule violation throws a `RuleException`, and the UI shows it as a localised message with nothing changed.
+
+**Play together over Wi-Fi.** One phone hosts (`HostBackend`), the rest join (`ClientBackend`) by Bonjour discovery or by typing the host's address and 4-digit room code. Only the host runs the engine. Phones send `GameCommand`s, and the host applies them through the same undo-and-save path, then broadcasts the state. Each phone gets a redacted state: other players' ANAF risk, hidden money and bribes stay secret. Romanian Mode decisions pop up on the phone seated as that player. Undo is host-only. Single-device play (`LocalBackend`) stays the default.
 
 **Modes as layers.** `GameEngine` fires hooks at fixed points (rent collected, property acquired, hotel built, turn start, round end). `RomanianRules` is a `RuleLayer` that reacts to them by charging loan interest, raising tax prompts, running audits and starting macro events. Vanilla never learns that ANAF exists, and a new mode is another layer.
 

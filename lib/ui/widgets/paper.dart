@@ -152,7 +152,8 @@ class Fact extends StatelessWidget {
           Icon(icon, size: 15, color: c),
           const SizedBox(width: 5)
         ],
-        Text(text, style: archivo(13, FontWeight.w600, color: c)),
+        Flexible(
+            child: Text(text, style: archivo(13, FontWeight.w600, color: c))),
       ]),
     );
   }

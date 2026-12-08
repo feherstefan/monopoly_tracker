@@ -1142,4 +1142,193 @@ class AppLocalizationsRo extends AppLocalizations {
   String prFaraFactura(Object saved, int risk) {
     return 'fără bon · economisit $saved · risc ANAF acum $risk%';
   }
+
+  @override
+  String get faultOffline =>
+      'Nu ești conectat la gazdă. Așteaptă să revină legătura.';
+
+  @override
+  String get faultTimeout => 'Gazda n-a răspuns la timp. Mai încearcă o dată.';
+
+  @override
+  String get faultMalformed => 'Gazda n-a înțeles mutarea asta.';
+
+  @override
+  String get faultUnknownCommand =>
+      'Gazda are un Carnet mai vechi, care nu știe încă asta.';
+
+  @override
+  String get faultForbidden => 'Decizia asta ține de alt telefon.';
+
+  @override
+  String get faultFailed => 'Gazda a refuzat mutarea.';
+
+  @override
+  String get joinUnreachable =>
+      'Nu răspunde nimeni la adresa asta. Verifică să fiți pe același Wi-Fi.';
+
+  @override
+  String get joinTimeout => 'Gazda nu ți-a răspuns la salut. Mai încearcă.';
+
+  @override
+  String get joinBadRoom => 'Codul camerei e greșit.';
+
+  @override
+  String get joinProtocol =>
+      'Gazda are altă versiune de Carnet. Actualizați ambele telefoane.';
+
+  @override
+  String get joinKicked => 'Gazda te-a poftit afară de la masă.';
+
+  @override
+  String get joinHostClosed => 'Gazda a strâns masa.';
+
+  @override
+  String get playTogether => 'Jucați împreună';
+
+  @override
+  String get playTogetherIntro =>
+      'Un telefon ține banca, celelalte intră pe același Wi-Fi. Fiecare telefon poate fi un jucător și își ține secretele departe de ANAF.';
+
+  @override
+  String get playTogetherSetupHint =>
+      'Toți cei de pe același Wi-Fi pot urmări jocul de pe telefonul lor.';
+
+  @override
+  String get startAndHost => 'Pornește și deschide pe Wi-Fi';
+
+  @override
+  String get hostSection => 'Ține tu masa';
+
+  @override
+  String get hostStart => 'Deschide masa';
+
+  @override
+  String get hostStop => 'Strânge masa';
+
+  @override
+  String get hostNeedsGame =>
+      'Pornește întâi un joc, apoi deschide-l din meniul jocului.';
+
+  @override
+  String get hostFailed => 'Masa nu s-a putut deschide în rețeaua asta.';
+
+  @override
+  String get hostAddress => 'Adresa';
+
+  @override
+  String get hostNoAddress =>
+      'N-am găsit nicio adresă Wi-Fi. Conectează-te la Wi-Fi, apoi strânge și redeschide masa.';
+
+  @override
+  String get roomCode => 'Codul camerei';
+
+  @override
+  String get roomCodeHint => '4 cifre';
+
+  @override
+  String get devicesHeader => 'Telefoane la masă';
+
+  @override
+  String get noDevices =>
+      'Niciun telefon încă. Ceilalți intră cu adresa și codul de mai sus.';
+
+  @override
+  String get deviceWatching => 'se uită';
+
+  @override
+  String get deviceOffline => 'deconectat';
+
+  @override
+  String kickDevice(String name) {
+    return 'Scoate-l pe $name';
+  }
+
+  @override
+  String get thisDevicePlays => 'Telefonul ăsta joacă drept';
+
+  @override
+  String get wholeTable => 'Toată masa';
+
+  @override
+  String get justWatching => 'Doar mă uit';
+
+  @override
+  String get seatTaken => 'Locul e deja ocupat de alt telefon.';
+
+  @override
+  String get joinSection => 'Intră la o masă';
+
+  @override
+  String get nearbyTables => 'Mese din apropiere';
+
+  @override
+  String get searchingTables => 'Caut mese pe Wi-Fi-ul ăsta…';
+
+  @override
+  String get hostAddressLabel => 'Adresa gazdei';
+
+  @override
+  String get join => 'Intră';
+
+  @override
+  String get joining => 'Intru…';
+
+  @override
+  String get badAddress =>
+      'Asta nu arată a adresă, de exemplu 192.168.1.20:47474.';
+
+  @override
+  String get badCode => 'Codul camerei are 4 cifre.';
+
+  @override
+  String get webJoinOnly =>
+      'Un browser poate intra la o masă, dar nu poate ține una. Dacă pagina e pe https, browserul poate bloca legătura; folosește aplicația.';
+
+  @override
+  String joinedTo(String address) {
+    return 'Gazda $address';
+  }
+
+  @override
+  String get pickSeat => 'Cine ești?';
+
+  @override
+  String get leaveTable => 'Pleacă de la masă';
+
+  @override
+  String get goToTable => 'Mergi la masă';
+
+  @override
+  String netHosting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de telefoane',
+      few: '$count telefoane',
+      one: '1 telefon',
+      zero: 'niciun telefon',
+    );
+    return 'Gazdă · $_temp0';
+  }
+
+  @override
+  String get netConnected => 'Conectat';
+
+  @override
+  String get netConnecting => 'Mă conectez…';
+
+  @override
+  String get netReconnecting => 'Reconectare…';
+
+  @override
+  String get netDisconnected => 'Deconectat';
+
+  @override
+  String get undoHostOnly => 'Doar gazda poate da înapoi';
+
+  @override
+  String lgTaxSealed(String name) {
+    return '$name s-a înțeles cu fiscul între patru ochi';
+  }
 }

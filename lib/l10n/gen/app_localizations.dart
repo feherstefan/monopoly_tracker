@@ -1831,6 +1831,330 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'no receipt · saved {saved} · ANAF risk now {risk}%'**
   String prFaraFactura(Object saved, int risk);
+
+  /// No description provided for @faultOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected to the host. Wait for the link to come back.'**
+  String get faultOffline;
+
+  /// No description provided for @faultTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'The host didn\'t answer in time. Try again.'**
+  String get faultTimeout;
+
+  /// No description provided for @faultMalformed.
+  ///
+  /// In en, this message translates to:
+  /// **'The host couldn\'t read that move.'**
+  String get faultMalformed;
+
+  /// No description provided for @faultUnknownCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'The host runs an older Carnet that can\'t do that yet.'**
+  String get faultUnknownCommand;
+
+  /// No description provided for @faultForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'That decision belongs to another phone.'**
+  String get faultForbidden;
+
+  /// No description provided for @faultFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The host refused that move.'**
+  String get faultFailed;
+
+  /// No description provided for @joinUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing answered at that address. Check you\'re on the same Wi-Fi.'**
+  String get joinUnreachable;
+
+  /// No description provided for @joinTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'The host didn\'t say hello. Try again.'**
+  String get joinTimeout;
+
+  /// No description provided for @joinBadRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong room code.'**
+  String get joinBadRoom;
+
+  /// No description provided for @joinProtocol.
+  ///
+  /// In en, this message translates to:
+  /// **'That host runs a different Carnet version. Update both phones.'**
+  String get joinProtocol;
+
+  /// No description provided for @joinKicked.
+  ///
+  /// In en, this message translates to:
+  /// **'The host removed this phone from the table.'**
+  String get joinKicked;
+
+  /// No description provided for @joinHostClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'The host closed the table.'**
+  String get joinHostClosed;
+
+  /// No description provided for @playTogether.
+  ///
+  /// In en, this message translates to:
+  /// **'Play together'**
+  String get playTogether;
+
+  /// No description provided for @playTogetherIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'One phone keeps the bank; the others join on the same Wi-Fi. Each phone can sit as one player and keep its ANAF secrets to itself.'**
+  String get playTogetherIntro;
+
+  /// No description provided for @playTogetherSetupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone on the same Wi-Fi can follow the game on their own phone.'**
+  String get playTogetherSetupHint;
+
+  /// No description provided for @startAndHost.
+  ///
+  /// In en, this message translates to:
+  /// **'Start and open to Wi-Fi'**
+  String get startAndHost;
+
+  /// No description provided for @hostSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Host this table'**
+  String get hostSection;
+
+  /// No description provided for @hostStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the table'**
+  String get hostStart;
+
+  /// No description provided for @hostStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the table'**
+  String get hostStop;
+
+  /// No description provided for @hostNeedsGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a game first, then open it to the table from the game menu.'**
+  String get hostNeedsGame;
+
+  /// No description provided for @hostFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the table on this network.'**
+  String get hostFailed;
+
+  /// No description provided for @hostAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get hostAddress;
+
+  /// No description provided for @hostNoAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'No Wi-Fi address found. Connect to Wi-Fi, then close and reopen the table.'**
+  String get hostNoAddress;
+
+  /// No description provided for @roomCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Room code'**
+  String get roomCode;
+
+  /// No description provided for @roomCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'4 digits'**
+  String get roomCodeHint;
+
+  /// No description provided for @devicesHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Phones at the table'**
+  String get devicesHeader;
+
+  /// No description provided for @noDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'No phones yet. Others join with the address and code above.'**
+  String get noDevices;
+
+  /// No description provided for @deviceWatching.
+  ///
+  /// In en, this message translates to:
+  /// **'watching'**
+  String get deviceWatching;
+
+  /// No description provided for @deviceOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'offline'**
+  String get deviceOffline;
+
+  /// No description provided for @kickDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String kickDevice(String name);
+
+  /// No description provided for @thisDevicePlays.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone plays as'**
+  String get thisDevicePlays;
+
+  /// No description provided for @wholeTable.
+  ///
+  /// In en, this message translates to:
+  /// **'The whole table'**
+  String get wholeTable;
+
+  /// No description provided for @justWatching.
+  ///
+  /// In en, this message translates to:
+  /// **'Just watching'**
+  String get justWatching;
+
+  /// No description provided for @seatTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Another phone already sits there.'**
+  String get seatTaken;
+
+  /// No description provided for @joinSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a table'**
+  String get joinSection;
+
+  /// No description provided for @nearbyTables.
+  ///
+  /// In en, this message translates to:
+  /// **'Tables nearby'**
+  String get nearbyTables;
+
+  /// No description provided for @searchingTables.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for tables on this Wi-Fi…'**
+  String get searchingTables;
+
+  /// No description provided for @hostAddressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Host address'**
+  String get hostAddressLabel;
+
+  /// No description provided for @join.
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get join;
+
+  /// No description provided for @joining.
+  ///
+  /// In en, this message translates to:
+  /// **'Joining…'**
+  String get joining;
+
+  /// No description provided for @badAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'That doesn\'t look like an address, e.g. 192.168.1.20:47474.'**
+  String get badAddress;
+
+  /// No description provided for @badCode.
+  ///
+  /// In en, this message translates to:
+  /// **'The room code has 4 digits.'**
+  String get badCode;
+
+  /// No description provided for @webJoinOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'A browser can join a table but can\'t host one. If this page is on https, the browser may block the connection; use the app instead.'**
+  String get webJoinOnly;
+
+  /// No description provided for @joinedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Host {address}'**
+  String joinedTo(String address);
+
+  /// No description provided for @pickSeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Who are you?'**
+  String get pickSeat;
+
+  /// No description provided for @leaveTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the table'**
+  String get leaveTable;
+
+  /// No description provided for @goToTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the table'**
+  String get goToTable;
+
+  /// No description provided for @netHosting.
+  ///
+  /// In en, this message translates to:
+  /// **'Host · {count, plural, =0{no phones} =1{1 phone} other{{count} phones}}'**
+  String netHosting(int count);
+
+  /// No description provided for @netConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get netConnected;
+
+  /// No description provided for @netConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting…'**
+  String get netConnecting;
+
+  /// No description provided for @netReconnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnecting…'**
+  String get netReconnecting;
+
+  /// No description provided for @netDisconnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnected'**
+  String get netDisconnected;
+
+  /// No description provided for @undoHostOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the host can undo'**
+  String get undoHostOnly;
+
+  /// No description provided for @lgTaxSealed.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} settled the rent tax in private'**
+  String lgTaxSealed(String name);
 }
 
 class _AppLocalizationsDelegate

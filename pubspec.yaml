@@ -14,6 +14,8 @@ dependencies:
   intl: any
   flutter_riverpod: ^2.6.1
   shared_preferences: ^2.3.3
+  bonsoir: ^7.1.6
+  web_socket_channel: ^3.0.3
 
 dev_dependencies:
   flutter_test:

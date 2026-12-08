@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../domain/engine/game_engine.dart';
+import '../../domain/commands/game_command.dart';
 import '../../domain/models/game_state.dart';
 import '../../state/game_controller.dart';
 import '../actions.dart';
@@ -29,8 +29,10 @@ class PlayerSheet extends ConsumerWidget {
       showPaperSheet(context, (_) => sheet);
     }
 
-    void quick(GameStateAction a) {
-      if (act(context, ref, a)) Navigator.pop(context);
+    Future<void> quick(GameCommand command) async {
+      if (await act(context, ref, command) && context.mounted) {
+        Navigator.pop(context);
+      }
     }
 
     Widget tile(IconData icon, String label, VoidCallback? onTap,
@@ -59,27 +61,26 @@ class PlayerSheet extends ConsumerWidget {
             () => open(_MoneySheet(playerId: playerId, fromBank: false))),
         if (rules.doubleGoOnExact)
           tile(Icons.flag, l.goExact,
-              () => quick((e, st) => e.collectGo(st, playerId, exact: true))),
+              () => quick(GameCommand.collectGo(playerId, exact: true))),
         if (rules.freeParkingPot && s.pot > 0)
           tile(Icons.savings, l.claimPot(context.money(s.pot)),
-              () => quick((e, st) => e.claimPot(st, playerId))),
+              () => quick(GameCommand.claimPot(playerId))),
         const Divider(),
         if (!p.inJail)
           tile(Icons.lock, l.sendJail,
-              () => quick((e, st) => e.sendToJail(st, playerId)))
+              () => quick(GameCommand.sendToJail(playerId)))
         else ...[
           tile(Icons.lock_open, l.leaveJailPay(context.money(eco.fee(s, 50))),
-              () => quick((e, st) => e.leaveJail(st, playerId))),
+              () => quick(GameCommand.leaveJail(playerId))),
           tile(
               Icons.style,
               l.useJailCard,
               p.jailCards > 0
-                  ? () =>
-                      quick((e, st) => e.leaveJail(st, playerId, useCard: true))
+                  ? () => quick(GameCommand.leaveJail(playerId, useCard: true))
                   : null),
         ],
         tile(Icons.style_outlined, l.gainJailCard,
-            () => quick((e, st) => e.gainJailCard(st, playerId))),
+            () => quick(GameCommand.gainJailCard(playerId))),
         const Divider(),
         tile(Icons.money_off, l.declareBankruptcy,
             () => open(_BankruptcySheet(playerId: playerId)),
@@ -88,8 +89,6 @@ class PlayerSheet extends ConsumerWidget {
     );
   }
 }
-
-typedef GameStateAction = GameState Function(GameEngine e, GameState s);
 
 class _TaxSheet extends ConsumerStatefulWidget {
   const _TaxSheet({required this.playerId});
@@ -108,8 +107,9 @@ class _TaxSheetState extends ConsumerState<_TaxSheet> {
     super.dispose();
   }
 
-  void pay(int base) {
-    if (act(context, ref, (e, st) => e.payTax(st, widget.playerId, base))) {
+  Future<void> pay(int base) async {
+    if (await act(context, ref, GameCommand.payTax(widget.playerId, base)) &&
+        mounted) {
       Navigator.pop(context);
     }
   }
@@ -176,14 +176,15 @@ class _MoneySheetState extends ConsumerState<_MoneySheet> {
       subtitle: s.player(me).name,
       actions: [
         FilledButton(
-          onPressed: () {
+          onPressed: () async {
             final a = parseAmount(amount);
+            final to = other;
             final ok = widget.fromBank
-                ? act(context, ref,
-                    (e, st) => e.transfer(st, GameState.bankId, me, a))
-                : other != null &&
-                    act(context, ref, (e, st) => e.transfer(st, me, other!, a));
-            if (ok) Navigator.pop(context);
+                ? await act(
+                    context, ref, GameCommand.transfer(GameState.bankId, me, a))
+                : to != null &&
+                    await act(context, ref, GameCommand.transfer(me, to, a));
+            if (ok && context.mounted) Navigator.pop(context);
           },
           child: Text(l.apply),
         ),
@@ -233,13 +234,14 @@ class _BankruptcySheetState extends ConsumerState<_BankruptcySheet> {
         FilledButton(
           style: FilledButton.styleFrom(
               backgroundColor: pb.storno, foregroundColor: Colors.white),
-          onPressed: () {
+          onPressed: () async {
             final to = creditor == GameState.bankId ? null : creditor;
-            if (act(
-                context,
-                ref,
-                (e, st) =>
-                    e.declareBankruptcy(st, widget.playerId, creditorId: to))) {
+            if (await act(
+                    context,
+                    ref,
+                    GameCommand.declareBankruptcy(widget.playerId,
+                        creditorId: to)) &&
+                context.mounted) {
               Navigator.pop(context);
             }
           },

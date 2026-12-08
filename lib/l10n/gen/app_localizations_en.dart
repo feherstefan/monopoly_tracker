@@ -1137,4 +1137,192 @@ class AppLocalizationsEn extends AppLocalizations {
   String prFaraFactura(Object saved, int risk) {
     return 'no receipt · saved $saved · ANAF risk now $risk%';
   }
+
+  @override
+  String get faultOffline =>
+      'Not connected to the host. Wait for the link to come back.';
+
+  @override
+  String get faultTimeout => 'The host didn\'t answer in time. Try again.';
+
+  @override
+  String get faultMalformed => 'The host couldn\'t read that move.';
+
+  @override
+  String get faultUnknownCommand =>
+      'The host runs an older Carnet that can\'t do that yet.';
+
+  @override
+  String get faultForbidden => 'That decision belongs to another phone.';
+
+  @override
+  String get faultFailed => 'The host refused that move.';
+
+  @override
+  String get joinUnreachable =>
+      'Nothing answered at that address. Check you\'re on the same Wi-Fi.';
+
+  @override
+  String get joinTimeout => 'The host didn\'t say hello. Try again.';
+
+  @override
+  String get joinBadRoom => 'Wrong room code.';
+
+  @override
+  String get joinProtocol =>
+      'That host runs a different Carnet version. Update both phones.';
+
+  @override
+  String get joinKicked => 'The host removed this phone from the table.';
+
+  @override
+  String get joinHostClosed => 'The host closed the table.';
+
+  @override
+  String get playTogether => 'Play together';
+
+  @override
+  String get playTogetherIntro =>
+      'One phone keeps the bank; the others join on the same Wi-Fi. Each phone can sit as one player and keep its ANAF secrets to itself.';
+
+  @override
+  String get playTogetherSetupHint =>
+      'Everyone on the same Wi-Fi can follow the game on their own phone.';
+
+  @override
+  String get startAndHost => 'Start and open to Wi-Fi';
+
+  @override
+  String get hostSection => 'Host this table';
+
+  @override
+  String get hostStart => 'Open the table';
+
+  @override
+  String get hostStop => 'Close the table';
+
+  @override
+  String get hostNeedsGame =>
+      'Start a game first, then open it to the table from the game menu.';
+
+  @override
+  String get hostFailed => 'Couldn\'t open the table on this network.';
+
+  @override
+  String get hostAddress => 'Address';
+
+  @override
+  String get hostNoAddress =>
+      'No Wi-Fi address found. Connect to Wi-Fi, then close and reopen the table.';
+
+  @override
+  String get roomCode => 'Room code';
+
+  @override
+  String get roomCodeHint => '4 digits';
+
+  @override
+  String get devicesHeader => 'Phones at the table';
+
+  @override
+  String get noDevices =>
+      'No phones yet. Others join with the address and code above.';
+
+  @override
+  String get deviceWatching => 'watching';
+
+  @override
+  String get deviceOffline => 'offline';
+
+  @override
+  String kickDevice(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String get thisDevicePlays => 'This phone plays as';
+
+  @override
+  String get wholeTable => 'The whole table';
+
+  @override
+  String get justWatching => 'Just watching';
+
+  @override
+  String get seatTaken => 'Another phone already sits there.';
+
+  @override
+  String get joinSection => 'Join a table';
+
+  @override
+  String get nearbyTables => 'Tables nearby';
+
+  @override
+  String get searchingTables => 'Looking for tables on this Wi-Fi…';
+
+  @override
+  String get hostAddressLabel => 'Host address';
+
+  @override
+  String get join => 'Join';
+
+  @override
+  String get joining => 'Joining…';
+
+  @override
+  String get badAddress =>
+      'That doesn\'t look like an address, e.g. 192.168.1.20:47474.';
+
+  @override
+  String get badCode => 'The room code has 4 digits.';
+
+  @override
+  String get webJoinOnly =>
+      'A browser can join a table but can\'t host one. If this page is on https, the browser may block the connection; use the app instead.';
+
+  @override
+  String joinedTo(String address) {
+    return 'Host $address';
+  }
+
+  @override
+  String get pickSeat => 'Who are you?';
+
+  @override
+  String get leaveTable => 'Leave the table';
+
+  @override
+  String get goToTable => 'Go to the table';
+
+  @override
+  String netHosting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count phones',
+      one: '1 phone',
+      zero: 'no phones',
+    );
+    return 'Host · $_temp0';
+  }
+
+  @override
+  String get netConnected => 'Connected';
+
+  @override
+  String get netConnecting => 'Connecting…';
+
+  @override
+  String get netReconnecting => 'Reconnecting…';
+
+  @override
+  String get netDisconnected => 'Disconnected';
+
+  @override
+  String get undoHostOnly => 'Only the host can undo';
+
+  @override
+  String lgTaxSealed(String name) {
+    return '$name settled the rent tax in private';
+  }
 }

@@ -3,12 +3,16 @@ import 'dart:ui' show Locale;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/game_storage.dart';
+import '../domain/commands/game_command.dart';
 import '../domain/engine/game_engine.dart';
-import '../domain/engine/rule_error.dart';
 import '../domain/models/board.dart';
 import '../domain/models/game_settings.dart';
-import '../domain/models/game_state.dart';
-import '../domain/models/ledger_entry.dart';
+import '../domain/models/prompt.dart';
+import '../net/lan_client.dart';
+import '../net/lan_services.dart';
+import 'backends.dart';
+
+export 'backends.dart';
 
 /// Overridden in `main()` once the board asset and preferences are loaded.
 final boardProvider = Provider<Board>((_) => throw UnimplementedError());
@@ -18,87 +22,170 @@ final storageProvider =
 final engineProvider =
     Provider<GameEngine>((ref) => GameEngine(ref.watch(boardProvider)));
 
-/// A running game plus its undo history.
-class GameSession {
-  const GameSession({
-    required this.state,
-    this.undoStack = const [],
-    this.struck = const [],
-  });
+/// Sockets, mDNS and device naming for this platform; tests override it.
+final lanServicesProvider =
+    Provider<LanServices>((_) => LanServices.platform());
 
-  final GameState state;
+/// This device's role in a LAN game. [GameController] keeps it current.
+final netProvider =
+    NotifierProvider<NetStatusNotifier, NetStatus>(NetStatusNotifier.new);
 
-  /// Snapshots before each action, oldest first.
-  final List<GameState> undoStack;
+class NetStatusNotifier extends Notifier<NetStatus> {
+  @override
+  NetStatus build() => const NetStatus();
 
-  /// Lines just removed by Undo, shown struck through with a STORNO stamp
-  /// until the next action. Never persisted.
-  final List<LedgerEntry> struck;
-
-  bool get canUndo => undoStack.isNotEmpty;
+  // ignore: use_setters_to_change_properties
+  void set(NetStatus status) => state = status;
 }
+
+/// The prompts this device should pop up, in order.
+final visiblePromptsProvider = Provider<List<Prompt>>((ref) {
+  final prompts = ref.watch(gameProvider.select((s) => s?.state.prompts));
+  final net = ref.watch(netProvider);
+  if (prompts == null) return const [];
+  return prompts.where(net.showsPrompt).toList();
+});
 
 final gameProvider =
     NotifierProvider<GameController, GameSession?>(GameController.new);
 
+/// The UI's one entry point to the game, whichever [GameBackend] runs it:
+/// this device alone (the default), this device hosting, or a host
+/// elsewhere on the network.
 class GameController extends Notifier<GameSession?> {
-  static const _undoDepth = 200;
+  late GameBackend _backend;
 
   GameStorage get _storage => ref.read(storageProvider);
   GameEngine get engine => ref.read(engineProvider);
+  LanServices get _services => ref.read(lanServicesProvider);
+
+  GameBackend get backend => _backend;
 
   @override
   GameSession? build() {
-    final saved = _storage.loadGame();
-    if (saved == null) return null;
-    return GameSession(state: saved.state, undoStack: saved.undo);
+    final local = LocalBackend.restore(engine, _storage);
+    _backend = local;
+    local.onChanged = () => _sync(local);
+    ref.onDispose(() => _backend.close());
+    return local.session;
   }
 
-  void start(List<String> names, GameSettings settings) {
-    _set(GameSession(state: engine.newGame(names: names, settings: settings)));
+  void _attach(GameBackend backend) {
+    _backend = backend;
+    backend.onChanged = () => _sync(backend);
+    _sync(backend);
   }
 
-  /// Runs one engine transition as a single undoable step.
-  /// Returns the rule that refused it, or null on success.
-  RuleError? apply(GameState Function(GameEngine e, GameState s) action) {
-    final session = state;
-    if (session == null) return null;
-    try {
-      final next = action(engine, session.state);
-      final stack = [...session.undoStack, session.state];
-      _set(GameSession(
-        state: next,
-        undoStack: stack.length > _undoDepth
-            ? stack.sublist(stack.length - _undoDepth)
-            : stack,
-      ));
-      return null;
-    } on RuleException catch (e) {
-      return e.error;
+  void _sync(GameBackend backend) {
+    if (!identical(backend, _backend)) return;
+    state = backend.session;
+    ref.read(netProvider.notifier).set(backend.status);
+  }
+
+  LocalBackend? get _local => switch (_backend) {
+        LocalBackend b => b,
+        HostBackend h => h.local,
+        _ => null,
+      };
+
+  void start(List<String> names, GameSettings settings) =>
+      _local?.start(names, settings);
+
+  /// Runs one command as a single undoable step (on the host, if joined).
+  Future<CommandOutcome> submit(GameCommand command) =>
+      _backend.submit(command);
+
+  void undo() => _backend.undo();
+
+  /// Ends the game on this device. A host closes its table first; a
+  /// client just leaves.
+  Future<void> clear() async {
+    if (_backend is ClientBackend) return leave();
+    if (_backend is HostBackend) await stopHosting();
+    _local?.clear();
+  }
+
+  // ---- Hosting ----------------------------------------------------------
+
+  /// Opens this device's game to the LAN. False if it couldn't listen.
+  Future<bool> startHosting() async {
+    final local = _local;
+    if (_backend is! LocalBackend || local == null || local.session == null) {
+      return false;
     }
+    final host = HostBackend(local, _services);
+    try {
+      await host.start();
+    } catch (_) {
+      await host.close();
+      local.onChanged = () => _sync(local);
+      return false;
+    }
+    _attach(host);
+    return true;
   }
 
-  void undo() {
-    final session = state;
-    if (session == null || !session.canUndo) return;
-    final previous = session.undoStack.last;
-    final removed =
-        session.state.ledger.where((e) => e.seq > previous.seq).toList();
-    _set(GameSession(
-      state: previous,
-      undoStack: session.undoStack.sublist(0, session.undoStack.length - 1),
-      struck: [...removed, ...session.struck].take(6).toList(),
+  Future<void> stopHosting() async {
+    final host = _backend;
+    if (host is! HostBackend) return;
+    await host.close();
+    _attach(host.local);
+  }
+
+  void kick(String peerId) {
+    final host = _backend;
+    if (host is HostBackend) host.kick(peerId);
+  }
+
+  // ---- Joining ----------------------------------------------------------
+
+  /// Joins the table at [address] with [code]. The local game stays saved
+  /// on this device, untouched, until [leave]. Null on success.
+  Future<JoinError?> join(Uri address, String code) async {
+    if (_backend is HostBackend) await stopHosting();
+    final services = _services;
+    final client = ClientBackend(LanClient(
+      uri: address,
+      room: code.trim(),
+      name: services.deviceName(),
+      connector: services.connector,
     ));
+    final error = await client.connect();
+    if (error != null) {
+      await client.close();
+      return error;
+    }
+    final previous = _backend;
+    _attach(client);
+    await previous.close();
+    return null;
   }
 
-  void clear() {
-    state = null;
-    _storage.clearGame();
+  /// Back to this device's own game.
+  Future<void> leave() async {
+    final client = _backend;
+    if (client is! ClientBackend) return;
+    final local = LocalBackend.restore(engine, _storage);
+    _attach(local);
+    await client.close();
   }
 
-  void _set(GameSession session) {
-    state = session;
-    _storage.saveGame(session.state, session.undoStack);
+  /// Sits this device as [playerId] (null: whole table or spectator).
+  /// False if another device holds that seat.
+  Future<bool> claimSeat(String? playerId) async {
+    final ok = switch (_backend) {
+      ClientBackend c => await c.claimSeat(playerId),
+      HostBackend h => h.setSeat(playerId),
+      _ => false,
+    };
+    _sync(_backend);
+    return ok;
+  }
+
+  /// Hides a table notice on this device; the host clears it for all.
+  void dismissLocally(int promptId) {
+    final client = _backend;
+    if (client is ClientBackend) client.dismissLocally(promptId);
   }
 }
 

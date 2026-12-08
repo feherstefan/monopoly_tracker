@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../domain/commands/game_command.dart';
 import '../../domain/engine/romanian_rules.dart';
 import '../../domain/models/game_state.dart';
 import '../../domain/models/ledger_entry.dart';
@@ -66,10 +67,10 @@ class _LoansSheetState extends ConsumerState<LoansSheet> {
           ),
           const SizedBox(height: 12),
           FilledButton(
-            onPressed: () {
+            onPressed: () async {
               final a = parseAmount(borrowAmount);
-              if (act(context, ref,
-                  (e, st) => e.romanian.takeCamatarLoan(st, me, a))) {
+              if (await act(context, ref, GameCommand.takeCamatarLoan(me, a)) &&
+                  context.mounted) {
                 Navigator.pop(context);
               }
             },
@@ -83,8 +84,8 @@ class _LoansSheetState extends ConsumerState<LoansSheet> {
             state: s,
             effectiveRate: eco.loanRate(s, loan.ratePercent),
             canRepay: loan.borrowerId == me,
-            onRepay: (amount) => act(context, ref,
-                (e, st) => e.romanian.repayLoan(st, loan.id, amount)),
+            onRepay: (amount) =>
+                act(context, ref, GameCommand.repayLoan(loan.id, amount)),
           ),
         FieldLabel(l.playerLoan),
         Text(l.lender, style: archivo(13, FontWeight.w600, color: pb.inkMuted)),
@@ -115,17 +116,18 @@ class _LoansSheetState extends ConsumerState<LoansSheet> {
         OutlinedButton(
           onPressed: lender == null
               ? null
-              : () {
+              : () async {
                   final a = parseAmount(p2pAmount);
                   final r = int.tryParse(p2pRate.text) ?? 0;
-                  if (act(
-                      context,
-                      ref,
-                      (e, st) => e.romanian.createPlayerLoan(st,
-                          lenderId: lender!,
-                          borrowerId: me,
-                          principal: a,
-                          ratePercent: r))) {
+                  if (await act(
+                          context,
+                          ref,
+                          GameCommand.createPlayerLoan(
+                              lenderId: lender!,
+                              borrowerId: me,
+                              principal: a,
+                              ratePercent: r)) &&
+                      context.mounted) {
                     Navigator.pop(context);
                   }
                 },
@@ -149,7 +151,7 @@ class _LoanRow extends StatelessWidget {
   final GameState state;
   final int effectiveRate;
   final bool canRepay;
-  final bool Function(int) onRepay;
+  final Future<bool> Function(int) onRepay;
 
   @override
   Widget build(BuildContext context) {
@@ -223,22 +225,20 @@ class _CiordealaSheetState extends ConsumerState<CiordealaSheet> {
         FilledButton(
           onPressed: !ready || victim == null || ro.victimShielded(s, victim!)
               ? null
-              : () {
+              : () async {
                   final v = victim!;
                   final name = s.player(v).name;
-                  if (act(
-                      context,
-                      ref,
-                      (e, st) =>
-                          e.romanian.pickpocket(st, widget.thiefId, v))) {
+                  if (await act(context, ref,
+                          GameCommand.pickpocket(widget.thiefId, v)) &&
+                      context.mounted) {
                     final last = ref.read(gameProvider)!.state.ledger.last;
-                    Navigator.pop(context);
                     announce(
                         context,
                         ref,
                         last.type == LedgerType.pickpocketSuccess
                             ? l.stoleOk(context.money(last.amount), name)
                             : l.stoleFail(name, context.money(last.amount)));
+                    Navigator.pop(context);
                   }
                 },
           child: Text(l.attempt),
@@ -373,9 +373,10 @@ class _PacaneleSheetState extends ConsumerState<PacaneleSheet> {
           FilledButton(
             onPressed: block != null || max < 1
                 ? null
-                : () {
-                    if (act(context, ref,
-                        (e, st) => e.romanian.spin(st, widget.playerId, b))) {
+                : () async {
+                    if (await act(context, ref,
+                            GameCommand.spin(widget.playerId, b)) &&
+                        context.mounted) {
                       setState(() =>
                           result = ref.read(gameProvider)!.state.ledger.last);
                     }

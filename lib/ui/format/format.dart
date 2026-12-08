@@ -5,6 +5,8 @@ import '../../domain/engine/rule_error.dart';
 import '../../domain/models/board.dart';
 import '../../domain/models/macro_event.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../../net/lan_client.dart';
+import '../../net/protocol.dart';
 
 extension L10nX on BuildContext {
   AppLocalizations get l10n => AppLocalizations.of(this);
@@ -73,4 +75,22 @@ String ruleErrorText(AppLocalizations l, RuleError e) => switch (e) {
       RuleError.betTooHigh => l.errBetTooHigh,
       RuleError.thiefCooldown => l.errThiefCooldown,
       RuleError.victimShielded => l.errVictimShielded,
+    };
+
+String netFaultText(AppLocalizations l, NetFault f) => switch (f) {
+      NetFault.offline => l.faultOffline,
+      NetFault.timeout => l.faultTimeout,
+      NetFault.malformed => l.faultMalformed,
+      NetFault.unknownCommand => l.faultUnknownCommand,
+      NetFault.forbidden => l.faultForbidden,
+      NetFault.failed => l.faultFailed,
+    };
+
+String joinErrorText(AppLocalizations l, JoinError e) => switch (e) {
+      JoinError.unreachable => l.joinUnreachable,
+      JoinError.timeout => l.joinTimeout,
+      JoinError.badRoom => l.joinBadRoom,
+      JoinError.protocol => l.joinProtocol,
+      JoinError.kicked => l.joinKicked,
+      JoinError.hostClosed => l.joinHostClosed,
     };

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../domain/commands/game_command.dart';
 import '../../domain/models/board.dart';
 import '../../state/game_controller.dart';
 import '../actions.dart';
@@ -53,14 +54,13 @@ class _RentSheetState extends ConsumerState<RentSheet> {
         FilledButton(
           onPressed: selected == null
               ? null
-              : () {
-                  final id = selected.id;
-                  final ok = act(
+              : () async {
+                  final ok = await act(
                       context,
                       ref,
-                      (e, st) => e.payRent(st, payer!, id,
+                      GameCommand.payRent(payer!, selected.id,
                           dice: int.tryParse(dice.text) ?? 0));
-                  if (ok) Navigator.pop(context);
+                  if (ok && context.mounted) Navigator.pop(context);
                 },
           child: Text(quote == null
               ? l.pickDeed

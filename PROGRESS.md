@@ -29,15 +29,17 @@ Branch: `rebuild/v2-architecture` (pushed to `origin`). Product name: **Carnet**
 - lib/ + test/: LAN multiplayer (serializable GameCommand, host/client backends, Bonjour + manual join) and test expansion
 Main session: Android toolchain + release build, icon wiring, integration.
 
-## In progress
-- [x] Rename to Carnet across app, platforms, docs (commit c4c99f7)
-- [ ] Android toolchain install + release build
-- [ ] DESIGN.md (impeccable documenter)
-- [ ] LAN multiplayer (serializable commands, host/join over WebSocket, QR join)
-- [ ] Test expansion (commands, multiplayer, more flows)
-- [ ] `promo-video/` Remotion project (sub-agent)
-- [ ] `store-launch/` kit + app icon (sub-agent)
-- [ ] `marketing/` kit (sub-agent)
+## Status
+- [x] Rename to Carnet across app, platforms, docs (c4c99f7)
+- [x] Android toolchain + signed release AAB (`build/app/outputs/bundle/release/app-release.aab`, signed CN=Stefan Feher)
+- [x] DESIGN.md (f7bc8fb)
+- [x] LAN multiplayer: GameCommand protocol, Host/Client backends, Bonjour + manual join, per-phone privacy (1aea14b)
+- [x] Tests: 170 passing (engine math, guardrails, commands, LAN integration, widget flows, street names)
+- [x] Original street names by default; classic names opt-in (f199433) — removes the board's trade dress from screenshots/store
+- [x] `marketing/` kit (46dadc6)
+- [ ] `store-launch/` kit + app icon (sub-agent running)
+- [ ] `promo-video/` Remotion project + voiceover (sub-agent running)
+- [ ] Wire app icon into Android/iOS/web, rebuild AAB, final verification
 
 ## Checkpoint 2026-12-08 (after a usage-limit pause)
 - All four agents (multiplayer+tests, promo, marketing, store-launch) were stopped by the 5-hour limit and have been resumed from their saved state.
@@ -51,10 +53,9 @@ Main session: Android toolchain + release build, icon wiring, integration.
 - Store submission and real signing keys are the owner's to do.
 
 ## Next steps
-1. Rename app → commit.
-2. Android toolchain → `flutter build appbundle` → commit.
-3. Multiplayer → tests → commit.
-4. Integrate sub-agent deliverables → final verify → push.
+1. When store-launch finishes: review, wire icon PNGs into android/ios/web, rebuild AAB, commit.
+2. When promo-video finishes: review renders/stills, commit (mp4s stay ignored), push.
+3. Final: flutter analyze + test + build web + appbundle; update this file to 100%.
 
 ## Commands
 ```bash

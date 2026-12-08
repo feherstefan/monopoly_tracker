@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carnet: Board Game Banker — the bank for your board game night</title>
+<meta name="description" content="Carnet replaces paper money at property-trading board game nights. One shared phone is the bank: auto rent, trades, auctions, mortgages, a full passbook and exact undo. Free, no ads, no accounts.">
+<meta name="theme-color" content="#0F4D3A">
+<meta property="og:title" content="Carnet: Board Game Banker">
+<meta property="og:description" content="Put the paper money away. One phone is the bank.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F4D3A'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-weight='900' font-size='38' text-anchor='middle' fill='%23E4EEE6'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #0F4D3A;
+    --green-deep: #0A3628;
+    --green-ink: #12261E;
+    --mint: #E4EEE6;
+    --mint-2: #D5E3D8;
+    --mint-line: #B9CDBF;
+    --violet: #5B3A8C;
+    --red: #B3261E;
+    --ink: #17231D;
+    --ink-soft: #4A5A51;
+    --paper-white: #F3F7F3;
+    --sans: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --wrap: 1180px;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    color: var(--ink);
+    background-color: var(--mint);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='24' viewBox='0 0 240 24'%3E%3Cpath d='M0 12 C 30 4, 60 4, 90 12 S 150 20, 180 12 S 230 6, 240 12' fill='none' stroke='%23B9CDBF' stroke-opacity='.45' stroke-width='1'/%3E%3C/svg%3E");
+    background-size: 240px 12px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  img { max-width: 100%; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
+  .skip { position: absolute; left: -9999px; top: 0; background: var(--green); color: #fff; padding: 10px 14px; z-index: 100; }
+  .skip:focus { left: 12px; top: 12px; }
+  :focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; border-radius: 6px; }
+
+  /* ---------- Header ---------- */
+  .top {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--green);
+    color: var(--mint);
+    border-bottom: 3px solid var(--green-deep);
+  }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand-mark {
+    width: 38px; height: 38px; border-radius: 9px; background: var(--mint); color: var(--green);
+    display: grid; place-items: center; font-weight: 900; font-size: 22px; letter-spacing: -.02em;
+  }
+  .brand-name { font-weight: 800; font-size: 22px; letter-spacing: -.01em; }
+  .brand-sub { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; opacity: .75; display: block; margin-top: -2px; }
+  .nav { display: flex; align-items: center; gap: 22px; }
+  .nav a.link { text-decoration: none; font-weight: 600; font-size: 15px; opacity: .88; }
+  .nav a.link:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+  .lang {
+    display: inline-flex; border: 2px solid var(--mint); border-radius: 999px; overflow: hidden;
+    font-family: var(--sans); font-weight: 800; font-size: 13px; letter-spacing: .06em;
+  }
+  .lang button {
+    appearance: none; border: 0; background: transparent; color: var(--mint); padding: 7px 13px; cursor: pointer; font: inherit;
+  }
+  .lang button[aria-pressed="true"] { background: var(--mint); color: var(--green); }
+
+  /* ---------- Stamps ---------- */
+  .stamp {
+    display: inline-block; font-family: var(--sans); font-weight: 900; text-transform: uppercase;
+    letter-spacing: .14em; font-size: 13px; padding: 5px 11px 4px; border: 2.5px solid currentColor;
+    border-radius: 7px; color: var(--violet); transform: rotate(-4deg); line-height: 1.2;
+    box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.35);
+    mix-blend-mode: multiply;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.6 1.35'/%3E%3C/filter%3E%3Crect width='60' height='60' filter='url(%23n)'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.6 1.35'/%3E%3C/filter%3E%3Crect width='60' height='60' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .stamp.red { color: var(--red); }
+  .stamp.green { color: var(--green); }
+  .stamp.tilt-r { transform: rotate(3deg); }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 72px 0 84px; position: relative; overflow: hidden; }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }
+  .eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 26px; }
+  .eyebrow .meta { font-family: var(--mono); font-size: 13px; color: var(--ink-soft); letter-spacing: .02em; }
+  h1 {
+    font-size: clamp(44px, 6.4vw, 84px); line-height: .98; letter-spacing: -.035em; font-weight: 900;
+    margin: 0 0 24px; color: var(--green-ink);
+  }
+  h1 .under { text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: .085em; text-decoration-skip-ink: none; }
+  .lede { font-size: clamp(18px, 1.6vw, 21px); color: var(--ink-soft); max-width: 36em; margin: 0 0 32px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+  .store {
+    display: inline-flex; flex-direction: column; justify-content: center; gap: 1px;
+    min-height: 60px; padding: 10px 22px; border-radius: 12px; text-decoration: none;
+    background: var(--green); color: var(--mint); border: 2px solid var(--green);
+    font-weight: 800; font-size: 18px; line-height: 1.1; cursor: default;
+  }
+  .store small { font-family: var(--mono); font-weight: 500; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
+  .store.alt { background: transparent; color: var(--green); }
+  .fineprint { font-family: var(--mono); font-size: 13px; color: var(--ink-soft); margin: 0; }
+
+  /* Phone mock (passbook) */
+  .device {
+    justify-self: center; width: 100%; max-width: 360px; border-radius: 40px; padding: 12px;
+    background: var(--green-ink); box-shadow: 0 30px 60px -20px rgba(15,77,58,.45), 0 0 0 1px rgba(0,0,0,.2);
+    transform: rotate(2deg);
+  }
+  .screen { border-radius: 30px; overflow: hidden; background-color: var(--mint);
+    background-image: inherit; }
+  .app-bar { background: var(--green); color: var(--mint); display: flex; align-items: center; gap: 10px; padding: 18px 18px 14px; }
+  .app-bar b { font-size: 21px; font-weight: 800; }
+  .chip { background: var(--mint); color: var(--green); font-weight: 900; letter-spacing: .12em; font-size: 10px; padding: 5px 8px; border-radius: 6px; }
+  .app-bar .sp { flex: 1; }
+  .app-bar .lg { font-weight: 800; font-size: 13px; letter-spacing: .06em; }
+  .pb {
+    background-color: var(--mint);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='24' viewBox='0 0 240 24'%3E%3Cpath d='M0 12 C 30 4, 60 4, 90 12 S 150 20, 180 12 S 230 6, 240 12' fill='none' stroke='%23B9CDBF' stroke-opacity='.5' stroke-width='1'/%3E%3C/svg%3E");
+    background-size: 240px 10px; padding: 6px 18px 10px;
+  }
+  .pb-round { font-weight: 800; letter-spacing: .12em; font-size: 12px; color: var(--ink-soft); padding: 12px 0 8px; border-bottom: 2px solid var(--green); }
+  .pb-line { display: grid; grid-template-columns: 30px 1fr auto; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--mint-line); font-family: var(--mono); font-size: 13px; position: relative; }
+  .pb-line .r { color: var(--ink-soft); }
+  .pb-line .what small { display: block; color: var(--ink-soft); font-size: 11.5px; margin-top: 3px; }
+  .pb-line .amt { text-align: right; font-weight: 500; }
+  .pb-line .amt.plus { color: var(--green); }
+  .pb-line .stamp { font-size: 9.5px; padding: 3px 7px 2px; border-width: 2px; position: absolute; right: 0; bottom: 8px; }
+  .pb-line.has-stamp { padding-bottom: 34px; }
+  .pb-line.storno .what span, .pb-line.storno .amt { text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 2px; color: var(--red); }
+  .pb-line.storno .what span { color: var(--ink); }
+
+  /* ---------- Sections ---------- */
+  section { scroll-margin-top: 80px; }
+  .band { padding: 92px 0; }
+  .band.paper { background: var(--paper-white); border-top: 1px solid var(--mint-line); border-bottom: 1px solid var(--mint-line); }
+  .band.dark { background: var(--green); color: var(--mint); }
+  .sec-head { display: grid; grid-template-columns: 1fr; gap: 14px; max-width: 760px; margin-bottom: 48px; }
+  .kicker { font-family: var(--mono); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--violet); font-weight: 700; }
+  .dark .kicker { color: #CDB9F0; }
+  h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.04; letter-spacing: -.03em; margin: 0; font-weight: 900; color: var(--green-ink); }
+  .dark h2 { color: var(--mint); }
+  .sec-head p { font-size: 19px; color: var(--ink-soft); margin: 0; }
+  .dark .sec-head p { color: #B9D3C6; }
+
+  /* Features: ledger-like grid */
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 3px solid var(--green); }
+  .feat { padding: 26px 26px 30px 0; border-bottom: 1px solid var(--mint-line); }
+  .feat:not(:nth-child(3n+1)) { padding-left: 26px; border-left: 1px solid var(--mint-line); }
+  .feat .no { font-family: var(--mono); font-size: 12.5px; color: var(--ink-soft); letter-spacing: .06em; }
+  .feat h3 { font-size: 21px; letter-spacing: -.01em; margin: 6px 0 8px; line-height: 1.2; color: var(--green-ink); }
+  .feat p { margin: 0; color: var(--ink-soft); font-size: 16px; }
+  .feat.wide { grid-column: span 3; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; padding-left: 0 !important; border-left: 0 !important; }
+  .feat code { font-family: var(--mono); font-size: .92em; background: var(--mint); padding: 1px 6px; border-radius: 4px; }
+
+  /* Comparison */
+  .compare { width: 100%; border-collapse: collapse; background: var(--mint); color: var(--ink); border-radius: var(--radius); overflow: hidden; box-shadow: 0 18px 40px -24px rgba(0,0,0,.5); }
+  .compare th, .compare td { text-align: left; vertical-align: top; padding: 16px 20px; border-bottom: 1px solid var(--mint-line); font-size: 16px; }
+  .compare thead th { font-size: 14px; letter-spacing: .12em; text-transform: uppercase; font-weight: 900; padding-top: 22px; padding-bottom: 18px; border-bottom: 3px solid var(--green); }
+  .compare thead th.ro { color: var(--violet); }
+  .compare tbody th { font-family: var(--mono); font-weight: 500; font-size: 13px; letter-spacing: .04em; color: var(--ink-soft); text-transform: uppercase; width: 18%; }
+  .compare td.ro { background: rgba(91,58,140,.06); }
+  .compare td.ro em { font-style: normal; font-weight: 800; color: var(--violet); }
+  .compare tr:last-child th, .compare tr:last-child td { border-bottom: 0; }
+  .compare-note { margin: 22px 0 0; color: #B9D3C6; font-size: 15.5px; max-width: 780px; }
+
+  /* Steps */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; counter-reset: s; }
+  .steps li { background: var(--paper-white); border: 1px solid var(--mint-line); border-radius: var(--radius); padding: 28px; position: relative; counter-increment: s; }
+  .steps li::before { content: "0" counter(s); font-family: var(--mono); font-weight: 700; font-size: 15px; color: var(--violet); display: block; margin-bottom: 14px; }
+  .steps h3 { margin: 0 0 8px; font-size: 22px; letter-spacing: -.01em; color: var(--green-ink); }
+  .steps p { margin: 0; color: var(--ink-soft); }
+
+  /* FAQ */
+  .faq { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; border-top: 3px solid var(--green); }
+  .faq details { border-bottom: 1px solid var(--mint-line); }
+  .faq summary { list-style: none; cursor: pointer; padding: 20px 36px 20px 0; font-weight: 700; font-size: 18px; position: relative; color: var(--green-ink); }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; position: absolute; right: 4px; top: 16px; font-family: var(--mono); font-size: 22px; color: var(--violet); }
+  .faq details[open] summary::after { content: "−"; }
+  .faq details p { margin: 0 0 22px; color: var(--ink-soft); padding-right: 20px; }
+
+  /* Final CTA */
+  .final { text-align: left; }
+  .final .wrap { display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: center; }
+  .final h2 { font-size: clamp(34px, 4.6vw, 60px); }
+  .final p { font-size: 19px; color: #B9D3C6; margin: 18px 0 0; max-width: 32em; }
+  .final .wrap > div:last-child { display: flex; flex-direction: column; align-items: flex-end; }
+  .final .ctas { justify-content: flex-end; }
+  .final .store { background: var(--mint); color: var(--green); border-color: var(--mint); }
+  .final .store.alt { background: transparent; color: var(--mint); }
+  .final .gh { display: inline-block; margin-top: 10px; font-family: var(--mono); font-size: 14px; color: var(--mint); }
+  .final-stamps { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 28px; }
+  .dark .stamp { mix-blend-mode: normal; }
+  .dark .stamp.violet { color: #CDB9F0; }
+  .dark .stamp.mint { color: var(--mint); }
+  .dark .stamp.red { color: #F08A82; }
+
+  /* Footer */
+  footer { background: var(--green-deep); color: #B9D3C6; padding: 44px 0 52px; font-size: 14.5px; }
+  footer .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; }
+  footer strong { color: var(--mint); }
+  footer p { margin: 0 0 8px; }
+  footer .legal { font-size: 13px; opacity: .85; }
+  footer .lang { border-color: #B9D3C6; margin-top: 10px; }
+  footer .lang button { color: #B9D3C6; }
+  footer .lang button[aria-pressed="true"] { background: #B9D3C6; color: var(--green-deep); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 980px) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 48px; }
+    .device { transform: none; max-width: 340px; }
+    .features { grid-template-columns: 1fr 1fr; }
+    .feat, .feat:not(:nth-child(3n+1)) { padding: 24px 22px 26px 0; border-left: 0; }
+    .feat:nth-child(2n) { padding-left: 22px; border-left: 1px solid var(--mint-line); }
+    .feat.wide { grid-column: span 2; }
+    .steps { grid-template-columns: 1fr; }
+    .faq { grid-template-columns: 1fr; }
+    .final .wrap { grid-template-columns: 1fr; }
+    .final .ctas { justify-content: flex-start; }
+    .final .wrap > div:last-child { align-items: stretch; }
+    footer .wrap { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 680px) {
+    .wrap { padding: 0 20px; }
+    .nav a.link { display: none; }
+    .top .wrap { height: 60px; }
+    .brand-sub { display: none; }
+    .hero { padding: 44px 0 60px; }
+    .band { padding: 64px 0; }
+    .ctas { flex-direction: column; align-items: stretch; }
+    .store { width: 100%; }
+    .features { grid-template-columns: 1fr; }
+    .feat, .feat:nth-child(2n), .feat:not(:nth-child(3n+1)) { padding: 22px 0; border-left: 0; }
+    .feat.wide { grid-column: auto; grid-template-columns: 1fr; gap: 0; }
+    .feat.wide > div + div { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--mint-line); }
+    /* Comparison table becomes stacked cards */
+    .compare, .compare tbody, .compare tr, .compare th, .compare td { display: block; width: 100%; }
+    .compare thead { display: none; }
+    .compare tbody tr { border-bottom: 2px solid var(--green); padding: 14px 18px 16px; }
+    .compare tbody tr:last-child { border-bottom: 0; }
+    .compare tbody th { width: 100%; padding: 0 0 8px; border: 0; }
+    .compare td { padding: 8px 0 8px 0; border: 0; font-size: 15.5px; }
+    .compare td::before { content: attr(data-label); display: block; font-family: var(--mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--green); margin-bottom: 2px; }
+    .compare td.ro { background: transparent; border-left: 3px solid var(--violet); padding-left: 12px; margin-top: 4px; }
+    .compare td.ro::before { color: var(--violet); }
+    .faq summary { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Carnet">
+      <span class="brand-mark" aria-hidden="true">C</span>
+      <span><span class="brand-name">Carnet</span><span class="brand-sub" data-i18n="brandSub">Board Game Banker</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="link" href="#features" data-i18n="navFeatures">Features</a>
+      <a class="link" href="#modes" data-i18n="navModes">Two modes</a>
+      <a class="link" href="#faq" data-i18n="navFaq">FAQ</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="ro" aria-pressed="false">RO</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">
+          <span class="stamp">ÎNCASAT</span>
+          <span class="meta" data-i18n="eyebrow">Free · No ads · No accounts</span>
+        </div>
+        <h1 data-i18n="h1">Put the <span class="under">paper money</span> away.</h1>
+        <p class="lede" data-i18n="lede">Carnet turns one shared phone into the bank for your property-trading board game night. Rent works itself out, every coin is written in the passbook, and one tap undoes any mistake. Nobody has to be “the banker” ever again.</p>
+        <div class="ctas">
+          <span class="store" role="button" aria-disabled="true"><small data-i18n="soon">Coming soon</small><span data-i18n="appStore">to the App Store</span></span>
+          <span class="store alt" role="button" aria-disabled="true"><small data-i18n="soon">Coming soon</small><span data-i18n="googlePlay">to Google Play</span></span>
+        </div>
+        <p class="fineprint" data-i18n="fine">Free. No ads. No accounts. No data collected. English and Romanian.</p>
+      </div>
+
+      <div class="device" aria-label="Carnet passbook screen" role="img">
+        <div class="screen">
+          <div class="app-bar"><b data-i18n="mRound">Round 7</b><span class="chip">MOD ROMÂNESC</span><span class="sp"></span><span class="lg" data-i18n="mLang">EN</span></div>
+          <div class="pb">
+            <div class="pb-line storno has-stamp"><span class="r">R7</span><span class="what"><span data-i18n="m1">Ana passed GO</span></span><span class="amt">+240</span><span class="stamp red">STORNO</span></div>
+            <div class="pb-round" data-i18n="mRound6">ROUND 6</div>
+            <div class="pb-line has-stamp"><span class="r">R6</span><span class="what" data-i18n="m2">Dana → Cristi · rent<small>1 house = 90</small></span><span class="amt">90</span><span class="stamp">PLĂTIT</span></div>
+            <div class="pb-line"><span class="r">R6</span><span class="what" data-i18n="m3">Ana dodged rent tax<small>hid 14 · ANAF risk now 30%</small></span><span class="amt"></span></div>
+            <div class="pb-line has-stamp"><span class="r">R6</span><span class="what" data-i18n="m4">Cristi declared rent tax<small>15% of 90</small></span><span class="amt">-13</span><span class="stamp tilt-r">ANAF</span></div>
+            <div class="pb-line has-stamp"><span class="r">R6</span><span class="what" data-i18n="m5">Bogdan passed GO</span><span class="amt plus">+200</span><span class="stamp">ÎNCASAT</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="band paper" id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker" data-i18n="fKicker">What it does</span>
+        <h2 data-i18n="fTitle">Everything the banker used to do. Faster, and without arguments.</h2>
+      </div>
+      <div class="features">
+        <div class="feat"><span class="no">01</span><h3 data-i18n="f1t">Rent that does its own math</h3><p data-i18n="f1">Pick the deed and Carnet charges the right rent: double for a full colour set, houses and hotels, railroads by how many you own, utilities times the dice.</p></div>
+        <div class="feat"><span class="no">02</span><h3 data-i18n="f2t">Trades that can’t go half-wrong</h3><p data-i18n="f2">Cash, deeds and get-out-of-jail cards on both sides. It all goes through at once, or not at all.</p></div>
+        <div class="feat"><span class="no">03</span><h3 data-i18n="f3t">Mortgages, with interest</h3><p data-i18n="f3">Mortgage a deed for cash, buy it back with 10% interest. Mortgaged deeds collect no rent, and Carnet remembers.</p></div>
+        <div class="feat"><span class="no">04</span><h3 data-i18n="f4t">Quick auction, 10-second clock</h3><p data-i18n="f4">Every bid resets the clock. Ten quiet seconds later, the deed has a new owner.</p></div>
+        <div class="feat"><span class="no">05</span><h3 data-i18n="f5t">Your house rules, built in</h3><p data-i18n="f5">Free Parking pot, double GO money for an exact landing, no rent collected from jail. Switch on what your table plays.</p></div>
+        <div class="feat"><span class="no">06</span><h3 data-i18n="f6t">Bankruptcy, handled properly</h3><p data-i18n="f6">Cash and deeds go to whoever was owed, or back to the bank. Clean, fair, done.</p></div>
+        <div class="feat"><span class="no">07</span><h3 data-i18n="f7t">The passbook</h3><p data-i18n="f7">Every movement of money, line by line, with the math shown: <code>1 house = 90</code>. Scroll back to any round.</p></div>
+        <div class="feat"><span class="no">08</span><h3 data-i18n="f8t">Undo that actually undoes</h3><p data-i18n="f8">The last movement is reversed exactly, and the undone line is struck through with a red STORNO stamp. Honest books.</p></div>
+        <div class="feat"><span class="no">09</span><h3 data-i18n="f9t">Play together over Wi-Fi</h3><p data-i18n="f9">Optional. One phone hosts, the others join on the same local Wi-Fi. No internet, no sign-ups.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODES -->
+  <section class="band dark" id="modes">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker" data-i18n="cKicker">Vanilla vs Mod Românesc</span>
+        <h2 data-i18n="cTitle">Two banks. Pick your economy.</h2>
+        <p data-i18n="cIntro">Same engine, same exact math. Vanilla is the bank you’d want. Mod Românesc is the bank you deserve.</p>
+      </div>
+      <table class="compare">
+        <thead>
+          <tr><th scope="col"><span class="sr" data-i18n="cAspect">&nbsp;</span></th><th scope="col">Vanilla</th><th scope="col" class="ro">Mod Românesc</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row" data-i18n="r1">Mood</th><td data-label="Vanilla" data-i18n="r1v">Clean, quick, honest</td><td class="ro" data-label="Mod Românesc" data-i18n="r1r">Loud, satirical, gloriously corrupt</td></tr>
+          <tr><th scope="row" data-i18n="r2">Rent</th><td data-label="Vanilla" data-i18n="r2v">Auto-calculated</td><td class="ro" data-label="Mod Românesc" data-i18n="r2r">Auto-calculated, plus a 15% rent tax you can declare… or “forget”</td></tr>
+          <tr><th scope="row" data-i18n="r3">Building</th><td data-label="Vanilla" data-i18n="r3v">Standard price</td><td class="ro" data-label="Mod Românesc" data-i18n="r3r"><em>Fără Factură</em>: 25% off, no receipt. ANAF takes note</td></tr>
+          <tr><th scope="row" data-i18n="r4">Tax office</th><td data-label="Vanilla" data-i18n="r4v">Doesn’t exist</td><td class="ro" data-label="Mod Românesc" data-i18n="r4r"><em>ANAF</em> audits every 3 rounds, weighted by your risk. Fine = hidden × 2 + 100</td></tr>
+          <tr><th scope="row" data-i18n="r5">Bribes</th><td data-label="Vanilla" data-i18n="r5v">Unthinkable</td><td class="ro" data-label="Mod Românesc" data-i18n="r5r"><em>Șpagă</em>: 35% of the fine, 50% odds, 10 points worse each time it works. Fail: pay both, go to jail</td></tr>
+          <tr><th scope="row" data-i18n="r6">Borrowing</th><td data-label="Vanilla" data-i18n="r6v">Mortgage your deeds</td><td class="ro" data-label="Mod Românesc" data-i18n="r6r"><em>Cămătari</em>: 15% per round. Miss two payments, lose your cheapest street. Plus loans between players</td></tr>
+          <tr><th scope="row" data-i18n="r7">Crime</th><td data-label="Vanilla" data-i18n="r7v">None</td><td class="ro" data-label="Mod Românesc" data-i18n="r7r"><em>Ciordeală</em>: 45% chance to lift 12% of someone’s cash (max 250). Get caught and you pay them</td></tr>
+          <tr><th scope="row" data-i18n="r8">Entertainment</th><td data-label="Vanilla" data-i18n="r8v">None</td><td class="ro" data-label="Mod Românesc" data-i18n="r8r"><em>Păcănele</em> with play money: 57% lose, 40% double, 3% jackpot. Never on borrowed money</td></tr>
+          <tr><th scope="row" data-i18n="r9">Paperwork</th><td data-label="Vanilla" data-i18n="r9v">None</td><td class="ro" data-label="Mod Românesc" data-i18n="r9r"><em>Dosar cu Șină</em>: pay the stamp, or the deed waits a round</td></tr>
+          <tr><th scope="row" data-i18n="r10">Economy</th><td data-label="Vanilla" data-i18n="r10v">Stable</td><td class="ro" data-label="Mod Românesc" data-i18n="r10r"><em>ROBOR</em> events: Inflation, Rate Hike, Black Friday</td></tr>
+        </tbody>
+      </table>
+      <p class="compare-note" data-i18n="cNote">Mod Românesc is affectionate satire of red tape and economic clichés, the kind of joke Romanians tell about their own paperwork. Every number in it is still exact, and every move can be undone.</p>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section class="band" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker" data-i18n="hKicker">How it works</span>
+        <h2 data-i18n="hTitle">Three steps. Then just play.</h2>
+      </div>
+      <ol class="steps">
+        <li><h3 data-i18n="s1t">Set the table</h3><p data-i18n="s1">Add the players, pick Vanilla or Mod Românesc, switch on your house rules.</p></li>
+        <li><h3 data-i18n="s2t">Play on the real board</h3><p data-i18n="s2">Dice, tokens and the board stay physical. Carnet is only the bank.</p></li>
+        <li><h3 data-i18n="s3t">Tap, don’t count</h3><p data-i18n="s3">Rent, purchases, trades and auctions take one or two taps, and every one lands in the passbook.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="band paper" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker" data-i18n="qKicker">FAQ</span>
+        <h2 data-i18n="qTitle">Questions from the table</h2>
+      </div>
+      <div class="faq">
+        <div>
+          <details><summary data-i18n="q1">Is it really free?</summary><p data-i18n="a1">The app and Vanilla Mode are free, with no ads and no accounts. Your first Mod Românesc game is free too; after that it's Carnet Plus, one payment, no subscription, and only the host's phone needs it.</p></details>
+          <details><summary data-i18n="q2">Is Mod Românesc real gambling?</summary><p data-i18n="a2">No. Păcănele uses the game’s play money only. No real money goes in, nothing comes out, and no play money is for sale. The app even stops you from playing slots on borrowed (play) money.</p></details>
+          <details><summary data-i18n="q3">Does it need internet?</summary><p data-i18n="a3">No. Carnet works fully offline. The optional play-together mode uses your local Wi-Fi only: one phone hosts, the others join, and nothing goes to the internet.</p></details>
+          <details><summary data-i18n="q4">Which board games does it work with?</summary><p data-i18n="a4">Classic property-trading board games: the kind with a GO square, colour sets, houses and hotels, railroads, utilities, jail and mortgages. You keep your board, dice and tokens; Carnet replaces the paper money.</p></details>
+          <details><summary data-i18n="q5">Do we each need a phone?</summary><p data-i18n="a5">No. One shared phone is the bank. If you prefer, others can join from their own phones over local Wi-Fi.</p></details>
+        </div>
+        <div>
+          <details><summary data-i18n="q6">What data do you collect?</summary><p data-i18n="a6">None. No accounts, no analytics, no ads. Your game is saved on the device and stays there.</p></details>
+          <details><summary data-i18n="q7">What if the banker taps the wrong thing?</summary><p data-i18n="a7">Tap Undo. The movement is reversed exactly, and the undone line is struck through in the passbook with a red STORNO stamp, so everyone can see what changed.</p></details>
+          <details><summary data-i18n="q8">Will Mod Românesc offend anyone?</summary><p data-i18n="a8">It’s aimed at bureaucracy, paperwork and economic clichés: ANAF, the stamped file folder, ROBOR. It’s the kind of joke Romanians make about their own system, with affection. If your table wants none of it, Vanilla is one tap away.</p></details>
+          <details><summary data-i18n="q9">Do I need to speak Romanian for Mod Românesc?</summary><p data-i18n="a9">No. The whole app, Mod Românesc included, is fully in English too. The Romanian words stay, because “Șpagă” sounds better than “bribe”.</p></details>
+          <details><summary data-i18n="q10">When can I get it?</summary><p data-i18n="a10">It’s coming to the App Store and Google Play. Want a heads-up? Email <a href="mailto:stefanflorinf@gmail.com">stefanflorinf@gmail.com</a> or watch the GitHub repository.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="band dark final">
+    <div class="wrap">
+      <div>
+        <h2 data-i18n="zTitle">Next board game night, nobody counts paper money.</h2>
+        <p data-i18n="zBody">Carnet is free, has no ads, and never asks who you are. Just the bank, done properly.</p>
+        <div class="final-stamps" aria-hidden="true"><span class="stamp mint">PLĂTIT</span><span class="stamp violet tilt-r">ANAF</span><span class="stamp red">STORNO</span></div>
+      </div>
+      <div>
+        <div class="ctas">
+          <span class="store" role="button" aria-disabled="true"><small data-i18n="soon">Coming soon</small><span data-i18n="appStore">to the App Store</span></span>
+          <span class="store alt" role="button" aria-disabled="true"><small data-i18n="soon">Coming soon</small><span data-i18n="googlePlay">to Google Play</span></span>
+        </div>
+        <a class="gh" href="https://github.com/feherstefan/monopoly_tracker" rel="noopener" data-i18n="gh">Source code on GitHub →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p><strong data-i18n="ftName">Carnet: Board Game Banker</strong> <span data-i18n="ftBy">— made by an independent developer.</span></p>
+      <p><a href="mailto:stefanflorinf@gmail.com">stefanflorinf@gmail.com</a> · <a href="https://github.com/feherstefan/monopoly_tracker" rel="noopener">GitHub</a></p>
+      <p data-i18n="ftPriv">No ads. No accounts. No data collection.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-set-lang="en" aria-pressed="true">English</button>
+        <button type="button" data-set-lang="ro" aria-pressed="false">Română</button>
+      </div>
+    </div>
+    <div>
+      <p class="legal" data-i18n="ftLegal">Carnet is an independent companion app and is not affiliated with, endorsed by or sponsored by any board game publisher. All trademarks belong to their respective owners.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var RO = {
+    skip: "Sari la conținut",
+    brandSub: "Bancherul de joc",
+    navFeatures: "Ce face",
+    navModes: "Două moduri",
+    navFaq: "Întrebări",
+    eyebrow: "Gratuit · Fără reclame · Fără conturi",
+    h1: "Banii de <span class=\"under\">hârtie</span> se întorc în cutie.",
+    lede: "Carnet face dintr-un singur telefon banca serii voastre de jocuri cu proprietăți. Chiria se calculează singură, fiecare leu e trecut în carnet, iar orice greșeală se anulează dintr-o atingere. Nimeni nu mai trebuie să fie „ăla cu banca”.",
+    soon: "În curând",
+    appStore: "în App Store",
+    googlePlay: "pe Google Play",
+    fine: "Gratuit. Fără reclame. Fără conturi. Nu colectăm date. În română și engleză.",
+    mRound: "Runda 7", mLang: "RO", mRound6: "RUNDA 6",
+    m1: "Ana a trecut pe la START",
+    m2: "Dana → Cristi · chirie<small>1 casă = 90</small>",
+    m3: "Ana a „uitat” impozitul<small>a ascuns 14 · risc ANAF 30%</small>",
+    m4: "Cristi a declarat impozitul<small>15% din 90</small>",
+    m5: "Bogdan a trecut pe la START",
+    fKicker: "Ce face",
+    fTitle: "Tot ce făcea bancherul. Mai repede și fără scandal.",
+    f1t: "Chiria se calculează singură",
+    f1: "Alegi titlul și Carnet ia exact cât trebuie: dublu pe culoare completă, case și hotel, gări după câte ai, utilități ori zarul.",
+    f2t: "Schimburi care nu rămân pe jumătate",
+    f2: "Bani, titluri și cărți de ieșit din închisoare, de ambele părți. Totul trece deodată sau nimic.",
+    f3t: "Ipoteci, cu dobândă",
+    f3: "Pui titlul ipotecă și iei banii, îl răscumperi cu 10% dobândă. Titlurile ipotecate nu încasează chirie, iar Carnet ține minte.",
+    f4t: "Licitație rapidă, ceas de 10 secunde",
+    f4: "Fiecare ofertă repornește ceasul. După zece secunde de liniște, titlul are stăpân nou.",
+    f5t: "Regulile casei, incluse",
+    f5: "Pușculița de la Parcare Gratuită, START dublu dacă pici fix pe el, fără chirie cât stai la închisoare. Activați ce jucați.",
+    f6t: "Faliment ca la carte",
+    f6: "Banii și titlurile merg la cel căruia i se datora sau înapoi la bancă. Curat, corect, gata.",
+    f7t: "Carnetul",
+    f7: "Fiecare mișcare de bani, rând cu rând, cu tot cu socoteală: <code>1 casă = 90</code>. Derulezi la orice rundă.",
+    f8t: "Undo care chiar anulează",
+    f8: "Ultima mișcare se întoarce exact, iar rândul anulat apare tăiat, cu ștampila roșie STORNO. Contabilitate cinstită.",
+    f9t: "Jucați împreună pe Wi-Fi",
+    f9: "Opțional. Un telefon e gazda, ceilalți intră din același Wi-Fi local. Fără internet, fără înregistrări.",
+    cKicker: "Vanilla vs Mod Românesc",
+    cTitle: "Două bănci. Alegeți-vă economia.",
+    cIntro: "Același motor, aceleași calcule exacte. Vanilla e banca pe care v-ați dori-o. Mod Românesc e banca pe care o meritați.",
+    r1: "Atmosferă", r1v: "Curată, rapidă, cinstită", r1r: "Gălăgioasă, satirică, superb de coruptă",
+    r2: "Chirie", r2v: "Calculată automat", r2r: "Calculată automat, plus 15% impozit pe care îl declari… sau îl „uiți”",
+    r3: "Construcții", r3v: "Preț întreg", r3r: "<em>Fără Factură</em>: 25% reducere, fără bon. ANAF-ul notează",
+    r4: "Fiscul", r4v: "Nu există", r4r: "<em>ANAF</em> vine în control la fiecare 3 runde, după riscul adunat. Amenda = ascuns × 2 + 100",
+    r5: "Mită", r5v: "De neconceput", r5r: "<em>Șpagă</em>: 35% din amendă, 50% șanse, cu 10 puncte mai puțin după fiecare reușită. Dacă nu merge: plătești ambele și mergi la închisoare",
+    r6: "Împrumuturi", r6v: "Ipotechezi titluri", r6r: "<em>Cămătari</em>: 15% pe rundă. La a doua rată ratată pleacă cea mai ieftină stradă. Plus împrumuturi între jucători",
+    r7: "Infracțiuni", r7v: "Zero", r7r: "<em>Ciordeală</em>: 45% șanse să iei 12% din banii cuiva (maxim 250). Dacă te prinde, plătești tu",
+    r8: "Distracție", r8v: "Zero", r8r: "<em>Păcănele</em> cu bani de joc: 57% pierzi, 40% dublezi, 3% jackpot. Niciodată pe bani împrumutați",
+    r9: "Birocrație", r9v: "Zero", r9r: "<em>Dosar cu Șină</em>: plătești timbrul sau titlul mai stă o rundă",
+    r10: "Economie", r10v: "Stabilă", r10r: "Evenimente <em>ROBOR</em>: Inflație, Creșterea dobânzii, Black Friday",
+    cNote: "Mod Românesc e o glumă cu drag despre hârtii, ghișee și clișeele economiei, exact genul de poantă pe care o facem noi despre propriul sistem. Fiecare cifră rămâne exactă și orice mișcare se poate anula.",
+    hKicker: "Cum funcționează",
+    hTitle: "Trei pași. Apoi doar jucați.",
+    s1t: "Așezați masa", s1: "Adăugați jucătorii, alegeți Vanilla sau Mod Românesc, bifați regulile casei.",
+    s2t: "Jucați pe tabla adevărată", s2: "Zarurile, pionii și tabla rămân pe masă. Carnet e doar banca.",
+    s3t: "Atingeți, nu numărați", s3: "Chiria, cumpărările, schimburile și licitațiile se fac din una-două atingeri și ajung toate în carnet.",
+    qKicker: "Întrebări",
+    qTitle: "Întrebări de la masă",
+    q1: "Chiar e gratuit?", a1: "Aplicația și Modul Clasic sunt gratuite, fără reclame și fără conturi. Primul joc în Mod Românesc e tot gratuit; după aceea e Carnet Plus, o singură plată, fără abonament, și trebuie doar pe telefonul gazdei.",
+    q2: "Păcănelele sunt jocuri de noroc pe bani reali?", a2: "Nu. Păcănelele folosesc doar banii de joc. Nu intră bani reali, nu ies bani reali și banii de joc nu se vând. Ba chiar aplicația nu te lasă să joci la păcănele pe bani (de joc) împrumutați.",
+    q3: "Are nevoie de internet?", a3: "Nu. Carnet merge complet offline. Modul opțional de joc împreună folosește doar Wi-Fi-ul local: un telefon e gazda, ceilalți intră, nimic nu pleacă pe internet.",
+    q4: "Cu ce jocuri merge?", a4: "Cu jocurile clasice cu proprietăți: alea cu START, grupuri de culori, case și hoteluri, gări, utilități, închisoare și ipoteci. Tabla, zarurile și pionii rămân ai voștri; Carnet înlocuiește doar banii de hârtie.",
+    q5: "Trebuie fiecare să aibă telefon?", a5: "Nu. Un singur telefon e banca. Dacă vreți, ceilalți pot intra de pe telefoanele lor, pe Wi-Fi-ul local.",
+    q6: "Ce date colectați?", a6: "Niciuna. Fără conturi, fără statistici, fără reclame. Jocul se salvează pe telefon și acolo rămâne.",
+    q7: "Ce se întâmplă dacă bancherul apasă greșit?", a7: "Apasă Undo. Mișcarea se anulează exact, iar rândul anulat apare tăiat în carnet, cu ștampila roșie STORNO, ca să vadă toată lumea ce s-a schimbat.",
+    q8: "Nu se supără nimeni pe Mod Românesc?", a8: "Gluma e pe birocrație, pe dosare și pe clișeele economice: ANAF, dosarul cu șină, ROBOR-ul. E genul de poantă pe care o facem între noi, cu drag. Dacă masa voastră nu are chef, Vanilla e la o atingere distanță.",
+    q9: "Merge Mod Românesc și în engleză?", a9: "Da, toată aplicația e și în engleză. Cuvintele românești rămân, pentru că „Șpagă” nu se traduce, se simte.",
+    q10: "Când apare?", a10: "Vine în App Store și pe Google Play. Vreți să aflați primii? Scrieți la <a href=\"mailto:stefanflorinf@gmail.com\">stefanflorinf@gmail.com</a> sau urmăriți proiectul pe GitHub.",
+    zTitle: "La următoarea seară de board games, nimeni nu mai numără bani de hârtie.",
+    zBody: "Carnet e gratuit, n-are reclame și nu te întreabă cine ești. Doar banca, făcută cum trebuie.",
+    gh: "Codul sursă pe GitHub →",
+    ftName: "Carnet: Bancherul de joc",
+    ftBy: "— făcut de un dezvoltator independent.",
+    ftPriv: "Fără reclame. Fără conturi. Fără colectare de date.",
+    ftLegal: "Carnet este o aplicație independentă de însoțire și nu este afiliată, susținută sau sponsorizată de vreun editor de jocuri de societate. Toate mărcile aparțin proprietarilor lor."
+  };
+  var META = {
+    en: { title: document.title, desc: document.querySelector('meta[name="description"]').content },
+    ro: { title: "Carnet: Bancherul de joc — banca serii tale de board games",
+          desc: "Carnet înlocuiește banii de hârtie la jocurile cu proprietăți. Un singur telefon e banca: chirie automată, schimburi, licitații, ipoteci, carnet cu toate mișcările și Undo exact. Gratuit, fără reclame, fără conturi." }
+  };
+  var nodes = document.querySelectorAll("[data-i18n]");
+  var EN = {};
+  nodes.forEach(function (n) { EN[n.getAttribute("data-i18n")] = n.innerHTML; });
+
+  function apply(lang) {
+    var dict = lang === "ro" ? RO : EN;
+    nodes.forEach(function (n) {
+      var k = n.getAttribute("data-i18n");
+      if (dict[k] != null) n.innerHTML = dict[k];
+    });
+    document.documentElement.lang = lang;
+    document.title = META[lang].title;
+    document.querySelector('meta[name="description"]').content = META[lang].desc;
+    document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-set-lang") === lang));
+    });
+    try { localStorage.setItem("carnet-lang", lang); } catch (e) {}
+  }
+
+  document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+    b.addEventListener("click", function () { apply(b.getAttribute("data-set-lang")); });
+  });
+
+  var q = new URLSearchParams(location.search).get("lang");
+  var saved = null;
+  try { saved = localStorage.getItem("carnet-lang"); } catch (e) {}
+  var initial = q || saved || ((navigator.language || "").toLowerCase().indexOf("ro") === 0 ? "ro" : "en");
+  if (initial === "ro") apply("ro");
+})();
+</script>
+</body>
+</html>

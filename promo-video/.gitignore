@@ -1,0 +1,6 @@
+node_modules/
+.env
+out/*.mp4
+out/*.mov
+out/*.webm
+.DS_Store

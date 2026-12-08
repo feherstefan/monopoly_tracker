@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Politica de confidențialitate Carnet</title>
+<style>
+:root { --cover:#0F4D3A; --paper:#E4EEE6; --ink:#1A2420; --muted:#4A5A53; --violet:#5B3A8C; --red:#B3261E; --rule:#A9BFB2; }
+* { box-sizing: border-box; }
+html { background: var(--cover); }
+body { margin: 0; font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+       color: var(--ink); -webkit-text-size-adjust: 100%; }
+header { background: var(--cover); color: var(--paper); padding: 28px 20px 26px; }
+header .wrap, main { max-width: 760px; margin: 0 auto; }
+.brand { font: 600 13px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .18em; opacity: .85; }
+header nav { float: right; font-size: 14px; }
+header a { color: var(--paper); }
+main { background: var(--paper);
+       background-image: repeating-linear-gradient(0deg, transparent 0 31px, rgba(15,77,58,.07) 31px 32px);
+       padding: 36px 28px 48px; border-radius: 0 0 14px 14px; }
+@media (min-width: 820px) { main { margin-bottom: 48px; } }
+h1 { font-size: 34px; line-height: 1.15; margin: 0 0 18px; letter-spacing: -.01em; }
+h2 { font-size: 19px; margin: 34px 0 8px; padding-bottom: 6px; border-bottom: 3px solid var(--cover); }
+p, ul { margin: 0 0 14px; }
+ul { padding-left: 22px; }
+li { margin: 4px 0; }
+code { font: 14px ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: rgba(15,77,58,.08); padding: 1px 5px; border-radius: 4px; }
+a { color: var(--cover); text-underline-offset: 2px; }
+.meta { font-size: 15px; color: var(--muted); border-left: 4px solid var(--violet); padding: 4px 0 4px 14px; margin-bottom: 26px; }
+.meta p { margin: 0; }
+.stamp { display: inline-block; transform: rotate(-6deg); border: 3px solid var(--violet); color: var(--violet); border-radius: 5px;
+         font: 800 13px/1 -apple-system, "Segoe UI", sans-serif; letter-spacing: .16em; padding: 6px 9px 5px 11px; margin: 6px 0 22px; }
+footer { color: var(--paper); text-align: center; font-size: 13px; padding: 18px 20px 36px; opacity: .8; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav><a href="privacy-policy.html">English</a> · <a href="terms-of-service.ro.html">Termeni de utilizare</a></nav><div class="brand">CARNET</div></div></header>
+<main>
+<h1>Politica de confidențialitate Carnet</h1>
+<div class="meta"><p><strong>Data intrării în vigoare:</strong> 8 decembrie 2026</p><p><strong>Aplicația:</strong> Carnet: Bancherul de joc (iOS, Android și versiunile web și desktop)</p><p><strong>Dezvoltator:</strong> Stefan Feher („eu”)</p><p><strong>Contact:</strong> <a href="mailto:stefanflorinf@gmail.com">stefanflorinf@gmail.com</a></p></div>
+<h2>Pe scurt</h2>
+<p>Carnet nu colectează, nu încarcă, nu partajează și nu vinde date personale. Nu există conturi, reclame, statistici sau urmărire. Jocurile se salvează doar pe dispozitivul tău. Modul opțional „Jucați împreună” conectează direct telefoanele din același Wi-Fi, iar datele nu părăsesc niciodată rețeaua ta locală.</p>
+<h2>1. Ce salvează aplicația și unde</h2>
+<p>Când joci, Carnet salvează jocul ca să nu se piardă când închizi aplicația:</p>
+<ul><li>numele jucătorilor pe care le scrii, soldurile, titlurile, împrumuturile și fiecare linie din carnet;</li><li>setările jocului (modul, regulile de casă, suma de pornire) și limba aplicației.</li></ul>
+<p>Aceste date sunt păstrate <strong>doar în spațiul de stocare local al aplicației, pe dispozitivul tău</strong> (în versiunea web: în stocarea locală a browserului). Nu îmi sunt trimise mie și nici altcuiva. Rămân acolo până pornești un joc nou, ștergi datele aplicației sau o dezinstalezi. Numele jucătorilor nu trebuie să fie reale; merg și poreclele.</p>
+<h2>2. Ce colectez</h2>
+<p>Nimic. Carnet nu are:</p>
+<ul><li>conturi sau autentificare;</li><li>SDK-uri de statistici, raportare a erorilor, reclame sau atribuire și niciun alt SDK terț care colectează date;</li><li>acces la identificatori de publicitate sau de dispozitiv, locație, contacte, poze, microfon sau cameră;</li><li>servere. Nu operez niciun backend pentru Carnet.</li></ul>
+<h2>3. Folosirea rețelei</h2>
+<p><strong>Joc pe un singur dispozitiv:</strong> Carnet nu face nicio conexiune la rețea.</p>
+<p><strong>„Jucați împreună” pe Wi-Fi-ul local (opțional):</strong> dacă alegi să deschizi o masă (gazdă) sau să te alături uneia, dispozitivele din <strong>aceeași rețea locală</strong> vorbesc direct între ele:</p>
+<ul><li>Telefonul-gazdă își anunță masa în rețeaua locală (Bonjour / mDNS, serviciul <code>_carnet._tcp</code>) și așteaptă conexiuni pe adresa sa IP locală. Celelalte telefoane o găsesc în apropiere sau se conectează cu adresa gazdei și un cod de cameră din 4 cifre.</li><li>Ce se transmite: starea curentă a jocului (numele jucătorilor, solduri, titluri, liniile din carnet) și mutările jucătorilor.</li><li>În Modul Românesc, cifrele ascunse ale unui jucător (de exemplu banii ascunși și riscul ANAF) nu apar pe telefoanele celorlalți jucători; telefonul-gazdă ține banca.</li><li>Nu se trimite niciodată pe internet și nici către vreun server, al meu sau al altcuiva. Se oprește când gazda închide masa sau aplicația.</li><li>Traficul local nu este criptat end-to-end. Folosește „Jucați împreună” în rețele de încredere, cum e Wi-Fi-ul de acasă, nu în hotspoturi publice. Oricine intră la masa ta vede jocul comun, așa că dă codul camerei doar celor de la masă.</li></ul>
+<p><strong>Permisiunile necesare.</strong> Pe iOS, sistemul cere permisiunea <strong>Rețea locală</strong> prima dată când găzduiești sau te alături; o poți refuza sau dezactiva ulterior din Configurări &gt; Confidențialitate și securitate &gt; Rețea locală. Carnet funcționează și fără ea, pe un singur dispozitiv. Pe Android, aplicația declară permisiuni de rețea (<code>INTERNET</code>, necesară pentru orice socket, inclusiv local; <code>ACCESS_NETWORK_STATE</code>; <code>CHANGE_WIFI_MULTICAST_STATE</code>, necesară pentru găsirea meselor). Niciuna nu îmi dă acces la ceva.</p>
+<h2>4. Partajare și vânzare</h2>
+<p>Nu partajez, nu vând, nu închiriez și nu schimb date, pentru că nu am niciunele.</p>
+<h2>5. Magazinele de aplicații și găzduirea</h2>
+<p>Apple (App Store) și Google (Google Play) prelucrează date conform propriilor politici atunci când cauți, descarci sau actualizezi aplicații. Dacă ai ales în setările dispozitivului să trimiți diagnostice dezvoltatorilor, Apple sau Google îmi pot arăta în consolele lor statistici agregate și anonime despre erori și utilizare. Carnet nu adaugă nimic la acestea.</p>
+<p>Dacă cumperi Carnet Plus, achiziția este gestionată în întregime de Apple sau Google: datele tale de plată și contul de magazin nu ajung niciodată la Carnet sau la mine. Magazinul îi spune aplicației doar că deții Carnet Plus, iar aplicația păstrează acest singur fapt în stocarea locală de pe dispozitivul tău, alături de o notă dacă jocul gratuit în Modul Românesc a fost jucat. Niciuna nu este trimisă nicăieri. Pe Android, Carnet întreabă Google Play la pornire dacă Plus a fost cumpărat înainte, ca o reinstalare să se deblocheze singură.</p>
+<p>Dacă folosești o versiune web, site-ul care o servește poate păstra jurnale standard de server, conform politicii propriului furnizor de găzduire.</p>
+<h2>6. Confidențialitatea copiilor</h2>
+<p>Carnet nu se adresează copiilor sub 13 ani; clasificarea sa în magazine este 13+, pentru că Modul Românesc include un aparat de păcănele simulat, jucat cu bani din joc, și satiră despre șpagă și evaziune fiscală. Carnet nu colectează informații personale de la nimeni, inclusiv de la copii. Dacă ești părinte sau tutore și ai o întrebare, scrie-mi la adresa de mai jos.</p>
+<h2>7. Drepturile tale</h2>
+<p>Conform GDPR și legilor similare, ai dreptul de acces, rectificare, ștergere și portabilitate a datelor personale și dreptul de opoziție. Pentru că nu dețin date despre tine, nu am ce accesa sau șterge din partea mea. Datele de pe dispozitiv sunt complet sub controlul tău: pornește un joc nou, șterge stocarea aplicației sau dezinstalează Carnet ca să le ștergi. Poți depune și o plângere la autoritatea de protecție a datelor (în România, ANSPDCP, <a href="https://www.dataprotection.ro">www.dataprotection.ro</a>).</p>
+<h2>8. Modificări ale acestei politici</h2>
+<p>Dacă vreodată Carnet va trata datele altfel, voi actualiza această politică, voi schimba data intrării în vigoare de mai sus și voi descrie schimbarea în notele versiunii înainte ca ea să fie publicată.</p>
+<h2 id="support">9. Contact și asistență</h2>
+<p>Întrebări despre confidențialitate, erori sau ajutor cu aplicația: <strong>Stefan Feher, <a href="mailto:stefanflorinf@gmail.com">stefanflorinf@gmail.com</a></strong>. Citesc fiecare mesaj.</p>
+</main>
+<footer>Carnet · Stefan Feher · <a href="mailto:stefanflorinf@gmail.com" style="color:inherit">stefanflorinf@gmail.com</a></footer>
+</body>
+</html>

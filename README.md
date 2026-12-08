@@ -1,59 +1,92 @@
-# Monopoly Game Tracker
+# Carnet
 
-A Flutter application to help you keep track of all the essential elements in a Monopoly game. This app manages players' details, properties, and various game transactions like buying properties, building houses, mortgaging, and updating players' money.
+A cross-platform Flutter companion for property-trading board games like the classic one you already own. One shared device is the bank: it replaces paper money, calculates rent, logs every movement with its math, and undoes mistakes. It has two modes:
 
-## Features
+- **Vanilla:** standard rules plus common house rules.
+- **Mod Românesc:** a satirical Romanian economy layered on top, with rent tax you can dodge, ANAF audits, șpagă, cămătari, player loans, ciordeală, păcănele, dosar cu șină and ROBOR macro events.
 
-- **Player Management**: Keep track of all players in the game, including their names, money, and owned properties.
-- **Property Management**: View details of properties including price, rent at different development stages, and mortgage details.
-- **Dynamic Transactions**: Update player's money, buy properties, build houses/hotels, and mortgage/unmortgage properties.
-- **Game Progression**: Easily navigate through different players and properties to make changes as the game progresses.
+English and Romanian ship first. Adding a language means adding one ARB file.
 
-## Getting Started
+## Run
 
-To get started with this app, ensure you have Flutter installed on your machine.
+```bash
+flutter pub get
+flutter run            # any connected device, or -d chrome / -d macos
+flutter test           # engine math + widget tests
+```
 
-1. Clone the repository:
-    ```
-    git clone https://github.com/your-repository/monopoly-game-tracker.git
-    ```
-2. Navigate to the project directory:
-    ```
-    cd monopoly-game-tracker
-    ```
-3. Run the app:
-    ```
-    flutter run
-    ```
+## Architecture
 
-## Application Structure
+```
+lib/
+  main.dart                 loads the board asset + prefs, starts ProviderScope
+  app.dart                  MaterialApp, themes, localisation, Setup ↔ Shell
+  domain/                   pure Dart, no Flutter imports
+    models/                 immutable values with copyWith + JSON
+      board.dart            PropertyDef, ColorGroup, Board (static deed data)
+      game_state.dart       GameState: the whole game as one value
+      player.dart           Player + RomanianStats (auditRisk, evadedTotal, ...)
+      deed.dart             ownership, houses (5 = hotel), mortgage, dosar block
+      loan.dart             cămătar and player-to-player loans
+      ledger_entry.dart     Transaction log entries (data, localised in the UI)
+      macro_event.dart      ROBOR / IRCC events
+      prompt.dart           decisions the engine waits on (tax, ANAF, dosar)
+      game_settings.dart    mode, house rules, starting cash, GO salary
+      trade_offer.dart      both sides of an atomic trade
+    engine/
+      game_engine.dart      Vanilla rules: GameState -> GameState, or throws
+      rule_layer.dart       hooks a mode layers on (rent, purchase, turn, round)
+      romanian_rules.dart   Romanian Mode = one RuleLayer + its own actions
+      economy.dart          rent, net worth, macro-adjusted prices
+      rule_error.dart       guardrails as typed errors (localised in the UI)
+      random_source.dart    injectable dice; tests script every roll
+  data/                     board asset loader, local persistence
+  domain/commands/          GameCommand: every action as serializable data
+  state/
+    game_controller.dart    Riverpod: session, undo stack, locale
+    backends.dart           Local / Host / Client game backends
+  net/                      LAN play: protocol v1, WebSocket host + client,
+                            Bonjour discovery (_carnet._tcp), redaction
+  l10n/                     app_en.arb, app_ro.arb (+ generated code)
+  ui/
+    theme/                  CEC passbook theme (light + dark)
+    screens/                setup, shell, table, deeds, trade, passbook
+    sheets/                 rent, buy + auction, player moves, deed,
+                            Romanian sheets, prompt dialogs
+    widgets/                paper ground, stamps, passbook line
+assets/boards/classic.json  the board's deeds (ids, prices, rents)
+assets/boards/carnet-names.json  Carnet's own street names (the default;
+                            classic names are a device setting)
+```
 
-The app is structured into several Dart files, each serving a unique purpose:
+**How state flows.** Every action is a pure engine transition `GameState → GameState`. `GameController.apply` runs it, pushes the previous state onto the undo stack, and saves the result. Undo pops a snapshot, so it is exact by construction: money, deeds, loans, hidden ANAF state and pending prompts all roll back together. A rule violation throws a `RuleException`, and the UI shows it as a localised message with nothing changed.
 
-- `main.dart`: The entry point of the application. It initializes the app and sets up the theme and navigation.
-- `player.dart`: Defines the `Player` model with attributes like name, money, and owned properties.
-- `property.dart`: Defines the `Property` model, including details like name, price, rent values, and mortgage status.
-- `player_list.dart`: A widget to display a list of players and handle player selection and deletion.
-- `property_list.dart`: A widget to display a list of properties and handle property selection.
-- `player_details_screen.dart`: A detailed screen for individual player information and actions.
-- `property_details_screen.dart`: A detailed view for individual property information.
-- `money_dialog.dart`: A dialog widget to handle the addition or subtraction of money from a player.
+**Play together over Wi-Fi.** One phone hosts (`HostBackend`), the rest join (`ClientBackend`) by Bonjour discovery or by typing the host's address and 4-digit room code. Only the host runs the engine. Phones send `GameCommand`s, and the host applies them through the same undo-and-save path, then broadcasts the state. Each phone gets a redacted state: other players' ANAF risk, hidden money and bribes stay secret. Romanian Mode decisions pop up on the phone seated as that player. Undo is host-only. Single-device play (`LocalBackend`) stays the default.
 
-## How to Use
+**Modes as layers.** `GameEngine` fires hooks at fixed points (rent collected, property acquired, hotel built, turn start, round end). `RomanianRules` is a `RuleLayer` that reacts to them by charging loan interest, raising tax prompts, running audits and starting macro events. Vanilla never learns that ANAF exists, and a new mode is another layer.
 
-- Add players to the game, specifying their names and initial money.
-- Navigate through the list of players and properties.
-- Update player details, buy or mortgage properties, and build houses or hotels as the game progresses.
-- View detailed information about each player and property.
+**Decisions live in state.** When Romanian Mode needs a choice (declare or evade, pay the fine or bribe, pay the stamp or wait), the engine enqueues a `Prompt` in `GameState`. The shell shows it as a dialog. Because the prompt is part of the state, it survives restarts and undo.
 
-## Contributions
+## Carnet Plus
 
-Contributions, issues, and feature requests are welcome. Feel free to check [issues page](https://github.com/your-repository/monopoly-game-tracker/issues) if you want to contribute.
+Vanilla Mode is free. Mod Românesc is free for one game per device, then unlocked by **Carnet Plus**, a one-time in-app purchase (`carnet_plus`). Only the device that starts a game needs it; phones that join over Wi-Fi play the host's mode.
+
+- `lib/data/billing.dart`: the store behind a small `Billing` interface (`in_app_purchase` on Android, iOS and macOS; nothing to sell on web and desktop, where Plus counts as owned).
+- `lib/state/plus.dart`: ownership, the free game, buy and restore. `GameController.start` refuses a Mod Românesc game once neither is left.
+- `lib/ui/sheets/plus_sheet.dart`: the purchase sheet. `--dart-define=CARNET_DEMO_STORE=true` swaps in a pretend store for captures.
+- Store setup: `store-launch/iap/README.md`.
+
+## Rules implemented
+
+Vanilla: starting cash and GO salary, liquid cash vs net worth, auto-rent (2× full set, houses and hotel, railroads 25/50/100/200, utilities 4×/10× dice), even building, selling buildings at half price, mortgage and 10% unmortgage interest (mortgaged deeds collect nothing), atomic trades (cash, deeds, jail cards), a quick auction with a resetting 10-second clock, Free Parking pot, double GO on an exact landing, no rent in jail, and bankruptcy to a creditor or to the bank.
+
+Romanian Mode follows the spec exactly, and `test/romanian_engine_test.dart` pins each number. Where the spec left something open, these are the choices made:
+
+- Inflation's +20% also applies to the ANAF fine, the rent tax, the jail fine and the dosar stamp (all are bank fines or taxes).
+- A cămătar's second missed payment seizes the deed and resets the miss counter. Interest isn't added on that miss. If no unmortgaged deed is left, the interest compounds instead.
+- Black Friday applies to direct purchases, not auctions. A dosar can trigger on both.
+- Forced payments (rent, fines, interest) may push cash negative. The player then mortgages, sells or declares bankruptcy. Voluntary spending needs the cash up front.
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
-
----
-
-Happy Gaming!
+MIT. Fonts: Archivo and JetBrains Mono, SIL Open Font License (`assets/fonts/OFL-*.txt`).

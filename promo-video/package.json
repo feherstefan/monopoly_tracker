@@ -1,0 +1,31 @@
+{
+  "name": "carnet-promo-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion promo video for Carnet: Board Game Banker (EN + RO, vertical + landscape)",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio",
+    "typecheck": "tsc --noEmit",
+    "sfx": "node scripts/generate-sfx.mjs",
+    "voiceover": "tsx scripts/generate-voiceover.ts",
+    "align": "tsx scripts/align-from-audio.ts",
+    "render:all": "node scripts/render-all.mjs",
+    "stills": "node scripts/render-all.mjs --stills-only"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.549",
+    "@remotion/cli": "4.0.549",
+    "@remotion/renderer": "4.0.549",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.2.0",
+    "dotenv": "^16.4.7",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

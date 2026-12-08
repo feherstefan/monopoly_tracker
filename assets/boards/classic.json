@@ -1,0 +1,458 @@
+{
+ "id": "classic",
+ "name": "Classic",
+ "goSalary": 200,
+ "startingCash": 1500,
+ "properties": [
+  {
+   "id": "mediterraneanave",
+   "name": "Mediterranean Avenue",
+   "position": 2,
+   "group": "brown",
+   "kind": "street",
+   "price": 60,
+   "mortgage": 30,
+   "rent": [
+    2,
+    10,
+    30,
+    90,
+    160,
+    250
+   ],
+   "houseCost": 50
+  },
+  {
+   "id": "balticave",
+   "name": "Baltic Avenue",
+   "position": 4,
+   "group": "brown",
+   "kind": "street",
+   "price": 60,
+   "mortgage": 30,
+   "rent": [
+    4,
+    20,
+    60,
+    180,
+    320,
+    450
+   ],
+   "houseCost": 50
+  },
+  {
+   "id": "readingrailroad",
+   "name": "Reading Railroad",
+   "position": 6,
+   "group": "railroad",
+   "kind": "railroad",
+   "price": 200,
+   "mortgage": 100
+  },
+  {
+   "id": "orientalave",
+   "name": "Oriental Avenue",
+   "position": 7,
+   "group": "lightBlue",
+   "kind": "street",
+   "price": 100,
+   "mortgage": 50,
+   "rent": [
+    6,
+    30,
+    90,
+    270,
+    400,
+    550
+   ],
+   "houseCost": 50
+  },
+  {
+   "id": "vermontave",
+   "name": "Vermont Avenue",
+   "position": 9,
+   "group": "lightBlue",
+   "kind": "street",
+   "price": 100,
+   "mortgage": 50,
+   "rent": [
+    6,
+    30,
+    90,
+    270,
+    400,
+    550
+   ],
+   "houseCost": 50
+  },
+  {
+   "id": "connecticutave",
+   "name": "Connecticut Avenue",
+   "position": 10,
+   "group": "lightBlue",
+   "kind": "street",
+   "price": 120,
+   "mortgage": 60,
+   "rent": [
+    8,
+    40,
+    100,
+    300,
+    450,
+    600
+   ],
+   "houseCost": 50
+  },
+  {
+   "id": "stcharlesplace",
+   "name": "St. Charles Place",
+   "position": 12,
+   "group": "pink",
+   "kind": "street",
+   "price": 140,
+   "mortgage": 70,
+   "rent": [
+    10,
+    50,
+    150,
+    450,
+    625,
+    750
+   ],
+   "houseCost": 100
+  },
+  {
+   "id": "electriccompany",
+   "name": "Electric Company",
+   "position": 13,
+   "group": "utility",
+   "kind": "utility",
+   "price": 150,
+   "mortgage": 75
+  },
+  {
+   "id": "statesave",
+   "name": "States Avenue",
+   "position": 14,
+   "group": "pink",
+   "kind": "street",
+   "price": 140,
+   "mortgage": 70,
+   "rent": [
+    10,
+    50,
+    150,
+    450,
+    625,
+    750
+   ],
+   "houseCost": 100
+  },
+  {
+   "id": "virginiaave",
+   "name": "Virginia Avenue",
+   "position": 15,
+   "group": "pink",
+   "kind": "street",
+   "price": 160,
+   "mortgage": 80,
+   "rent": [
+    12,
+    60,
+    180,
+    500,
+    700,
+    900
+   ],
+   "houseCost": 100
+  },
+  {
+   "id": "pennsylvaniarailroad",
+   "name": "Pennsylvania Railroad",
+   "position": 16,
+   "group": "railroad",
+   "kind": "railroad",
+   "price": 200,
+   "mortgage": 100
+  },
+  {
+   "id": "stjamesplace",
+   "name": "St. James Place",
+   "position": 17,
+   "group": "orange",
+   "kind": "street",
+   "price": 180,
+   "mortgage": 90,
+   "rent": [
+    14,
+    70,
+    200,
+    550,
+    750,
+    950
+   ],
+   "houseCost": 100
+  },
+  {
+   "id": "tennesseeave",
+   "name": "Tennessee Avenue",
+   "position": 19,
+   "group": "orange",
+   "kind": "street",
+   "price": 180,
+   "mortgage": 90,
+   "rent": [
+    14,
+    70,
+    200,
+    550,
+    750,
+    950
+   ],
+   "houseCost": 100
+  },
+  {
+   "id": "newyorkave",
+   "name": "New York Avenue",
+   "position": 20,
+   "group": "orange",
+   "kind": "street",
+   "price": 200,
+   "mortgage": 100,
+   "rent": [
+    16,
+    80,
+    220,
+    600,
+    800,
+    1000
+   ],
+   "houseCost": 100
+  },
+  {
+   "id": "kentuckyave",
+   "name": "Kentucky Avenue",
+   "position": 22,
+   "group": "red",
+   "kind": "street",
+   "price": 220,
+   "mortgage": 110,
+   "rent": [
+    18,
+    90,
+    250,
+    700,
+    875,
+    1050
+   ],
+   "houseCost": 150
+  },
+  {
+   "id": "indianaave",
+   "name": "Indiana Avenue",
+   "position": 24,
+   "group": "red",
+   "kind": "street",
+   "price": 220,
+   "mortgage": 110,
+   "rent": [
+    18,
+    90,
+    250,
+    700,
+    875,
+    1050
+   ],
+   "houseCost": 150
+  },
+  {
+   "id": "illinoisave",
+   "name": "Illinois Avenue",
+   "position": 25,
+   "group": "red",
+   "kind": "street",
+   "price": 240,
+   "mortgage": 120,
+   "rent": [
+    20,
+    100,
+    300,
+    750,
+    925,
+    1100
+   ],
+   "houseCost": 150
+  },
+  {
+   "id": "borailroad",
+   "name": "B. & O. Railroad",
+   "position": 26,
+   "group": "railroad",
+   "kind": "railroad",
+   "price": 200,
+   "mortgage": 100
+  },
+  {
+   "id": "atlanticave",
+   "name": "Atlantic Avenue",
+   "position": 27,
+   "group": "yellow",
+   "kind": "street",
+   "price": 260,
+   "mortgage": 130,
+   "rent": [
+    22,
+    110,
+    330,
+    800,
+    975,
+    1150
+   ],
+   "houseCost": 150
+  },
+  {
+   "id": "ventnorave",
+   "name": "Ventnor Avenue",
+   "position": 28,
+   "group": "yellow",
+   "kind": "street",
+   "price": 260,
+   "mortgage": 130,
+   "rent": [
+    22,
+    110,
+    330,
+    800,
+    975,
+    1150
+   ],
+   "houseCost": 150
+  },
+  {
+   "id": "waterworks",
+   "name": "Water Works",
+   "position": 29,
+   "group": "utility",
+   "kind": "utility",
+   "price": 150,
+   "mortgage": 75
+  },
+  {
+   "id": "marvingardens",
+   "name": "Marvin Gardens",
+   "position": 30,
+   "group": "yellow",
+   "kind": "street",
+   "price": 280,
+   "mortgage": 140,
+   "rent": [
+    22,
+    120,
+    360,
+    850,
+    1025,
+    1200
+   ],
+   "houseCost": 150
+  },
+  {
+   "id": "pacificave",
+   "name": "Pacific Avenue",
+   "position": 32,
+   "group": "green",
+   "kind": "street",
+   "price": 300,
+   "mortgage": 150,
+   "rent": [
+    26,
+    130,
+    390,
+    900,
+    1100,
+    1275
+   ],
+   "houseCost": 200
+  },
+  {
+   "id": "northcarolinaave",
+   "name": "North Carolina Avenue",
+   "position": 33,
+   "group": "green",
+   "kind": "street",
+   "price": 300,
+   "mortgage": 150,
+   "rent": [
+    26,
+    130,
+    390,
+    900,
+    1100,
+    1275
+   ],
+   "houseCost": 200
+  },
+  {
+   "id": "pennsylvaniaave",
+   "name": "Pennsylvania Avenue",
+   "position": 35,
+   "group": "green",
+   "kind": "street",
+   "price": 320,
+   "mortgage": 160,
+   "rent": [
+    28,
+    150,
+    450,
+    1000,
+    1200,
+    1400
+   ],
+   "houseCost": 200
+  },
+  {
+   "id": "shortlinerailroad",
+   "name": "Short Line Railroad",
+   "position": 36,
+   "group": "railroad",
+   "kind": "railroad",
+   "price": 200,
+   "mortgage": 100
+  },
+  {
+   "id": "parkplace",
+   "name": "Park Place",
+   "position": 38,
+   "group": "darkBlue",
+   "kind": "street",
+   "price": 350,
+   "mortgage": 175,
+   "rent": [
+    35,
+    175,
+    500,
+    1100,
+    1300,
+    1500
+   ],
+   "houseCost": 200
+  },
+  {
+   "id": "boardwalk",
+   "name": "Boardwalk",
+   "position": 40,
+   "group": "darkBlue",
+   "kind": "street",
+   "price": 400,
+   "mortgage": 200,
+   "rent": [
+    50,
+    200,
+    600,
+    1400,
+    1700,
+    2000
+   ],
+   "houseCost": 200
+  }
+ ]
+}

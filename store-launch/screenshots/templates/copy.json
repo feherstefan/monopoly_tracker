@@ -1,0 +1,35 @@
+{
+  "frames": [
+    {
+      "id": "01", "screen": "01-table", "stamp": "ÎNCASAT", "stampColor": "violet",
+      "en": {"h": "Leave the paper money in the box", "s": "One phone is the bank. Rent worked out for you, cash and net worth at a glance."},
+      "ro": {"h": "Banii de hârtie rămân în cutie", "s": "Un singur telefon e banca. Chiria se calculează singură, numerar și avere dintr-o privire."}
+    },
+    {
+      "id": "02", "screen": "02-passbook", "stamp": "STORNO", "stampColor": "red",
+      "en": {"h": "Every coin, on the record", "s": "Each move prints with its math. Undo strikes it out: STORNO."},
+      "ro": {"h": "Fiecare ban, trecut în carnet", "s": "Fiecare mișcare apare cu calculul ei. Anulezi? Se taie: STORNO."}
+    },
+    {
+      "id": "03", "screen": "03-deeds", "stamp": "PLĂTIT", "stampColor": "violet",
+      "en": {"h": "Every deed, sorted by colour", "s": "Owners, mortgages and prices for the whole board, filtered by player."},
+      "ro": {"h": "Toate titlurile, pe culori", "s": "Proprietari, ipoteci și prețuri pentru toată tabla, filtrate pe jucător."}
+    },
+    {
+      "id": "04", "screen": "04-romanesc", "stamp": "FĂRĂ FACTURĂ", "stampColor": "violet",
+      "en": {"h": "Mod Românesc: the satire mode", "s": "Rent tax you can dodge, loan sharks, bribes, pickpockets. The math stays exact."},
+      "ro": {"h": "Mod Românesc, ca la noi", "s": "Impozit pe care îl poți ocoli, cămătari, șpagă și ciordeală. Calculul rămâne exact."}
+    },
+    {
+      "id": "05", "screen": "05-audit", "stamp": "ANAF", "stampColor": "red",
+      "en": {"h": "ANAF is at the door", "s": "Pay the fine or risk a șpagă. If the bribe fails, it's jail."},
+      "ro": {"h": "A venit ANAF-ul", "s": "Plătești amenda sau încerci o șpagă. Dacă nu ține, direct la pârnaie."}
+    }
+  ],
+  "ipad": [
+    {
+      "id": "01", "screen": "ipad-01-table", "stamp": "ÎNCASAT", "stampColor": "violet", "langs": ["en"],
+      "en": {"h": "The whole bank on one table", "s": "Players, cash and the passbook side by side. Rent, trades, auctions and undo in one tap."}
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- Google Play feature graphic, 1024x500. Open with ?lang=ro for the Romanian version.
+     Serve the repository root over http (fonts load from /assets/fonts). -->
+<html><head><meta charset="utf-8"><title>Carnet feature graphic</title>
+<style>
+@font-face { font-family: Archivo; src: url(/assets/fonts/Archivo.ttf); font-weight: 100 900; font-stretch: 62% 125%; }
+@font-face { font-family: JBM; src: url(/assets/fonts/JetBrainsMono.ttf); font-weight: 100 800; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1024px; height: 500px; overflow: hidden; }
+body { background: #0F4D3A url(/store-launch/screenshots/templates/guilloche-green.svg); font-family: Archivo, sans-serif;
+       -webkit-font-smoothing: antialiased; position: relative; color: #E4EEE6; }
+.left { position: absolute; left: 64px; top: 0; height: 500px; width: 460px; display: flex; flex-direction: column; justify-content: center; }
+.icon { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+h1 { margin-top: 28px; font-weight: 820; font-size: 84px; line-height: .95; letter-spacing: -.03em; }
+.tag { margin-top: 16px; font-weight: 500; font-size: 30px; line-height: 1.2; color: rgba(228,238,230,.86); max-width: 420px; }
+.page { position: absolute; left: 528px; top: 92px; width: 460px;  background: #E4EEE6 url(/store-launch/screenshots/templates/guilloche-paper.svg);
+        border-radius: 14px; transform: rotate(-3deg); box-shadow: 0 22px 50px rgba(0,0,0,.4); padding: 26px 28px; color: #1A2420; }
+.page .hd { font-weight: 800; font-size: 15px; letter-spacing: .14em; color: #33443D; padding-bottom: 10px; border-bottom: 3px solid #0F4D3A; }
+.row { position: relative; display: grid; grid-template-columns: 34px 1fr 100px; column-gap: 10px; padding: 14px 0 12px; border-bottom: 1px solid #A9BFB2;
+       font-family: JBM; font-size: 15.5px; line-height: 1.35; }
+.row .r { color: #5C6B64; }
+.row .amt { text-align: right; font-weight: 600; }
+.row .sub { grid-column: 2 / 3; color: #4A5A53; font-size: 13px; }
+.in { color: #1D6B48; }
+.stamp { grid-column: 3; justify-self: end; align-self: start; margin-top: 6px; font-family: Archivo; font-weight: 800; font-size: 13px; letter-spacing: .16em;
+         padding: 3px 8px 2px 10px; border: 2.5px solid currentColor; border-radius: 4px; transform: rotate(-8deg); color: #5B3A8C; }
+.struck .txt, .struck .amt { text-decoration: line-through; text-decoration-color: #B3261E; text-decoration-thickness: 2px; color: #B3261E; }
+.stamp.red { color: #B3261E; }
+</style></head><body>
+<div class="left">
+  <img class="icon" src="/store-launch/icon/icon-1024.png" alt="">
+  <h1>Carnet</h1>
+  <p class="tag" data-en="The bank for board game night. No paper money." data-ro="Banca pentru seara de joc. Fără bani de hârtie."></p>
+</div>
+<div class="page">
+  <div class="hd" data-en="ROUND 7" data-ro="RUNDA 7"></div>
+  <div class="row"><span class="r">R7</span><span class="txt" data-en="Bogdan → Ana · rent" data-ro="Bogdan → Ana · chirie"></span><span class="amt">100</span>
+    <span class="sub" data-en="2× full set · base 50 = 100" data-ro="2× set · baza 50 = 100"></span><span class="stamp">PLĂTIT</span></div>
+  <div class="row"><span class="r">R7</span><span class="txt" data-en="Ana passed GO" data-ro="Ana a trecut de START"></span><span class="amt in">+200</span>
+    <span class="sub"></span><span class="stamp">ÎNCASAT</span></div>
+  <div class="row struck"><span class="r">R7</span><span class="txt" data-en="Cristi paid a tax" data-ro="Cristi a plătit o taxă"></span><span class="amt">-200</span>
+    <span class="sub"></span><span class="stamp red">STORNO</span></div>
+</div>
+<script>
+const lang = new URLSearchParams(location.search).get('lang') === 'ro' ? 'ro' : 'en';
+document.documentElement.lang = lang;
+document.querySelectorAll('[data-en]').forEach(el => { el.textContent = el.dataset[lang]; });
+</script>
+</body></html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carnet Privacy Policy</title>
+<style>
+:root { --cover:#0F4D3A; --paper:#E4EEE6; --ink:#1A2420; --muted:#4A5A53; --violet:#5B3A8C; --red:#B3261E; --rule:#A9BFB2; }
+* { box-sizing: border-box; }
+html { background: var(--cover); }
+body { margin: 0; font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+       color: var(--ink); -webkit-text-size-adjust: 100%; }
+header { background: var(--cover); color: var(--paper); padding: 28px 20px 26px; }
+header .wrap, main { max-width: 760px; margin: 0 auto; }
+.brand { font: 600 13px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .18em; opacity: .85; }
+header nav { float: right; font-size: 14px; }
+header a { color: var(--paper); }
+main { background: var(--paper);
+       background-image: repeating-linear-gradient(0deg, transparent 0 31px, rgba(15,77,58,.07) 31px 32px);
+       padding: 36px 28px 48px; border-radius: 0 0 14px 14px; }
+@media (min-width: 820px) { main { margin-bottom: 48px; } }
+h1 { font-size: 34px; line-height: 1.15; margin: 0 0 18px; letter-spacing: -.01em; }
+h2 { font-size: 19px; margin: 34px 0 8px; padding-bottom: 6px; border-bottom: 3px solid var(--cover); }
+p, ul { margin: 0 0 14px; }
+ul { padding-left: 22px; }
+li { margin: 4px 0; }
+code { font: 14px ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: rgba(15,77,58,.08); padding: 1px 5px; border-radius: 4px; }
+a { color: var(--cover); text-underline-offset: 2px; }
+.meta { font-size: 15px; color: var(--muted); border-left: 4px solid var(--violet); padding: 4px 0 4px 14px; margin-bottom: 26px; }
+.meta p { margin: 0; }
+.stamp { display: inline-block; transform: rotate(-6deg); border: 3px solid var(--violet); color: var(--violet); border-radius: 5px;
+         font: 800 13px/1 -apple-system, "Segoe UI", sans-serif; letter-spacing: .16em; padding: 6px 9px 5px 11px; margin: 6px 0 22px; }
+footer { color: var(--paper); text-align: center; font-size: 13px; padding: 18px 20px 36px; opacity: .8; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav><a href="privacy-policy.ro.html">Română</a> · <a href="terms-of-service.html">Terms of Use</a></nav><div class="brand">CARNET</div></div></header>
+<main>
+<h1>Carnet Privacy Policy</h1>
+<div class="meta"><p><strong>Effective date:</strong> 8 December 2026</p><p><strong>App:</strong> Carnet: Board Game Banker (iOS, Android, and the web and desktop builds)</p><p><strong>Developer:</strong> Stefan Feher ("I", "me")</p><p><strong>Contact:</strong> <a href="mailto:stefanflorinf@gmail.com">stefanflorinf@gmail.com</a></p></div>
+<h2>The short version</h2>
+<p>Carnet does not collect, upload, share or sell any personal data. There are no accounts, no ads, no analytics and no tracking. Your games are saved only on your own device. The optional "Play together" mode connects phones on the same Wi-Fi directly to each other, and that data never leaves your local network.</p>
+<h2>1. What the app stores, and where</h2>
+<p>When you play, Carnet saves the game you set up so it survives closing the app:</p>
+<ul><li>the player names you type, balances, deeds, loans and every passbook line;</li><li>your game settings (mode, house rules, starting cash) and the app language.</li></ul>
+<p>This data is stored <strong>only in the app's local storage on your device</strong> (on the web build: your browser's local storage). It is not sent to me or to anyone else. It stays there until you start a new game, clear the app's data, or uninstall the app. Player names do not have to be real names; nicknames work just as well.</p>
+<h2>2. What I collect</h2>
+<p>Nothing. Carnet has:</p>
+<ul><li>no accounts or sign-in;</li><li>no analytics, crash reporting, advertising or attribution SDKs, and no other third-party SDKs that collect data;</li><li>no advertising identifiers, device identifiers, location, contacts, photos, microphone or camera access;</li><li>no servers. I do not operate any backend for Carnet.</li></ul>
+<h2>3. Network use</h2>
+<p><strong>Playing on one device:</strong> Carnet makes no network connections at all.</p>
+<p><strong>Optional "Play together" over local Wi-Fi:</strong> if you choose to open a table (host) or join one, devices on the <strong>same local network</strong> talk directly to each other:</p>
+<ul><li>The host phone announces its table on the local network (Bonjour / mDNS service <code>_carnet._tcp</code>) and listens for connections on its local IP address. Joining phones find it nearby or connect with the host's address and a 4-digit room code.</li><li>What is exchanged: the current game state (player names, balances, deeds, passbook lines) and the moves players make.</li><li>In Mod Românesc, a player's hidden figures (such as hidden cash and ANAF risk) are not shown on other players' phones; the host phone keeps the bank.</li><li>It is never sent over the internet and never to a server run by me or anyone else. It stops when the host closes the table or the app.</li><li>Local traffic is not end-to-end encrypted. Use Play together on networks you trust, such as your home Wi-Fi, rather than public hotspots. Anyone who joins your table sees the shared game, so only share the room code with the people at your table.</li></ul>
+<p><strong>Permissions this needs.</strong> On iOS, the system asks for <strong>Local Network</strong> permission the first time you host or join; you can refuse or later turn it off in Settings &gt; Privacy &amp; Security &gt; Local Network. Carnet still works on a single device without it. On Android, the app declares network permissions (<code>INTERNET</code>, needed for any socket including local ones; <code>ACCESS_NETWORK_STATE</code>; <code>CHANGE_WIFI_MULTICAST_STATE</code>, needed to discover tables). None of these give me access to anything.</p>
+<h2>4. Sharing and selling</h2>
+<p>I do not share, sell, rent or trade any data, because I do not have any.</p>
+<h2>5. App stores and hosting</h2>
+<p>Apple (App Store) and Google (Google Play) process data under their own privacy policies when you browse, download or update apps. If you have opted in to share diagnostics with app developers in your device settings, Apple or Google may show me aggregated, anonymous crash and usage statistics in their developer consoles. Carnet adds nothing to that. If you use a web build, the website that serves it may keep standard server logs under its host's own policy.</p>
+<h2>6. Children's privacy</h2>
+<p>Carnet is not directed at children under 13; its store age rating is 13+ because Mod Românesc includes a simulated slot machine played with in-game money and satire about bribes and tax evasion. Carnet collects no personal information from anyone, including children. If you are a parent or guardian and have a question, write to the contact address below.</p>
+<h2>7. Your rights</h2>
+<p>Under the GDPR and similar laws you have rights to access, correct, delete and port your personal data and to object to processing. Because I hold no data about you, there is nothing for me to access or delete on my side. You fully control the data on your device: start a new game, clear the app's storage, or uninstall Carnet to delete it. If you are in the EU you can also lodge a complaint with your data protection authority (in Romania, ANSPDCP, <a href="https://www.dataprotection.ro">www.dataprotection.ro</a>).</p>
+<h2>8. Changes to this policy</h2>
+<p>If Carnet ever starts handling data differently, I will update this policy, change the effective date above and describe the change in the app's release notes before the change ships.</p>
+<h2 id="support">9. Contact and support</h2>
+<p>Questions about privacy, bugs or help with the app: <strong>Stefan Feher, <a href="mailto:stefanflorinf@gmail.com">stefanflorinf@gmail.com</a></strong>. I read every message.</p>
+</main>
+<footer>Carnet · Stefan Feher · <a href="mailto:stefanflorinf@gmail.com" style="color:inherit">stefanflorinf@gmail.com</a></footer>
+</body>
+</html>

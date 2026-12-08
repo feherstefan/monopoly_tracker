@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>android-phone en 03</title><style>
+@font-face { font-family: Archivo; src: url(/assets/fonts/Archivo.ttf); font-weight: 100 900; font-stretch: 62% 125%; }
+@font-face { font-family: JBM; src: url(/assets/fonts/JetBrainsMono.ttf); font-weight: 100 800; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 2160px; overflow: hidden; }
+body { background: #0F4D3A url(/store-launch/screenshots/templates/guilloche-green.svg); position: relative;
+       font-family: Archivo, sans-serif; -webkit-font-smoothing: antialiased; }
+.band { position: absolute; left: 0; top: 0; width: 100%; height: 580px;
+        background: #E4EEE6 url(/store-launch/screenshots/templates/guilloche-paper.svg);
+        border-bottom: 8px solid #0F4D3A; padding: 75px 76px 0; }
+.band::after { content: ""; position: absolute; left: 76px; right: 76px; bottom: 13px;
+        border-bottom: 2px solid #0F4D3A; }
+.label { font-family: JBM; font-weight: 600; font-size: 30px; letter-spacing: .14em; color: #0F4D3A;
+         display: flex; align-items: center; gap: 24px; height: 65px; }
+.stamp { position: absolute; right: 76px; top: 69px; font-family: Archivo; font-weight: 800;
+         font-size: 32px; letter-spacing: .16em; padding: .28em .6em .24em .76em; border: 5px solid currentColor;
+         border-radius: .3em; transform: rotate(-7deg); opacity: .92; }
+h1 { margin-top: 33px; font-weight: 820; font-size: 88px; line-height: 1.02; letter-spacing: -.025em;
+     color: #1A2420; font-stretch: 100%; max-width: 928px; text-wrap: balance; }
+p { margin-top: 25px; font-weight: 500; font-size: 40px; line-height: 1.28; color: #33443D; max-width: 879px; text-wrap: pretty; }
+.phone { position: absolute; left: 188px; top: 632px; width: 703px; height: 1484px;
+         background: #1A2420; border-radius: 70px; padding: 16px;
+         box-shadow: 0 33px 74px rgba(0,0,0,.38), 0 0 0 2px rgba(228,238,230,.16); }
+.phone img { display: block; width: 671px; height: 1452px; border-radius: 54px; }
+</style></head><body>
+<section class="band">
+  <div class="label">CARNET</div>
+  <div class="stamp" style="color:#5B3A8C">PLĂTIT</div>
+  <h1>Every deed, sorted by colour</h1>
+  <p>Owners, mortgages and prices for the whole board, filtered by player.</p>
+</section>
+<div class="phone"><img src="/store-launch/screenshots/source/03-deeds-en.png" alt=""></div>
+</body></html>

@@ -39,6 +39,13 @@ Main session: Android toolchain + release build, icon wiring, integration.
 - [ ] `store-launch/` kit + app icon (sub-agent)
 - [ ] `marketing/` kit (sub-agent)
 
+## Checkpoint 2026-12-08 (after a usage-limit pause)
+- All four agents (multiplayer+tests, promo, marketing, store-launch) were stopped by the 5-hour limit and have been resumed from their saved state.
+- Android: OpenJDK 17 (Homebrew formula; the Temurin cask needs an admin password), SDK 36 + build-tools, licenses accepted, `flutter doctor` Android ✓.
+  Release signing: upload key at ~/.carnet-keys/carnet-upload.jks, passwords in android/key.properties (gitignored). BACK BOTH UP. build.gradle.kts falls back to debug signing without key.properties.
+  First `flutter build appbundle` failed while multiplayer edits were mid-flight; rebuild after that agent finishes.
+- DESIGN.md committed (f7bc8fb). Stamp words stay Romanian in both languages on purpose (CEC passbook material).
+
 ## Blockers
 - iOS release build: Xcode is not installed (only Command Line Tools). Owner must install Xcode from the App Store, then run `flutter build ipa`.
 - Store submission and real signing keys are the owner's to do.

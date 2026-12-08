@@ -121,6 +121,11 @@ class _ShellState extends ConsumerState<Shell> {
               await PlayTogetherScreen.open(context);
               return;
             }
+            if (v == 'names') {
+              final c = ref.read(classicNamesProvider.notifier);
+              c.set(!ref.read(classicNamesProvider));
+              return;
+            }
             if (v == 'leave') {
               await ref.read(gameProvider.notifier).leave();
               return;
@@ -150,6 +155,11 @@ class _ShellState extends ConsumerState<Shell> {
           },
           itemBuilder: (_) => [
             PopupMenuItem(value: 'together', child: Text(l.playTogether)),
+            CheckedPopupMenuItem(
+              value: 'names',
+              checked: ref.read(classicNamesProvider),
+              child: Text(l.classicNames),
+            ),
             if (net.isClient)
               PopupMenuItem(value: 'leave', child: Text(l.leaveTable))
             else

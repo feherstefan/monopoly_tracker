@@ -12,4 +12,10 @@ class BoardRepository {
     final raw = await rootBundle.loadString('assets/boards/$id.json');
     return Board.fromJson(jsonDecode(raw) as Map<String, dynamic>);
   }
+
+  /// Carnet's own street names, keyed by property id.
+  Future<Map<String, String>> loadCarnetNames() async {
+    final raw = await rootBundle.loadString('assets/boards/carnet-names.json');
+    return Map<String, String>.from(jsonDecode(raw) as Map);
+  }
 }

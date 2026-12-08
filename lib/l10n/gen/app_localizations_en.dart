@@ -1325,4 +1325,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String lgTaxSealed(String name) {
     return '$name settled the rent tax in private';
   }
+
+  @override
+  String get classicNames => 'Classic street names';
+
+  @override
+  String get classicNamesDesc =>
+      'Show the US street names printed on the classic board, to match yours. Same prices and rents either way.';
 }

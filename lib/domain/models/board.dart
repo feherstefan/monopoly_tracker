@@ -83,6 +83,29 @@ class Board {
   PropertyDef operator [](String id) => _byId[id]!;
   PropertyDef? tryGet(String id) => _byId[id];
 
+  /// The same board with different street names. Ids, prices and rents are
+  /// unchanged, so games and LAN peers stay compatible across name sets.
+  Board renamed(Map<String, String> names) => Board(
+        id: id,
+        name: name,
+        goSalary: goSalary,
+        startingCash: startingCash,
+        properties: [
+          for (final p in properties)
+            PropertyDef(
+              id: p.id,
+              name: names[p.id] ?? p.name,
+              position: p.position,
+              group: p.group,
+              kind: p.kind,
+              price: p.price,
+              mortgageValue: p.mortgageValue,
+              rentTable: p.rentTable,
+              houseCost: p.houseCost,
+            ),
+        ],
+      );
+
   List<PropertyDef> inGroup(ColorGroup group) =>
       properties.where((p) => p.group == group).toList();
 

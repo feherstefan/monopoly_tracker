@@ -2155,6 +2155,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} settled the rent tax in private'**
   String lgTaxSealed(String name);
+
+  /// No description provided for @classicNames.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic street names'**
+  String get classicNames;
+
+  /// No description provided for @classicNamesDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the US street names printed on the classic board, to match yours. Same prices and rents either way.'**
+  String get classicNamesDesc;
 }
 
 class _AppLocalizationsDelegate

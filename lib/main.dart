@@ -9,11 +9,14 @@ import 'state/game_controller.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final board = await const BoardRepository().load();
+  const repo = BoardRepository();
+  final classic = await repo.load();
+  final carnet = classic.renamed(await repo.loadCarnetNames());
   final prefs = await SharedPreferences.getInstance();
   runApp(ProviderScope(
     overrides: [
-      boardProvider.overrideWithValue(board),
+      boardVariantsProvider
+          .overrideWithValue((carnet: carnet, classic: classic)),
       storageProvider.overrideWithValue(GameStorage(prefs)),
     ],
     child: const CarnetApp(),

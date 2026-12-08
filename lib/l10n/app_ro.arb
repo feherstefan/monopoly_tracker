@@ -342,5 +342,7 @@
   "netReconnecting": "Reconectare…",
   "netDisconnected": "Deconectat",
   "undoHostOnly": "Doar gazda poate da înapoi",
-  "lgTaxSealed": "{name} s-a înțeles cu fiscul între patru ochi"
+  "lgTaxSealed": "{name} s-a înțeles cu fiscul între patru ochi",
+  "classicNames": "Nume clasice de străzi",
+  "classicNamesDesc": "Afișează numele americane de pe tabla clasică, ca să se potrivească cu a ta. Prețurile și chiriile rămân aceleași."
 }

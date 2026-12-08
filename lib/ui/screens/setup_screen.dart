@@ -157,6 +157,13 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
                   onChanged: (v) =>
                       setState(() => rules = rules.copyWith(noRentInJail: v)),
                 ),
+                _Rule(
+                  title: l.classicNames,
+                  body: l.classicNamesDesc,
+                  value: ref.watch(classicNamesProvider),
+                  onChanged: (v) =>
+                      ref.read(classicNamesProvider.notifier).set(v),
+                ),
                 const SizedBox(height: 8),
                 Row(children: [
                   Expanded(

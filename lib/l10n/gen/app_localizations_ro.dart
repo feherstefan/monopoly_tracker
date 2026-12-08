@@ -1331,4 +1331,11 @@ class AppLocalizationsRo extends AppLocalizations {
   String lgTaxSealed(String name) {
     return '$name s-a înțeles cu fiscul între patru ochi';
   }
+
+  @override
+  String get classicNames => 'Nume clasice de străzi';
+
+  @override
+  String get classicNamesDesc =>
+      'Afișează numele americane de pe tabla clasică, ca să se potrivească cu a ta. Prețurile și chiriile rămân aceleași.';
 }

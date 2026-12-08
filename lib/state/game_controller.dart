@@ -14,8 +14,31 @@ import 'backends.dart';
 
 export 'backends.dart';
 
-/// Overridden in `main()` once the board asset and preferences are loaded.
-final boardProvider = Provider<Board>((_) => throw UnimplementedError());
+/// Both name sets of the board. Overridden in `main()` once assets load.
+final boardVariantsProvider = Provider<({Board carnet, Board classic})>(
+    (_) => throw UnimplementedError());
+
+/// The board as this device names it: Carnet's own street names by default,
+/// the classic names on request. Ids and money are identical in both.
+final boardProvider = Provider<Board>((ref) {
+  final v = ref.watch(boardVariantsProvider);
+  return ref.watch(classicNamesProvider) ? v.classic : v.carnet;
+});
+
+/// Device preference: show the classic street names.
+final classicNamesProvider =
+    NotifierProvider<ClassicNamesController, bool>(ClassicNamesController.new);
+
+class ClassicNamesController extends Notifier<bool> {
+  @override
+  bool build() => ref.read(storageProvider).loadClassicNames();
+
+  void set(bool value) {
+    state = value;
+    ref.read(storageProvider).saveClassicNames(value);
+  }
+}
+
 final storageProvider =
     Provider<GameStorage>((_) => throw UnimplementedError());
 

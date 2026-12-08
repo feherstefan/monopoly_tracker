@@ -657,5 +657,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "classicNames": "Classic street names",
+  "classicNamesDesc": "Show the US street names printed on the classic board, to match yours. Same prices and rents either way."
 }

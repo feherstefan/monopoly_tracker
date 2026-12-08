@@ -54,7 +54,9 @@ lib/
     sheets/                 rent, buy + auction, player moves, deed,
                             Romanian sheets, prompt dialogs
     widgets/                paper ground, stamps, passbook line
-assets/boards/classic.json  the board's deeds; another board is another file
+assets/boards/classic.json  the board's deeds (ids, prices, rents)
+assets/boards/carnet-names.json  Carnet's own street names (the default;
+                            classic names are a device setting)
 ```
 
 **How state flows.** Every action is a pure engine transition `GameState → GameState`. `GameController.apply` runs it, pushes the previous state onto the undo stack, and saves the result. Undo pops a snapshot, so it is exact by construction: money, deeds, loans, hidden ANAF state and pending prompts all roll back together. A rule violation throws a `RuleException`, and the UI shows it as a localised message with nothing changed.

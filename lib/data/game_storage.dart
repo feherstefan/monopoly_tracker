@@ -12,6 +12,7 @@ class GameStorage {
 
   static const _gameKey = 'game.v1';
   static const _localeKey = 'locale';
+  static const _classicNamesKey = 'classicStreetNames';
 
   /// Undo history kept across restarts. In-memory history is longer.
   static const persistedUndoDepth = 40;
@@ -48,6 +49,10 @@ class GameStorage {
   }
 
   Future<void> clearGame() => _prefs.remove(_gameKey);
+
+  bool loadClassicNames() => _prefs.getBool(_classicNamesKey) ?? false;
+  Future<void> saveClassicNames(bool value) =>
+      _prefs.setBool(_classicNamesKey, value);
 
   String? loadLocale() => _prefs.getString(_localeKey);
   Future<void> saveLocale(String? code) => code == null

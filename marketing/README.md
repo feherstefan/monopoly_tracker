@@ -42,10 +42,10 @@ Never invent prices, user counts, testimonials, ratings, press quotes or awards.
 
 ## Before you post: owner checklist
 
-1. **Screenshots show US street and railroad names** from the classic board (for example on the Deeds tab and in passbook lines). In marketing visuals, crop or blur them, or use a demo game whose visible lines show only rent, tax, GO and loans.
+1. **Street names:** resolved. The app now defaults to its own street names (Faleza Mării, Gara Mică…); the classic US names are an opt-in setting. All current captures in `.impeccable/review/` show the original names, so no cropping is needed.
 2. **The app's Romanian `appTitle` string** (`lib/l10n/app_ro.arb`) still contains the trademarked game name. Change it to "Carnet: Bancherul de joc" before store submission. (Not changed here: this kit only touches `marketing/`.)
 3. **The GitHub repository slug** (`monopoly_tracker`) contains the mark, and the kit links to it. Consider renaming the repo (GitHub redirects old URLs) and updating the links in this kit.
-4. **Local Wi-Fi play** is in the brief, but no networking code turned up on the current branch. Confirm it ships before launch. If it doesn't, remove the Wi-Fi lines (landing page feature 9 + FAQ 3/5, X thread tweet 7, press fact sheets, carousel 5 slide 6).
+4. **Local Wi-Fi play:** shipped (commit 1aea14b): one phone hosts, others join by Bonjour discovery or address + 4-digit code, hidden ANAF stats stay private per phone. The Wi-Fi lines in the kit are accurate.
 5. **Undo/STORNO:** in the current build, the struck-through STORNO lines show only until the next action and aren't saved. The copy says "the undone line is struck through and stamped STORNO" and makes no promise that it stays forever. Keep it that way.
 6. Re-read every subreddit's and Facebook group's rules on the day you post.
 7. Add the hosted landing page URL to the launch posts once it's live.
